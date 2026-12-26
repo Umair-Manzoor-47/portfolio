@@ -1,40 +1,59 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="100%" height="100%" style="background:#0F172A; font-family:'JetBrains Mono', Consolas, sans-serif;">
-  <rect width="600" height="400" fill="#0B132B" />
-  <rect x="20" y="20" width="560" height="360" rx="8" fill="#131C31" stroke="#253550" stroke-width="1.2" />
-  
-  <text x="40" y="55" fill="#38BDF8" font-size="14" font-weight="700">MELOS MONOREPO ARCHITECTURE</text>
-  <text x="40" y="75" fill="#64748B" font-size="11">Modular package boundary isolation for enterprise client development</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" font-family="'Work Sans', -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#CBD5E1" opacity="0.6" />
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#1D2B44" />
+    </marker>
+  </defs>
 
-  <!-- Package Tree -->
-  <g transform="translate(40, 100)">
-    <rect x="0" y="0" width="520" height="85" rx="6" fill="#1E293B" stroke="#334155" />
-    
-    <rect x="15" y="15" width="115" height="55" rx="4" fill="#0284C7" />
-    <text x="25" y="40" fill="#FFFFFF" font-size="10" font-weight="700">ensemble_core</text>
-    <text x="25" y="55" fill="#BAE6FD" font-size="9">Runtime &amp; Parser</text>
+  <rect width="600" height="450" fill="#FAF9F6" />
+  <rect width="600" height="450" fill="url(#dots)" />
 
-    <rect x="140" y="15" width="115" height="55" rx="4" fill="#6366F1" />
-    <text x="150" y="40" fill="#FFFFFF" font-size="10" font-weight="700">ensemble_auth</text>
-    <text x="150" y="55" fill="#C7D2FE" font-size="9">Tokens &amp; Sessions</text>
+  <text x="28" y="42" fill="#1D2B44" font-size="16" font-weight="700">Melos Modular Monorepo</text>
+  <text x="28" y="62" fill="#64748B" font-size="11.5" font-family="'JetBrains Mono', Consolas, monospace">Decoupled packages for iOS, Android &amp; Web targets</text>
+  <line x1="28" y1="76" x2="572" y2="76" stroke="#E2E8F0" />
 
-    <rect x="265" y="15" width="115" height="55" rx="4" fill="#8B5CF6" />
-    <text x="275" y="40" fill="#FFFFFF" font-size="10" font-weight="700">ensemble_connect</text>
-    <text x="275" y="55" fill="#DDD6FE" font-size="9">REST / Sockets</text>
-
-    <rect x="390" y="15" width="115" height="55" rx="4" fill="#059669" />
-    <text x="400" y="40" fill="#FFFFFF" font-size="10" font-weight="700">starter_apps</text>
-    <text x="400" y="55" fill="#A7F3D0" font-size="9">Client Templates</text>
+  <!-- Core Hub -->
+  <g transform="translate(180, 98)">
+    <rect width="240" height="58" rx="8" fill="#1D2B44" />
+    <text x="120" y="27" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">ensemble_core</text>
+    <text x="120" y="46" text-anchor="middle" fill="#CBD5E1" font-size="10.5">Runtime Engine &amp; Widget Registry</text>
   </g>
 
-  <!-- Explanation -->
-  <g transform="translate(40, 205)">
-    <rect x="0" y="0" width="520" height="90" rx="6" fill="#0E1726" stroke="#1E2B40" stroke-width="1" />
-    <text x="15" y="25" fill="#94A3B8" font-size="11" font-weight="700">ISOLATED DEPLOYMENTS &amp; VERSIONING</text>
-    <text x="15" y="50" fill="#38BDF8" font-size="12" font-weight="700">melos bootstrap &amp;&amp; melos exec -- flutter test</text>
-    <text x="15" y="70" fill="#64748B" font-size="11">Standardized multi-package version control and automated release workflows.</text>
+  <!-- Branches -->
+  <line x1="300" y1="156" x2="300" y2="178" stroke="#1D2B44" stroke-width="1.6" />
+  <line x1="116" y1="178" x2="484" y2="178" stroke="#1D2B44" stroke-width="1.6" />
+  <line x1="116" y1="178" x2="116" y2="202" stroke="#1D2B44" stroke-width="1.6" marker-end="url(#arr)" />
+  <line x1="300" y1="178" x2="300" y2="202" stroke="#1D2B44" stroke-width="1.6" marker-end="url(#arr)" />
+  <line x1="484" y1="178" x2="484" y2="202" stroke="#1D2B44" stroke-width="1.6" marker-end="url(#arr)" />
+
+  <!-- 3 Package Cards -->
+  <g transform="translate(28, 208)">
+    <rect width="176" height="92" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.3" />
+    <text x="88" y="28" text-anchor="middle" fill="#1D2B44" font-size="11.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">auth</text>
+    <text x="88" y="52" text-anchor="middle" fill="#475569" font-size="10.5">OAuth &amp; Firebase</text>
+    <text x="88" y="70" text-anchor="middle" fill="#475569" font-size="10.5">Session providers</text>
   </g>
 
-  <!-- Bottom Metric Callout -->
-  <rect x="40" y="315" width="520" height="45" rx="4" fill="#0F172A" stroke="#334155" stroke-width="1" />
-  <text x="55" y="342" fill="#A7F3D0" font-size="12" font-weight="700">HIGH-SCALE MONOREPO CODEBASE :: PRODUCTION QUALITY TEST SUITE</text>
+  <g transform="translate(212, 208)">
+    <rect width="176" height="92" rx="6" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.3" />
+    <text x="88" y="28" text-anchor="middle" fill="#1D2B44" font-size="11.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">network</text>
+    <text x="88" y="52" text-anchor="middle" fill="#475569" font-size="10.5">HTTP / WebSocket</text>
+    <text x="88" y="70" text-anchor="middle" fill="#475569" font-size="10.5">State sync patterns</text>
+  </g>
+
+  <g transform="translate(396, 208)">
+    <rect width="176" height="92" rx="6" fill="#FFFBEB" stroke="#B45309" stroke-width="1.3" />
+    <text x="88" y="28" text-anchor="middle" fill="#1D2B44" font-size="11.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">storage &amp; ui</text>
+    <text x="88" y="52" text-anchor="middle" fill="#475569" font-size="10.5">Local cache &amp;</text>
+    <text x="88" y="70" text-anchor="middle" fill="#475569" font-size="10.5">reference templates</text>
+  </g>
+
+  <!-- Target Row -->
+  <rect x="28" y="334" width="544" height="86" rx="6" fill="#FFFFFF" stroke="#CBD5E1" />
+  <text x="44" y="360" fill="#1D2B44" font-size="11.5" font-weight="700">Unified CI &amp; Multi-Platform Builds</text>
+  <text x="44" y="382" fill="#475569" font-size="11">Melos coordinates versioning, dependency linking, and automated builds across</text>
+  <text x="44" y="400" fill="#475569" font-size="11">iOS, Android, and Web for 100+ downstream developer applications.</text>
 </svg>

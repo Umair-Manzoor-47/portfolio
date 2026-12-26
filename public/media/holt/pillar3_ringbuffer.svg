@@ -1,38 +1,84 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="100%" height="100%" style="background:#0F172A; font-family:'JetBrains Mono', Consolas, sans-serif;">
-  <rect width="600" height="400" fill="#0B132B" />
-  <rect x="20" y="20" width="560" height="360" rx="8" fill="#131C31" stroke="#253550" stroke-width="1.2" />
-  
-  <text x="40" y="55" fill="#38BDF8" font-size="14" font-weight="700">WAIT-FREE SPSC RING BUFFER :: ZERO CONTENTION</text>
-  <text x="40" y="75" fill="#64748B" font-size="11">alignas(128) cacheline separation eliminates false sharing</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" font-family="'Work Sans', -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#CBD5E1" opacity="0.6" />
+    </pattern>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2563EB" />
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0D9488" />
+    </marker>
+  </defs>
 
-  <!-- Cacheline Layout Visual -->
-  <g transform="translate(40, 95)">
-    <!-- Cacheline 0: Producer Head -->
-    <rect x="0" y="0" width="245" height="90" rx="6" fill="#1E293B" stroke="#0284C7" stroke-width="1.5" />
-    <text x="15" y="25" fill="#38BDF8" font-size="11" font-weight="700">CACHELINE 0 (PRODUCER)</text>
-    <text x="15" y="50" fill="#FFFFFF" font-size="16" font-weight="800">head_cursor_</text>
-    <text x="15" y="72" fill="#64748B" font-size="10">atomic&lt;uint64_t&gt; :: Core 1</text>
+  <rect width="600" height="450" fill="#FAF9F6" />
+  <rect width="600" height="450" fill="url(#dots)" />
 
-    <!-- Cacheline Padding 64/128 Bytes -->
-    <rect x="255" y="0" width="10" height="90" fill="#090E1A" />
+  <text x="28" y="42" fill="#1D2B44" font-size="16" font-weight="700">Wait-Free SPSC Ring &amp; Cache Isolation</text>
+  <text x="28" y="62" fill="#64748B" font-size="11.5" font-family="'JetBrains Mono', Consolas, monospace">Eliminating false sharing across producer &amp; consumer cores</text>
+  <line x1="28" y1="76" x2="572" y2="76" stroke="#E2E8F0" />
 
-    <!-- Cacheline 1: Consumer Tail -->
-    <rect x="275" y="0" width="245" height="90" rx="6" fill="#1E293B" stroke="#F59E0B" stroke-width="1.5" />
-    <text x="290" y="25" fill="#FBBF24" font-size="11" font-weight="700">CACHELINE 1 (CONSUMER)</text>
-    <text x="290" y="50" fill="#FFFFFF" font-size="16" font-weight="800">tail_cursor_</text>
-    <text x="290" y="72" fill="#64748B" font-size="10">atomic&lt;uint64_t&gt; :: Core 2 (PINNED)</text>
+  <!-- Core 0 & Core 1 Boxes -->
+  <g transform="translate(28, 96)">
+    <rect width="218" height="84" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.3" />
+    <text x="14" y="24" fill="#1D2B44" font-size="12" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">PRODUCER CORE</text>
+    <text x="14" y="46" fill="#475569" font-size="11">Writes slot[head &amp; MASK]</text>
+    <text x="14" y="66" fill="#2563EB" font-size="10.5" font-family="'JetBrains Mono', Consolas, monospace">head_.store(release)</text>
+
+    <!-- Padding Barrier -->
+    <rect x="234" y="8" width="76" height="68" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-dasharray="3 2" />
+    <text x="272" y="38" text-anchor="middle" fill="#B45309" font-size="10" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">128B</text>
+    <text x="272" y="54" text-anchor="middle" fill="#B45309" font-size="9" font-family="'JetBrains Mono', Consolas, monospace">PADDING</text>
+
+    <rect x="326" y="0" width="218" height="84" rx="6" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.3" />
+    <text x="340" y="24" fill="#1D2B44" font-size="12" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">CONSUMER CORE</text>
+    <text x="340" y="46" fill="#475569" font-size="11">Reads slot[tail &amp; MASK]</text>
+    <text x="340" y="66" fill="#0D9488" font-size="10.5" font-family="'JetBrains Mono', Consolas, monospace">head_.load(acquire)</text>
   </g>
 
-  <!-- Power-of-two bitwise wrap -->
-  <g transform="translate(40, 205)">
-    <rect x="0" y="0" width="520" height="90" rx="6" fill="#0E1726" stroke="#1E2B40" stroke-width="1" />
-    <text x="15" y="25" fill="#94A3B8" font-size="11" font-weight="700">POWER-OF-TWO RING MASKING (ZERO MODULO DIVISION)</text>
-    
-    <text x="15" y="55" fill="#A7F3D0" font-size="12" font-weight="700">index = cursor &amp; (RING_CAPACITY - 1); // 1 CPU CLOCK CYCLE</text>
-    <text x="15" y="75" fill="#64748B" font-size="10">Capacity: 65,536 slots | Power of 2 bitwise AND instead of costly CPU IDIV</text>
+  <!-- Ring Slots Strip -->
+  <g transform="translate(28, 224)">
+    <text x="0" y="0" fill="#1D2B44" font-size="11.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">POWER-OF-TWO RING SLOTS (INDEX = CURSOR &amp; (N - 1))</text>
+
+    <g transform="translate(0, 18)">
+      <rect x="0" y="0" width="64" height="48" rx="4" fill="#F1F5F9" stroke="#CBD5E1" />
+      <text x="32" y="29" text-anchor="middle" fill="#94A3B8" font-size="10" font-family="'JetBrains Mono', Consolas, monospace">[0]</text>
+
+      <rect x="68" y="0" width="64" height="48" rx="4" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.6" />
+      <text x="100" y="22" text-anchor="middle" fill="#0D9488" font-size="10" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">[1]</text>
+      <text x="100" y="38" text-anchor="middle" fill="#0D9488" font-size="9" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">TAIL</text>
+
+      <rect x="136" y="0" width="64" height="48" rx="4" fill="#E0F2FE" stroke="#2563EB" />
+      <text x="168" y="29" text-anchor="middle" fill="#1D2B44" font-size="10" font-family="'JetBrains Mono', Consolas, monospace">Msg A</text>
+
+      <rect x="204" y="0" width="64" height="48" rx="4" fill="#E0F2FE" stroke="#2563EB" />
+      <text x="236" y="29" text-anchor="middle" fill="#1D2B44" font-size="10" font-family="'JetBrains Mono', Consolas, monospace">Msg B</text>
+
+      <rect x="272" y="0" width="64" height="48" rx="4" fill="#E0F2FE" stroke="#2563EB" />
+      <text x="304" y="29" text-anchor="middle" fill="#1D2B44" font-size="10" font-family="'JetBrains Mono', Consolas, monospace">Msg C</text>
+
+      <rect x="340" y="0" width="64" height="48" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6" />
+      <text x="372" y="22" text-anchor="middle" fill="#2563EB" font-size="10" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">[5]</text>
+      <text x="372" y="38" text-anchor="middle" fill="#2563EB" font-size="9" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">HEAD</text>
+
+      <rect x="408" y="0" width="64" height="48" rx="4" fill="#F1F5F9" stroke="#CBD5E1" />
+      <text x="440" y="29" text-anchor="middle" fill="#94A3B8" font-size="10" font-family="'JetBrains Mono', Consolas, monospace">[6]</text>
+
+      <rect x="476" y="0" width="68" height="48" rx="4" fill="#F1F5F9" stroke="#CBD5E1" />
+      <text x="510" y="29" text-anchor="middle" fill="#94A3B8" font-size="10" font-family="'JetBrains Mono', Consolas, monospace">[7]</text>
+    </g>
+
+    <!-- Pointer labels -->
+    <line x1="100" y1="88" x2="100" y2="70" stroke="#0D9488" stroke-width="1.5" marker-end="url(#arrT)" />
+    <text x="100" y="102" text-anchor="middle" fill="#0D9488" font-size="10" font-weight="600" font-family="'JetBrains Mono', Consolas, monospace">Consumer pops</text>
+
+    <line x1="372" y1="88" x2="372" y2="70" stroke="#2563EB" stroke-width="1.5" marker-end="url(#arrB)" />
+    <text x="372" y="102" text-anchor="middle" fill="#2563EB" font-size="10" font-weight="600" font-family="'JetBrains Mono', Consolas, monospace">Producer pushes</text>
   </g>
 
-  <!-- Bottom Metric Callout -->
-  <rect x="40" y="315" width="520" height="45" rx="4" fill="#0F172A" stroke="#334155" stroke-width="1" />
-  <text x="55" y="342" fill="#38BDF8" font-size="12" font-weight="700">1.48M ORDERS/SEC THROUGHPUT :: SINGLE CORE PINNED CONSUMER</text>
+  <!-- Explanation Box -->
+  <rect x="28" y="354" width="544" height="66" rx="6" fill="#FFFFFF" stroke="#CBD5E1" />
+  <text x="44" y="378" fill="#1D2B44" font-size="11.5" font-weight="700">Why alignas(128)?</text>
+  <text x="44" y="398" fill="#475569" font-size="11">Separates head_ and tail_ across hardware prefetcher pairs (2×64B cache lines),</text>
+  <text x="44" y="413" fill="#475569" font-size="11">preventing MESI cache-line invalidation ping-pong between CPU cores.</text>
 </svg>

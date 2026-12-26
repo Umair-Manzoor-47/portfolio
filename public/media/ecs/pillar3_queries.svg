@@ -1,28 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="100%" height="100%" style="background:#0F172A; font-family:'JetBrains Mono', Consolas, sans-serif;">
-  <rect width="600" height="400" fill="#0B132B" />
-  <rect x="20" y="20" width="560" height="360" rx="8" fill="#131C31" stroke="#253550" stroke-width="1.2" />
-  
-  <text x="40" y="55" fill="#38BDF8" font-size="14" font-weight="700">VARIADIC QUERIES &amp; COMPILE-TIME TYPE IDS</text>
-  <text x="40" y="75" fill="#64748B" font-size="11">C++20 template meta-programming resolves component signatures at compile time</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" font-family="'Work Sans', -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#CBD5E1" opacity="0.6" />
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#1D2B44" />
+    </marker>
+  </defs>
 
-  <!-- Query Syntax Box -->
-  <g transform="translate(40, 100)">
-    <rect x="0" y="0" width="520" height="85" rx="6" fill="#0E1726" stroke="#1E2B40" stroke-width="1.2" />
-    <text x="15" y="28" fill="#F8FAFC" font-size="12" font-weight="700">world.each&lt;Position, Velocity&gt;([](auto&amp; pos, const auto&amp; vel) {</text>
-    <text x="35" y="52" fill="#34D399" font-size="12" font-weight="700">pos.x += vel.vx * dt;</text>
-    <text x="35" y="72" fill="#34D399" font-size="12" font-weight="700">pos.y += vel.vy * dt;</text>
-    <text x="15" y="80" fill="#F8FAFC" font-size="12" font-weight="700">});</text>
+  <rect width="600" height="450" fill="#FAF9F6" />
+  <rect width="600" height="450" fill="url(#dots)" />
+
+  <text x="28" y="42" fill="#1D2B44" font-size="16" font-weight="700">Compile-Time IDs &amp; Variadic Queries</text>
+  <text x="28" y="62" fill="#64748B" font-size="11.5" font-family="'JetBrains Mono', Consolas, monospace">Zero RTTI · std::ranges::includes signature matching</text>
+  <line x1="28" y1="76" x2="572" y2="76" stroke="#E2E8F0" />
+
+  <!-- Step 1: Query Request -->
+  <g transform="translate(28, 96)">
+    <rect width="544" height="52" rx="6" fill="#1D2B44" />
+    <text x="20" y="31" fill="#FFFFFF" font-size="12" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">world.Query&lt;Transform, Velocity&gt;(fn)  →  sig = [ID:0, ID:1]</text>
   </g>
 
-  <!-- Archetype Matching Logic -->
-  <g transform="translate(40, 205)">
-    <rect x="0" y="0" width="520" height="90" rx="6" fill="#1E293B" stroke="#334155" />
-    <text x="15" y="25" fill="#94A3B8" font-size="11" font-weight="700">ZERO RUNTIME STRING HASHING</text>
-    <text x="15" y="50" fill="#6EE7B7" font-size="12" font-weight="700">ComponentID = get_id&lt;T&gt;(); // Sequential static counter</text>
-    <text x="15" y="70" fill="#64748B" font-size="11">Archetype matching runs via std::ranges::includes bitset checks at blazing speeds.</text>
+  <line x1="300" y1="148" x2="300" y2="180" stroke="#1D2B44" stroke-width="1.8" marker-end="url(#arr)" />
+
+  <!-- Step 2: Archetype Filter -->
+  <g transform="translate(28, 186)">
+    <text x="0" y="-6" fill="#475569" font-size="10" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">ARCHETYPE SIGNATURE MATCHING (std::ranges::includes)</text>
+
+    <rect x="0" y="6" width="170" height="82" rx="6" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.4" />
+    <text x="85" y="28" text-anchor="middle" fill="#1D2B44" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">Archetype A</text>
+    <text x="85" y="48" text-anchor="middle" fill="#475569" font-size="10" font-family="'JetBrains Mono', Consolas, monospace">[0, 1, 2]</text>
+    <text x="85" y="72" text-anchor="middle" fill="#0D9488" font-size="10.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">✓ MATCH</text>
+
+    <rect x="187" y="6" width="170" height="82" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="3 2" />
+    <text x="272" y="28" text-anchor="middle" fill="#64748B" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">Archetype B</text>
+    <text x="272" y="48" text-anchor="middle" fill="#94A3B8" font-size="10" font-family="'JetBrains Mono', Consolas, monospace">[0, 3]</text>
+    <text x="272" y="72" text-anchor="middle" fill="#94A3B8" font-size="10.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">× SKIP</text>
+
+    <rect x="374" y="6" width="170" height="82" rx="6" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.4" />
+    <text x="459" y="28" text-anchor="middle" fill="#1D2B44" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">Archetype C</text>
+    <text x="459" y="48" text-anchor="middle" fill="#475569" font-size="10" font-family="'JetBrains Mono', Consolas, monospace">[0, 1, 4]</text>
+    <text x="459" y="72" text-anchor="middle" fill="#0D9488" font-size="10.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">✓ MATCH</text>
   </g>
 
-  <!-- Bottom Metric Callout -->
-  <rect x="40" y="315" width="520" height="45" rx="4" fill="#0F172A" stroke="#334155" stroke-width="1" />
-  <text x="55" y="342" fill="#38BDF8" font-size="12" font-weight="700">ZERO INDIRECTION QUERY ITERATION :: INLINED BY OPTIMIZER (-O3)</text>
+  <!-- Step 3: Tight Direct Pointer Loop -->
+  <g transform="translate(28, 314)">
+    <rect width="544" height="106" rx="6" fill="#FFFFFF" stroke="#CBD5E1" />
+    <text x="18" y="26" fill="#1D2B44" font-size="12" font-weight="700">Direct Column Pointer Iteration</text>
+    <line x1="18" y1="36" x2="526" y2="36" stroke="#E2E8F0" />
+    <text x="18" y="58" fill="#2563EB" font-size="11" font-family="'JetBrains Mono', Consolas, monospace">auto* transforms = arch.GetColumn&lt;Transform&gt;();</text>
+    <text x="18" y="78" fill="#0D9488" font-size="11" font-family="'JetBrains Mono', Consolas, monospace">auto* velocities = arch.GetColumn&lt;Velocity&gt;();</text>
+    <text x="18" y="96" fill="#475569" font-size="10.5" font-family="'JetBrains Mono', Consolas, monospace">for (size_t i = 0; i &lt; arch.Count(); ++i) fn(transforms[i], velocities[i]);</text>
+  </g>
 </svg>

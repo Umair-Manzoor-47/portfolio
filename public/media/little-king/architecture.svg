@@ -1,109 +1,79 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" width="920" height="480" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" font-family="'Work Sans', -apple-system, 'Segoe UI', sans-serif">
   <defs>
-    <linearGradient id="lkHeaderGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0F172A"/>
-      <stop offset="100%" stop-color="#1E293B"/>
-    </linearGradient>
-    <linearGradient id="lkPurpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#7C3AED"/>
-      <stop offset="100%" stop-color="#6D28D9"/>
-    </linearGradient>
-    <linearGradient id="lkBlueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#2563EB"/>
-      <stop offset="100%" stop-color="#1D4ED8"/>
-    </linearGradient>
-    <linearGradient id="lkRoseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#E11D48"/>
-      <stop offset="100%" stop-color="#BE123C"/>
-    </linearGradient>
-    <filter id="lkShadow" x="-5%" y="-5%" width="110%" height="115%">
-      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-opacity="0.08"/>
-    </filter>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#CBD5E1" opacity="0.55" />
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#1D2B44" />
+    </marker>
   </defs>
 
-  <!-- Background -->
-  <rect width="920" height="480" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+  <rect width="960" height="480" rx="12" fill="#FAF9F6" stroke="#E2E8F0" stroke-width="1.5" />
+  <rect width="960" height="480" rx="12" fill="url(#dots)" />
 
-  <!-- Top Title Bar -->
-  <rect x="24" y="24" width="872" height="64" rx="10" fill="url(#lkHeaderGrad)"/>
-  <text x="460" y="52" text-anchor="middle" fill="#F8FAFC" font-size="18" font-weight="700" letter-spacing="0.5">Little King Unchained: Commercial PC Systems (Steam)</text>
-  <text x="460" y="73" text-anchor="middle" fill="#94A3B8" font-size="12">Main Code Engineer: Core State Machines, GC Churn Elimination &amp; Steamworks Integration</text>
+  <text x="36" y="42" fill="#1D2B44" font-size="18" font-weight="700">Little King Unchained — PC Runtime &amp; Release Architecture</text>
+  <text x="36" y="62" fill="#64748B" font-size="12" font-family="'JetBrains Mono', Consolas, monospace">Commercial Steam PC Release · C# / Unity · Fixed-timestep loop, HSM &amp; zero-GC gameplay path</text>
+  <line x1="36" y1="76" x2="924" y2="76" stroke="#E2E8F0" />
 
-  <!-- 3 Pipeline Columns -->
-  <!-- 1. Execution Loop & Input System -->
-  <g transform="translate(24, 110)" filter="url(#lkShadow)">
-    <rect width="270" height="230" rx="10" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.5"/>
-    <rect width="270" height="38" rx="10" fill="url(#lkPurpleGrad)"/>
-    <rect y="28" width="270" height="10" fill="url(#lkPurpleGrad)"/>
-    <text x="135" y="24" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">1. Core Loop &amp; Input</text>
-
-    <text x="16" y="64" fill="#6D28D9" font-size="11" font-weight="700">INPUT &amp; CONTROLLER ENGINE</text>
-    <text x="16" y="86" fill="#334155" font-size="12">• Fixed-timestep execution loop</text>
-    <text x="16" y="106" fill="#334155" font-size="12">• Asynchronous input buffering</text>
-    <text x="16" y="126" fill="#334155" font-size="12">• Gamepad &amp; keyboard abstraction</text>
-    <text x="16" y="146" fill="#334155" font-size="12">• Smooth motion interpolation</text>
-    <text x="16" y="166" fill="#334155" font-size="12">• Sub-frame input responsiveness</text>
-
-    <rect x="16" y="186" width="238" height="28" rx="6" fill="#F5F3FF"/>
-    <text x="135" y="204" text-anchor="middle" fill="#7C3AED" font-size="11" font-weight="600">Zero Input Latency</text>
+  <!-- Pipeline Row -->
+  <g transform="translate(36, 112)">
+    <rect width="194" height="196" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4" />
+    <rect width="194" height="32" rx="7" fill="#EFF6FF" />
+    <line x1="0" y1="32" x2="194" y2="32" stroke="#BFDBFE" />
+    <text x="97" y="21" text-anchor="middle" fill="#1D2B44" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">1. INPUT ABSTRACTION</text>
+    <text x="14" y="58" fill="#1D2B44" font-size="12" font-weight="700">Device-Agnostic</text>
+    <text x="14" y="80" fill="#475569" font-size="11">Keyboard + Gamepad</text>
+    <text x="14" y="100" fill="#475569" font-size="11">Input buffering &amp; coyote</text>
+    <text x="14" y="120" fill="#475569" font-size="11">time for tight platforming</text>
+    <text x="14" y="170" fill="#2563EB" font-size="10" font-weight="600" font-family="'JetBrains Mono', Consolas, monospace">Decoupled action events</text>
   </g>
 
-  <!-- 2. State Machine & Gameplay Runtime -->
-  <g transform="translate(325, 110)" filter="url(#lkShadow)">
-    <rect width="270" height="230" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.5"/>
-    <rect width="270" height="38" rx="10" fill="url(#lkBlueGrad)"/>
-    <rect y="28" width="270" height="10" fill="url(#lkBlueGrad)"/>
-    <text x="135" y="24" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">2. Hierarchical State Machine</text>
+  <line x1="230" y1="210" x2="262" y2="210" stroke="#1D2B44" stroke-width="1.8" marker-end="url(#arrow)" />
 
-    <text x="16" y="64" fill="#1D4ED8" font-size="11" font-weight="700">DECOUPLED LOGIC</text>
-    <text x="16" y="86" fill="#334155" font-size="12">• Explicit finite state machines</text>
-    <text x="16" y="106" fill="#334155" font-size="12">• Movement, combat &amp; boss phases</text>
-    <text x="16" y="126" fill="#334155" font-size="12">• Event-driven trigger architecture</text>
-    <text x="16" y="146" fill="#334155" font-size="12">• Predictable physics integration</text>
-    <text x="16" y="166" fill="#334155" font-size="12">• Modular ability components</text>
-
-    <rect x="16" y="186" width="238" height="28" rx="6" fill="#EFF6FF"/>
-    <text x="135" y="204" text-anchor="middle" fill="#2563EB" font-size="11" font-weight="600">Strict State Determinism</text>
+  <g transform="translate(268, 112)">
+    <rect width="208" height="196" rx="8" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+    <rect width="208" height="32" rx="7" fill="#F0FDFA" />
+    <line x1="0" y1="32" x2="208" y2="32" stroke="#99F6E4" />
+    <text x="104" y="21" text-anchor="middle" fill="#1D2B44" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">2. STATE &amp; LOOP CORE</text>
+    <text x="14" y="58" fill="#1D2B44" font-size="12" font-weight="700">Deterministic Update</text>
+    <text x="14" y="80" fill="#475569" font-size="11">Fixed-timestep physics</text>
+    <text x="14" y="100" fill="#475569" font-size="11">Hierarchical State Machines</text>
+    <text x="14" y="120" fill="#475569" font-size="11">(player, combat, AI, UI)</text>
+    <text x="14" y="170" fill="#0D9488" font-size="10" font-weight="600" font-family="'JetBrains Mono', Consolas, monospace">Zero-alloc Update() ticks</text>
   </g>
 
-  <!-- 3. Memory Discipline & Steamworks -->
-  <g transform="translate(626, 110)" filter="url(#lkShadow)">
-    <rect width="270" height="230" rx="10" fill="#FFFFFF" stroke="#FECDD3" stroke-width="1.5"/>
-    <rect width="270" height="38" rx="10" fill="url(#lkRoseGrad)"/>
-    <rect y="28" width="270" height="10" fill="url(#lkRoseGrad)"/>
-    <text x="135" y="24" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">3. Memory &amp; Steamworks</text>
+  <line x1="476" y1="210" x2="508" y2="210" stroke="#1D2B44" stroke-width="1.8" marker-end="url(#arrow)" />
 
-    <text x="16" y="64" fill="#BE123C" font-size="11" font-weight="700">STABILITY &amp; INTEGRATION</text>
-    <text x="16" y="86" fill="#334155" font-size="12">• Zero GC heap allocations in loop</text>
-    <text x="16" y="106" fill="#334155" font-size="12">• Pre-allocated object pools</text>
-    <text x="16" y="126" fill="#334155" font-size="12">• Dynamic asset loading / unloads</text>
-    <text x="16" y="146" fill="#334155" font-size="12">• Steamworks API &amp; cloud saves</text>
-    <text x="16" y="166" fill="#334155" font-size="12">• Shipped commercial release</text>
-
-    <rect x="16" y="186" width="238" height="28" rx="6" fill="#FFF1F2"/>
-    <text x="135" y="204" text-anchor="middle" fill="#E11D48" font-size="11" font-weight="600">Rock-Solid Frametime (144Hz)</text>
+  <g transform="translate(514, 112)">
+    <rect width="200" height="196" rx="8" fill="#FFFFFF" stroke="#B45309" stroke-width="1.4" />
+    <rect width="200" height="32" rx="7" fill="#FFFBEB" />
+    <line x1="0" y1="32" x2="200" y2="32" stroke="#FDE68A" />
+    <text x="100" y="21" text-anchor="middle" fill="#1D2B44" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">3. MEMORY &amp; POOLING</text>
+    <text x="14" y="58" fill="#1D2B44" font-size="12" font-weight="700">GC Hitch Elimination</text>
+    <text x="14" y="80" fill="#475569" font-size="11">Pre-warmed object pools</text>
+    <text x="14" y="100" fill="#475569" font-size="11">Struct-based event payloads</text>
+    <text x="14" y="120" fill="#475569" font-size="11">Async scene streaming</text>
+    <text x="14" y="170" fill="#B45309" font-size="10" font-weight="600" font-family="'JetBrains Mono', Consolas, monospace">Flat 60 FPS frame pacing</text>
   </g>
 
-  <!-- Bottom Architecture Metrics Bar -->
-  <g transform="translate(24, 360)">
-    <rect width="872" height="96" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
-    
-    <g transform="translate(20, 16)">
-      <rect width="260" height="64" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
-      <text x="130" y="28" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="700">Full Commercial Cycle</text>
-      <text x="130" y="48" text-anchor="middle" fill="#64748B" font-size="11">Concept, architecture, build &amp; Steam launch</text>
-    </g>
+  <line x1="714" y1="210" x2="746" y2="210" stroke="#1D2B44" stroke-width="1.8" marker-end="url(#arrow)" />
 
-    <g transform="translate(306, 16)">
-      <rect width="260" height="64" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
-      <text x="130" y="28" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="700">Frametime Consistency</text>
-      <text x="130" y="48" text-anchor="middle" fill="#64748B" font-size="11">Zero-churn pooling eliminates GC hitches</text>
-    </g>
+  <g transform="translate(752, 112)">
+    <rect width="172" height="196" rx="8" fill="#1D2B44" />
+    <text x="86" y="30" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">4. STEAM DELIVERY</text>
+    <line x1="16" y1="42" x2="156" y2="42" stroke="#334155" />
+    <text x="16" y="72" fill="#E2E8F0" font-size="11.5" font-weight="600">Steamworks SDK</text>
+    <text x="16" y="96" fill="#CBD5E1" font-size="10.5">Cloud saves &amp; input</text>
+    <text x="16" y="116" fill="#CBD5E1" font-size="10.5">Automated PC builds</text>
+    <text x="16" y="136" fill="#CBD5E1" font-size="10.5">Hardware QA fixes</text>
+    <text x="16" y="170" fill="#93C5FD" font-size="10" font-weight="600" font-family="'JetBrains Mono', Consolas, monospace">App ID: 4681910</text>
+  </g>
 
-    <g transform="translate(592, 16)">
-      <rect width="260" height="64" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
-      <text x="130" y="28" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="700">Hardware Abstraction</text>
-      <text x="130" y="48" text-anchor="middle" fill="#64748B" font-size="11">Full Steam deck, controller &amp; ultrawide support</text>
-    </g>
+  <!-- Bottom Responsibility Bar -->
+  <g transform="translate(36, 344)">
+    <rect width="888" height="96" rx="8" fill="#FFFFFF" stroke="#CBD5E1" />
+    <text x="20" y="30" fill="#1D2B44" font-size="12.5" font-weight="700">Engineering Ownership (Main Code Engineer)</text>
+    <text x="20" y="54" fill="#475569" font-size="11.5">Owned core architecture from prototype through commercial Steam launch — balancing rapid gameplay</text>
+    <text x="20" y="74" fill="#475569" font-size="11.5">design iteration with clean module boundaries, low GC pressure, and deterministic frame delivery.</text>
   </g>
 </svg>

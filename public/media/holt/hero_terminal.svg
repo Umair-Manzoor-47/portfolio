@@ -1,203 +1,145 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="100%" height="100%" style="background:#090D16; font-family:'JetBrains Mono', Consolas, 'Work Sans', sans-serif;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" font-family="'Work Sans', -apple-system, 'Segoe UI', sans-serif">
   <defs>
-    <linearGradient id="panelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#131B2E" />
-      <stop offset="100%" stop-color="#0E1524" />
-    </linearGradient>
-    <linearGradient id="bidGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#059669" stop-opacity="0.8" />
-      <stop offset="100%" stop-color="#10B981" stop-opacity="0.2" />
-    </linearGradient>
-    <linearGradient id="askGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#DC2626" stop-opacity="0.8" />
-      <stop offset="100%" stop-color="#F43F5E" stop-opacity="0.2" />
-    </linearGradient>
-    <linearGradient id="latencyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.5" />
-      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.0" />
-    </linearGradient>
-    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="4" result="blur" />
-      <feComposite in="SourceGraphic" in2="blur" operator="over" />
-    </filter>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#CBD5E1" opacity="0.6" />
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#1D2B44" />
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2563EB" />
+    </marker>
   </defs>
 
-  <!-- Background Grid -->
-  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1E293B" stroke-width="0.7" opacity="0.4" />
-  </pattern>
-  <rect width="1200" height="680" fill="url(#grid)" />
+  <!-- Editorial Paper Background -->
+  <rect width="1200" height="680" fill="#FAF9F6" />
+  <rect width="1200" height="680" fill="url(#dots)" />
 
-  <!-- Top Window Header -->
-  <rect x="30" y="25" width="1140" height="50" rx="8" fill="#131D31" stroke="#25334D" stroke-width="1.2" />
-  <circle cx="55" cy="50" r="6" fill="#EF4444" />
-  <circle cx="75" cy="50" r="6" fill="#F59E0B" />
-  <circle cx="95" cy="50" r="6" fill="#10B981" />
-  <text x="125" y="55" fill="#94A3B8" font-size="13" font-weight="600" letter-spacing="1">HOLT :: C++20 HFT MATCHING ENGINE [LIVE ENGINE TELEMETRY]</text>
-  
-  <rect x="880" y="38" width="120" height="24" rx="4" fill="#064E3B" stroke="#059669" stroke-width="1" />
-  <circle cx="895" cy="50" r="4" fill="#34D399" filter="url(#glow)" />
-  <text x="908" y="54" fill="#6EE7B7" font-size="11" font-weight="700">CORE 2 PINNED</text>
-  
-  <rect x="1015" y="38" width="140" height="24" rx="4" fill="#1E293B" />
-  <text x="1025" y="54" fill="#38BDF8" font-size="11" font-weight="700">0 B HEAP ON PATH</text>
+  <!-- Top Title Band -->
+  <text x="54" y="64" fill="#1D2B44" font-size="26" font-weight="700" letter-spacing="-0.4">Holt — Deterministic Hot-Path Matching Pipeline</text>
+  <text x="54" y="90" fill="#64748B" font-size="13.5" font-family="'JetBrains Mono', Consolas, monospace">C++20 · -fno-exceptions · 0 Heap Allocations on Hot Path · Fixed-Point int64_t (PRICE_SCALE = 10000)</text>
+  <line x1="54" y1="112" x2="1146" y2="112" stroke="#CBD5E1" stroke-width="1.2" />
 
-  <!-- Left Panel: Real-Time Order Book Depth Ladder -->
-  <rect x="30" y="90" width="460" height="565" rx="10" fill="url(#panelGrad)" stroke="#223049" stroke-width="1.2" />
-  <text x="50" y="125" fill="#F8FAFC" font-size="16" font-weight="700" letter-spacing="0.5">L2/L3 ORDER BOOK LADDER</text>
-  <text x="350" y="125" fill="#64748B" font-size="12">BTC/USD (10000x FIXED)</text>
-  
-  <!-- Column Headers -->
-  <line x1="45" y1="140" x2="475" y2="140" stroke="#1E293B" stroke-width="1" />
-  <text x="55" y="158" fill="#64748B" font-size="11" font-weight="600">SIZE</text>
-  <text x="180" y="158" fill="#64748B" font-size="11" font-weight="600">PRICE (FIXED)</text>
-  <text x="340" y="158" fill="#64748B" font-size="11" font-weight="600">CUMULATIVE DEPTH</text>
-
-  <!-- ASKS (Red) -->
-  <rect x="280" y="172" width="140" height="24" fill="url(#askGrad)" rx="2" />
-  <text x="55" y="188" fill="#FDA4AF" font-size="12">4.8210</text>
-  <text x="180" y="188" fill="#F43F5E" font-size="12" font-weight="700">98,452.50</text>
-  <text x="380" y="188" fill="#94A3B8" font-size="12">18.4200</text>
-
-  <rect x="280" y="202" width="105" height="24" fill="url(#askGrad)" rx="2" />
-  <text x="55" y="218" fill="#FDA4AF" font-size="12">2.1500</text>
-  <text x="180" y="218" fill="#F43F5E" font-size="12" font-weight="700">98,451.00</text>
-  <text x="380" y="218" fill="#94A3B8" font-size="12">13.5990</text>
-
-  <rect x="280" y="232" width="85" height="24" fill="url(#askGrad)" rx="2" />
-  <text x="55" y="248" fill="#FDA4AF" font-size="12">3.9240</text>
-  <text x="180" y="248" fill="#F43F5E" font-size="12" font-weight="700">98,450.50</text>
-  <text x="380" y="248" fill="#94A3B8" font-size="12">11.4490</text>
-
-  <rect x="280" y="262" width="45" height="24" fill="url(#askGrad)" rx="2" />
-  <text x="55" y="278" fill="#FDA4AF" font-size="12">1.8250</text>
-  <text x="180" y="278" fill="#F43F5E" font-size="12" font-weight="700">98,450.00</text>
-  <text x="380" y="278" fill="#94A3B8" font-size="12">7.5250</text>
-
-  <!-- SPREAD INDICATOR -->
-  <rect x="45" y="295" width="430" height="34" rx="4" fill="#0B1322" stroke="#1E293B" stroke-width="1" />
-  <text x="65" y="317" fill="#38BDF8" font-size="12" font-weight="700">MID: 98,449.75</text>
-  <text x="310" y="317" fill="#FBBF24" font-size="12" font-weight="600">SPREAD: $0.50 (1 TICK)</text>
-
-  <!-- BIDS (Green) -->
-  <rect x="280" y="338" width="55" height="24" fill="url(#bidGrad)" rx="2" />
-  <text x="55" y="354" fill="#A7F3D0" font-size="12">2.4100</text>
-  <text x="180" y="354" fill="#10B981" font-size="12" font-weight="700">98,449.50</text>
-  <text x="380" y="354" fill="#94A3B8" font-size="12">2.4100</text>
-
-  <rect x="280" y="368" width="95" height="24" fill="url(#bidGrad)" rx="2" />
-  <text x="55" y="384" fill="#A7F3D0" font-size="12">5.1200</text>
-  <text x="180" y="384" fill="#10B981" font-size="12" font-weight="700">98,449.00</text>
-  <text x="380" y="384" fill="#94A3B8" font-size="12">7.5300</text>
-
-  <rect x="280" y="398" width="135" height="24" fill="url(#bidGrad)" rx="2" />
-  <text x="55" y="414" fill="#A7F3D0" font-size="12">7.8450</text>
-  <text x="180" y="414" fill="#10B981" font-size="12" font-weight="700">98,448.50</text>
-  <text x="380" y="414" fill="#94A3B8" font-size="12">15.3750</text>
-
-  <rect x="280" y="428" width="170" height="24" fill="url(#bidGrad)" rx="2" />
-  <text x="55" y="444" fill="#A7F3D0" font-size="12">9.2000</text>
-  <text x="180" y="444" fill="#10B981" font-size="12" font-weight="700">98,448.00</text>
-  <text x="380" y="444" fill="#94A3B8" font-size="12">24.5750</text>
-
-  <!-- Live Execution Ticker at bottom of left panel -->
-  <line x1="45" y1="465" x2="475" y2="465" stroke="#1E293B" stroke-width="1" />
-  <text x="55" y="488" fill="#F8FAFC" font-size="13" font-weight="700">LAST MATCHED TRADES</text>
-  <text x="55" y="515" fill="#34D399" font-size="11">13:42:01.894210  BUY  1.450 @ 98,450.00  [#4829103]</text>
-  <text x="55" y="538" fill="#34D399" font-size="11">13:42:01.894211  BUY  0.375 @ 98,450.00  [#4829104]</text>
-  <text x="55" y="561" fill="#F43F5E" font-size="11">13:42:01.912404  SELL 0.820 @ 98,449.50  [#4829105]</text>
-  <text x="55" y="584" fill="#34D399" font-size="11">13:42:01.945112  BUY  3.100 @ 98,450.50  [#4829106]</text>
-  <text x="55" y="607" fill="#F43F5E" font-size="11">13:42:02.001928  SELL 0.500 @ 98,449.50  [#4829107]</text>
-  <text x="55" y="630" fill="#34D399" font-size="11">13:42:02.042819  BUY  2.000 @ 98,450.50  [#4829108]</text>
-
-  <!-- Top Right Panel: Nanosecond Latency Percentile Histogram -->
-  <rect x="510" y="90" width="660" height="290" rx="10" fill="url(#panelGrad)" stroke="#223049" stroke-width="1.2" />
-  <text x="535" y="125" fill="#F8FAFC" font-size="16" font-weight="700">ORDER-TO-MATCH LATENCY DISTRIBUTION</text>
-  <text x="960" y="125" fill="#38BDF8" font-size="13" font-weight="700">p99.9 &lt; 420 ns</text>
-
-  <!-- Latency Chart Area -->
-  <g transform="translate(535, 150)">
-    <!-- Grid Lines -->
-    <line x1="0" y1="0" x2="610" y2="0" stroke="#1E293B" stroke-dasharray="3 3" />
-    <line x1="0" y1="45" x2="610" y2="45" stroke="#1E293B" stroke-dasharray="3 3" />
-    <line x1="0" y1="90" x2="610" y2="90" stroke="#1E293B" stroke-dasharray="3 3" />
-    <line x1="0" y1="135" x2="610" y2="135" stroke="#1E293B" stroke-dasharray="3 3" />
-    <line x1="0" y1="180" x2="610" y2="180" stroke="#334155" stroke-width="1.5" />
-
-    <!-- Latency Curve Area -->
-    <path d="M 0 178 C 60 175, 110 160, 150 70 C 180 15, 210 20, 240 85 C 290 145, 360 170, 480 177 L 610 179 L 610 180 L 0 180 Z" fill="url(#latencyGrad)" />
-    <path d="M 0 178 C 60 175, 110 160, 150 70 C 180 15, 210 20, 240 85 C 290 145, 360 170, 480 177 L 610 179" fill="none" stroke="#38BDF8" stroke-width="2.5" />
-
-    <!-- Peak Annotation -->
-    <circle cx="195" cy="35" r="5" fill="#38BDF8" filter="url(#glow)" />
-    <line x1="195" y1="35" x2="195" y2="180" stroke="#38BDF8" stroke-dasharray="2 2" stroke-width="1" />
-    <rect x="140" y="-8" width="110" height="22" rx="4" fill="#0284C7" />
-    <text x="150" y="7" fill="#FFFFFF" font-size="11" font-weight="700">p50 = 185 ns</text>
-
-    <!-- p99 Annotation -->
-    <circle cx="320" cy="155" r="4" fill="#F59E0B" />
-    <rect x="290" y="115" width="100" height="22" rx="4" fill="#B45309" />
-    <text x="298" y="130" fill="#FFFFFF" font-size="11" font-weight="700">p99 = 310 ns</text>
-
-    <!-- X-axis Labels -->
-    <text x="0" y="200" fill="#64748B" font-size="11">50ns</text>
-    <text x="175" y="200" fill="#64748B" font-size="11">200ns</text>
-    <text x="300" y="200" fill="#64748B" font-size="11">350ns</text>
-    <text x="440" y="200" fill="#64748B" font-size="11">500ns</text>
-    <text x="570" y="200" fill="#64748B" font-size="11">1.0µs</text>
+  <!-- Top Pipeline Flow: 4 Stages -->
+  <!-- Stage 1: Ingress -->
+  <g transform="translate(54, 148)">
+    <rect width="228" height="170" rx="8" fill="#FFFFFF" stroke="#1D2B44" stroke-width="1.5" />
+    <rect width="228" height="34" rx="7" fill="#1D2B44" />
+    <text x="16" y="22" fill="#FFFFFF" font-size="12" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">01 · ORDER INGRESS</text>
+    <text x="16" y="60" fill="#1D2B44" font-size="13" font-weight="600">Producer Thread</text>
+    <text x="16" y="84" fill="#475569" font-size="11.5">LIMIT / MARKET / IOC / FOK</text>
+    <text x="16" y="104" fill="#475569" font-size="11.5">GTC · STOP · ICEBERG</text>
+    <text x="16" y="124" fill="#475569" font-size="11.5">POST_ONLY validation</text>
+    <rect x="16" y="138" width="196" height="22" rx="4" fill="#EFF6FF" />
+    <text x="114" y="153" text-anchor="middle" fill="#2563EB" font-size="10.5" font-weight="600" font-family="'JetBrains Mono', Consolas, monospace">int64_t fixed price</text>
   </g>
 
-  <!-- Bottom Right: SPSC Queue & Memory Metrics -->
-  <rect x="510" y="400" width="660" height="255" rx="10" fill="url(#panelGrad)" stroke="#223049" stroke-width="1.2" />
-  <text x="535" y="435" fill="#F8FAFC" font-size="16" font-weight="700">WAIT-FREE SPSC RING BUFFER TELEMETRY</text>
+  <line x1="282" y1="233" x2="322" y2="233" stroke="#1D2B44" stroke-width="2" marker-end="url(#arrow)" />
 
-  <!-- 3 Stats Cards -->
-  <g transform="translate(535, 455)">
-    <!-- Card 1 -->
-    <rect x="0" y="0" width="190" height="85" rx="8" fill="#131F35" stroke="#253550" stroke-width="1" />
-    <text x="15" y="25" fill="#94A3B8" font-size="11" font-weight="600">QUEUE THROUGHPUT</text>
-    <text x="15" y="55" fill="#34D399" font-size="22" font-weight="800">1.48M/s</text>
-    <text x="15" y="73" fill="#64748B" font-size="10">zero-contention ring</text>
-
-    <!-- Card 2 -->
-    <rect x="210" y="0" width="190" height="85" rx="8" fill="#131F35" stroke="#253550" stroke-width="1" />
-    <text x="225" y="25" fill="#94A3B8" font-size="11" font-weight="600">CACHE ISOLATION</text>
-    <text x="225" y="55" fill="#38BDF8" font-size="22" font-weight="800">128 Bytes</text>
-    <text x="225" y="73" fill="#64748B" font-size="10">alignas false-sharing guard</text>
-
-    <!-- Card 3 -->
-    <rect x="420" y="0" width="190" height="85" rx="8" fill="#131F35" stroke="#253550" stroke-width="1" />
-    <text x="435" y="25" fill="#94A3B8" font-size="11" font-weight="600">COMPILER SWITCHES</text>
-    <text x="435" y="55" fill="#F43F5E" font-size="22" font-weight="800">-fno-exceptions</text>
-    <text x="435" y="73" fill="#64748B" font-size="10">O3 + LTO + native arch</text>
+  <!-- Stage 2: SPSC Queue -->
+  <g transform="translate(328, 148)">
+    <rect width="244" height="170" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" />
+    <rect width="244" height="34" rx="7" fill="#EFF6FF" />
+    <line x1="0" y1="34" x2="244" y2="34" stroke="#BFDBFE" />
+    <text x="16" y="22" fill="#1D2B44" font-size="12" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">02 · SPSC RING BUFFER</text>
+    <text x="16" y="60" fill="#1D2B44" font-size="13" font-weight="600">Wait-Free Inter-Thread</text>
+    <text x="16" y="84" fill="#475569" font-size="11.5">Power-of-two bitmask wrap</text>
+    <text x="16" y="104" fill="#475569" font-size="11.5">acquire / release atomics</text>
+    <text x="16" y="124" fill="#475569" font-size="11.5">Zero mutex / kernel traps</text>
+    <rect x="16" y="138" width="212" height="22" rx="4" fill="#FFFBEB" stroke="#FDE68A" />
+    <text x="122" y="153" text-anchor="middle" fill="#B45309" font-size="10.5" font-weight="600" font-family="'JetBrains Mono', Consolas, monospace">alignas(128) head / tail</text>
   </g>
 
-  <!-- Circular Ring Buffer Graphic -->
-  <g transform="translate(535, 555)">
-    <rect x="0" y="0" width="610" height="80" rx="6" fill="#0E1726" stroke="#1E2B40" stroke-width="1" />
-    <text x="15" y="25" fill="#E2E8F0" font-size="11" font-weight="700">LOCK-FREE RING BUFFER SLOTS [SIZE = 65,536 (2^16)]</text>
-    
-    <!-- Buffer Slots Bar -->
-    <g transform="translate(15, 38)">
-      <!-- Render 16 sample slots -->
-      <rect x="0" y="0" width="32" height="28" rx="2" fill="#059669" />
-      <rect x="36" y="0" width="32" height="28" rx="2" fill="#059669" />
-      <rect x="72" y="0" width="32" height="28" rx="2" fill="#059669" />
-      <rect x="108" y="0" width="32" height="28" rx="2" fill="#059669" />
-      <rect x="144" y="0" width="32" height="28" rx="2" fill="#0284C7" />
-      <text x="149" y="19" fill="#FFFFFF" font-size="9" font-weight="700">HEAD</text>
-      <rect x="180" y="0" width="32" height="28" rx="2" fill="#1E293B" stroke="#334155" />
-      <rect x="216" y="0" width="32" height="28" rx="2" fill="#1E293B" stroke="#334155" />
-      <rect x="252" y="0" width="32" height="28" rx="2" fill="#1E293B" stroke="#334155" />
-      <rect x="288" y="0" width="32" height="28" rx="2" fill="#1E293B" stroke="#334155" />
-      <rect x="324" y="0" width="32" height="28" rx="2" fill="#1E293B" stroke="#334155" />
-      <rect x="360" y="0" width="32" height="28" rx="2" fill="#1E293B" stroke="#334155" />
-      <rect x="396" y="0" width="32" height="28" rx="2" fill="#F59E0B" />
-      <text x="401" y="19" fill="#FFFFFF" font-size="9" font-weight="700">TAIL</text>
-      <rect x="432" y="0" width="32" height="28" rx="2" fill="#059669" />
-      <rect x="468" y="0" width="32" height="28" rx="2" fill="#059669" />
-      <rect x="504" y="0" width="32" height="28" rx="2" fill="#059669" />
-      <rect x="540" y="0" width="32" height="28" rx="2" fill="#059669" />
+  <line x1="572" y1="233" x2="612" y2="233" stroke="#1D2B44" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- Stage 3: Matching Core -->
+  <g transform="translate(618, 148)">
+    <rect width="268" height="170" rx="8" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+    <rect width="268" height="34" rx="7" fill="#F0FDFA" />
+    <line x1="0" y1="34" x2="268" y2="34" stroke="#99F6E4" />
+    <text x="16" y="22" fill="#1D2B44" font-size="12" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">03 · MATCHING CORE</text>
+    <text x="16" y="60" fill="#1D2B44" font-size="13" font-weight="600">Price-Time Order Book</text>
+    <text x="16" y="84" fill="#475569" font-size="11.5">Intrusive DLL per price Level</text>
+    <text x="16" y="104" fill="#475569" font-size="11.5">O(1) tail enqueue &amp; cancel</text>
+    <text x="16" y="124" fill="#475569" font-size="11.5">Pre-allocated Pool + PMR</text>
+    <rect x="16" y="138" width="236" height="22" rx="4" fill="#F0FDFA" stroke="#99F6E4" />
+    <text x="134" y="153" text-anchor="middle" fill="#0D9488" font-size="10.5" font-weight="600" font-family="'JetBrains Mono', Consolas, monospace">alignas(64) Order &lt;= 128B</text>
+  </g>
+
+  <line x1="886" y1="233" x2="926" y2="233" stroke="#1D2B44" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- Stage 4: Event Bus -->
+  <g transform="translate(932, 148)">
+    <rect width="214" height="170" rx="8" fill="#FFFFFF" stroke="#1D2B44" stroke-width="1.5" />
+    <rect width="214" height="34" rx="7" fill="#1D2B44" />
+    <text x="16" y="22" fill="#FFFFFF" font-size="12" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">04 · EVENT BUS</text>
+    <text x="16" y="60" fill="#1D2B44" font-size="13" font-weight="600">Zero-Copy Unions</text>
+    <text x="16" y="84" fill="#475569" font-size="11.5">Trade / Fill / PartialFill</text>
+    <text x="16" y="104" fill="#475569" font-size="11.5">Rest / Cancel / Reject</text>
+    <text x="16" y="124" fill="#475569" font-size="11.5">Monotonic seq + now_ns()</text>
+    <rect x="16" y="138" width="182" height="22" rx="4" fill="#F1F5F9" />
+    <text x="107" y="153" text-anchor="middle" fill="#1D2B44" font-size="10.5" font-weight="600" font-family="'JetBrains Mono', Consolas, monospace">trivially_copyable</text>
+  </g>
+
+  <!-- Lower Section: Memory Layout & Intrusive Order Book Visual -->
+  <g transform="translate(54, 360)">
+    <rect width="1092" height="270" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" />
+    <text x="24" y="34" fill="#1D2B44" font-size="14" font-weight="700">Memory Layout: Cache-Line Alignment &amp; Intrusive Price-Level Queue</text>
+    <text x="1068" y="34" text-anchor="end" fill="#64748B" font-size="11.5" font-family="'JetBrains Mono', Consolas, monospace">Zero dynamic new/delete after startup</text>
+    <line x1="24" y1="48" x2="1068" y2="48" stroke="#E2E8F0" />
+
+    <!-- Left Sub-diagram: Intrusive Level -> Orders -->
+    <g transform="translate(24, 68)">
+      <text x="0" y="14" fill="#475569" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">PRICE LEVEL [BID 98450.00]</text>
+      <rect x="0" y="26" width="144" height="72" rx="6" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.3" />
+      <text x="12" y="48" fill="#1D2B44" font-size="11.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">Level</text>
+      <text x="12" y="66" fill="#475569" font-size="10" font-family="'JetBrains Mono', Consolas, monospace">head* · tail*</text>
+      <text x="12" y="84" fill="#0D9488" font-size="10" font-family="'JetBrains Mono', Consolas, monospace">total_qty, count</text>
+
+      <line x1="144" y1="62" x2="180" y2="62" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrowBlue)" />
+
+      <!-- Order Node 1 -->
+      <rect x="186" y="26" width="128" height="72" rx="6" fill="#FAF9F6" stroke="#1D2B44" stroke-width="1.3" />
+      <text x="198" y="47" fill="#1D2B44" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">Order #101</text>
+      <text x="198" y="65" fill="#475569" font-size="10" font-family="'JetBrains Mono', Consolas, monospace">prev: null</text>
+      <text x="198" y="83" fill="#2563EB" font-size="10" font-family="'JetBrains Mono', Consolas, monospace">next: &amp;#102</text>
+
+      <line x1="314" y1="62" x2="348" y2="62" stroke="#2563EB" stroke-width="1.6" marker-end="url(#arrowBlue)" />
+
+      <!-- Order Node 2 -->
+      <rect x="354" y="26" width="128" height="72" rx="6" fill="#FAF9F6" stroke="#1D2B44" stroke-width="1.3" />
+      <text x="366" y="47" fill="#1D2B44" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">Order #102</text>
+      <text x="366" y="65" fill="#475569" font-size="10" font-family="'JetBrains Mono', Consolas, monospace">prev: &amp;#101</text>
+      <text x="366" y="83" fill="#2563EB" font-size="10" font-family="'JetBrains Mono', Consolas, monospace">next: &amp;#103</text>
+
+      <line x1="482" y1="62" x2="516" y2="62" stroke="#2563EB" stroke-width="1.6" marker-end="url(#arrowBlue)" />
+
+      <!-- Order Node 3 -->
+      <rect x="522" y="26" width="128" height="72" rx="6" fill="#FAF9F6" stroke="#1D2B44" stroke-width="1.3" />
+      <text x="534" y="47" fill="#1D2B44" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">Order #103</text>
+      <text x="534" y="65" fill="#475569" font-size="10" font-family="'JetBrains Mono', Consolas, monospace">prev: &amp;#102</text>
+      <text x="534" y="83" fill="#64748B" font-size="10" font-family="'JetBrains Mono', Consolas, monospace">next: null</text>
+
+      <!-- Backing Pool Bar -->
+      <rect x="0" y="122" width="650" height="54" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="4 3" />
+      <text x="14" y="144" fill="#1D2B44" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">Backing Intrusive MemoryPool&lt;Order&gt;</text>
+      <text x="14" y="164" fill="#64748B" font-size="10.5">All Order nodes live in one contiguous pre-allocated slab · Freed slots embed next_free* in-place</text>
+    </g>
+
+    <!-- Right Sub-diagram: Cache-line Separation -->
+    <g transform="translate(710, 68)">
+      <text x="0" y="14" fill="#475569" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">SPSC FALSE-SHARING GUARD</text>
+
+      <rect x="0" y="26" width="358" height="44" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" />
+      <text x="14" y="53" fill="#1D2B44" font-size="11.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">Line 0–1 (128B)</text>
+      <text x="344" y="53" text-anchor="end" fill="#2563EB" font-size="11" font-family="'JetBrains Mono', Consolas, monospace">atomic&lt;size_t&gt; head_</text>
+
+      <rect x="0" y="78" width="358" height="36" rx="5" fill="#FFFBEB" stroke="#B45309" stroke-dasharray="3 2" />
+      <text x="179" y="100" text-anchor="middle" fill="#B45309" font-size="10.5" font-weight="600" font-family="'JetBrains Mono', Consolas, monospace">alignas(128) cache-line isolation barrier</text>
+
+      <rect x="0" y="122" width="358" height="44" rx="5" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.2" />
+      <text x="14" y="149" fill="#1D2B44" font-size="11.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">Line 2–3 (128B)</text>
+      <text x="344" y="149" text-anchor="end" fill="#0D9488" font-size="11" font-family="'JetBrains Mono', Consolas, monospace">atomic&lt;size_t&gt; tail_</text>
     </g>
   </g>
 </svg>

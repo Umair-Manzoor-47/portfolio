@@ -1,36 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="100%" height="100%" style="background:#0F172A; font-family:'JetBrains Mono', Consolas, sans-serif;">
-  <rect width="600" height="400" fill="#0B132B" />
-  <rect x="20" y="20" width="560" height="360" rx="8" fill="#131C31" stroke="#253550" stroke-width="1.2" />
-  
-  <text x="40" y="55" fill="#38BDF8" font-size="14" font-weight="700">LINEAR BUMP ARENA :: O(1) FORWARD POINTER</text>
-  <text x="40" y="75" fill="#64748B" font-size="11">std::align byte boundary enforcement + instant bulk reset</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" font-family="'Work Sans', -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#CBD5E1" opacity="0.6" />
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#1D2B44" />
+    </marker>
+  </defs>
 
-  <!-- Arena diagram -->
-  <g transform="translate(40, 100)">
-    <rect x="0" y="0" width="520" height="70" rx="6" fill="#1E293B" stroke="#334155" />
-    
-    <!-- Allocated block -->
-    <rect x="0" y="0" width="310" height="70" rx="6" fill="#0284C7" />
-    <text x="20" y="40" fill="#FFFFFF" font-size="14" font-weight="700">ALLOCATED BYTES (3,480 B)</text>
+  <rect width="600" height="450" fill="#FAF9F6" />
+  <rect width="600" height="450" fill="url(#dots)" />
 
-    <!-- Bump pointer marker -->
-    <line x1="310" y1="0" x2="310" y2="70" stroke="#F59E0B" stroke-width="3" />
-    <polygon points="305,-8 315,-8 310,0" fill="#F59E0B" />
-    <text x="270" y="-14" fill="#FBBF24" font-size="11" font-weight="700">BUMP PTR</text>
+  <text x="28" y="42" fill="#1D2B44" font-size="16" font-weight="700">Linear Bump Arena</text>
+  <text x="28" y="62" fill="#64748B" font-size="11.5" font-family="'JetBrains Mono', Consolas, monospace">Sequential pointer bump + std::align padding</text>
+  <line x1="28" y1="76" x2="572" y2="76" stroke="#E2E8F0" />
 
-    <!-- Free space -->
-    <text x="340" y="40" fill="#64748B" font-size="12">UNALLOCATED CAPACITY (29,320 B)</text>
+  <!-- Contiguous Buffer -->
+  <g transform="translate(28, 114)">
+    <text x="0" y="-10" fill="#475569" font-size="10.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">ALLOCATE PHASE (O(1) PER CALL)</text>
+    <rect width="544" height="68" rx="6" fill="#FFFFFF" stroke="#1D2B44" stroke-width="1.4" />
+
+    <rect x="6" y="8" width="110" height="52" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" />
+    <text x="61" y="31" text-anchor="middle" fill="#1D2B44" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">int[4]</text>
+    <text x="61" y="47" text-anchor="middle" fill="#64748B" font-size="9.5" font-family="'JetBrains Mono', Consolas, monospace">align 4</text>
+
+    <rect x="120" y="8" width="32" height="52" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-dasharray="2 2" />
+    <text x="136" y="38" text-anchor="middle" fill="#B45309" font-size="9" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">PAD</text>
+
+    <rect x="156" y="8" width="150" height="52" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" />
+    <text x="231" y="31" text-anchor="middle" fill="#1D2B44" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">Transform</text>
+    <text x="231" y="47" text-anchor="middle" fill="#64748B" font-size="9.5" font-family="'JetBrains Mono', Consolas, monospace">align 16</text>
+
+    <rect x="312" y="8" width="226" height="52" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="3 2" />
+    <text x="425" y="38" text-anchor="middle" fill="#64748B" font-size="11" font-family="'JetBrains Mono', Consolas, monospace">Unallocated Capacity</text>
+
+    <!-- Offset Arrow -->
+    <line x1="309" y1="98" x2="309" y2="74" stroke="#2563EB" stroke-width="2" marker-end="url(#arr)" />
+    <text x="309" y="114" text-anchor="middle" fill="#2563EB" font-size="10.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">offset += aligned_size</text>
   </g>
 
-  <!-- Explanation box -->
-  <g transform="translate(40, 200)">
-    <rect x="0" y="0" width="520" height="95" rx="6" fill="#0E1726" stroke="#1E2B40" stroke-width="1" />
-    <text x="15" y="25" fill="#94A3B8" font-size="11" font-weight="700">INSTANT BULK RESET</text>
-    <text x="15" y="50" fill="#34D399" font-size="12" font-weight="700">void reset() noexcept { offset_ = 0; } // 0 CPU DEALLOC OVERHEAD</text>
-    <text x="15" y="75" fill="#64748B" font-size="11">Ideal for per-frame or per-request workloads where all objects share lifetime.</text>
+  <!-- Bulk Reset Phase -->
+  <g transform="translate(28, 266)">
+    <text x="0" y="-10" fill="#0D9488" font-size="10.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">END OF FRAME / REQUEST — BULK RESET()</text>
+    <rect width="544" height="58" rx="6" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.3" />
+    <text x="272" y="34" text-anchor="middle" fill="#0D9488" font-size="12" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">offset = 0  (entire scratchpad reclaimed in 1 store)</text>
   </g>
 
-  <!-- Bottom Metric Callout -->
-  <rect x="40" y="315" width="520" height="45" rx="4" fill="#0F172A" stroke="#334155" stroke-width="1" />
-  <text x="55" y="342" fill="#38BDF8" font-size="12" font-weight="700">O(1) ALLOCATION TIME :: ZERO LOCK CONTENTION OR SYS CALLS</text>
+  <!-- Note -->
+  <rect x="28" y="356" width="544" height="64" rx="6" fill="#FFFFFF" stroke="#CBD5E1" />
+  <text x="44" y="381" fill="#1D2B44" font-size="11.5" font-weight="700">Ideal For</text>
+  <text x="44" y="401" fill="#475569" font-size="11">Per-frame command buffers, level loading, and per-request backend scratch memory.</text>
 </svg>

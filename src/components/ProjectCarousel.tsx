@@ -1,6 +1,7 @@
 import React, { useRef, useEffect, useCallback } from 'react';
 import { Project } from '../types';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { useReveal } from '../hooks/useReveal';
 
 interface ProjectCarouselProps {
   projects: Project[];
@@ -10,6 +11,7 @@ interface ProjectCarouselProps {
 export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ projects, onSelectProject }) => {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const isAdjustingRef = useRef(false);
+  const sectionReveal = useReveal(0.08);
 
   // Repeat projects 3 times: [Set 0 (clone), Set 1 (main), Set 2 (clone)]
   const loopedProjects = [
@@ -89,25 +91,29 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ projects, onSe
   };
 
   return (
-    <section id="projects" className="w-full bg-white py-12 sm:py-20 border-t border-neutral-100 relative">
+    <section
+      id="projects"
+      ref={sectionReveal.ref}
+      className={`reveal ${sectionReveal.visible ? 'is-visible' : ''} w-full bg-white py-12 sm:py-20 border-t border-neutral-100 relative`}
+    >
       <div className="max-w-[1400px] mx-auto px-4 sm:px-8 relative">
         
-        {/* Left Arrow Button (Davis Ryan dark circular style) */}
+        {/* Left Arrow Button */}
         <button
           onClick={() => scrollByDirection('left')}
-          className="absolute left-2 sm:left-4 top-[40%] -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-[#1D2B44]/90 hover:bg-[#152033] text-white flex items-center justify-center shadow-lg transition-transform hover:scale-105"
+          className="group absolute left-2 sm:left-4 top-[40%] -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-[#1D2B44]/90 hover:bg-[#152033] text-white flex items-center justify-center shadow-lg transition-all duration-200 hover:scale-105 active:scale-95"
           aria-label="Scroll left"
         >
-          <ChevronLeft className="w-6 h-6" />
+          <ChevronLeft className="w-6 h-6 transition-transform duration-200 group-hover:-translate-x-0.5" />
         </button>
 
-        {/* Right Arrow Button (Davis Ryan dark circular style) */}
+        {/* Right Arrow Button */}
         <button
           onClick={() => scrollByDirection('right')}
-          className="absolute right-2 sm:right-4 top-[40%] -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-[#1D2B44]/90 hover:bg-[#152033] text-white flex items-center justify-center shadow-lg transition-transform hover:scale-105"
+          className="group absolute right-2 sm:right-4 top-[40%] -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-[#1D2B44]/90 hover:bg-[#152033] text-white flex items-center justify-center shadow-lg transition-all duration-200 hover:scale-105 active:scale-95"
           aria-label="Scroll right"
         >
-          <ChevronRight className="w-6 h-6" />
+          <ChevronRight className="w-6 h-6 transition-transform duration-200 group-hover:translate-x-0.5" />
         </button>
 
         {/* Horizontal Infinite Scrollable Row (NO scroll-smooth class here so wrap jumps are 0ms instant) */}
@@ -121,19 +127,21 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ projects, onSe
               key={project.uniqueKey}
               className="w-[320px] sm:w-[380px] shrink-0 flex flex-col justify-between group"
             >
-              {/* Image Preview Box (Uses mascot with contain/padding for Otterus, cover for others) */}
-              <div 
+              {/* Image Preview Box (Clean paper backdrop for SVG diagrams, full-bleed cover for real media) */}
+              <div
                 onClick={() => onSelectProject(project)}
-                className="w-full h-56 sm:h-64 bg-neutral-900 border border-neutral-200 overflow-hidden cursor-pointer flex items-center justify-center shadow-sm group-hover:shadow-md transition-shadow"
+                className={`w-full h-56 sm:h-64 border border-neutral-200 overflow-hidden cursor-pointer flex items-center justify-center shadow-sm transition-all duration-300 group-hover:shadow-md group-hover:-translate-y-1 ${
+                  project.coverImage.endsWith('.svg') ? 'bg-[#FAF9F6] p-2' : 'bg-neutral-900'
+                }`}
               >
                 <img
                   src={project.coverImage}
                   alt={project.title}
                   className={`w-full h-full ${
-                    project.id === 'otterus2d'
-                      ? 'object-contain p-5'
-                      : 'object-cover'
-                  } group-hover:scale-105 transition-transform duration-500`}
+                    project.coverImage.endsWith('.svg')
+                      ? 'object-contain'
+                      : 'object-cover group-hover:scale-105'
+                  } transition-transform duration-500`}
                 />
               </div>
 
@@ -148,7 +156,7 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ projects, onSe
 
                 <button
                   onClick={() => onSelectProject(project)}
-                  className="mt-3.5 px-7 py-2 rounded-lg bg-[#1D2B44] hover:bg-[#152033] text-white text-xs font-bold tracking-wider uppercase transition-colors shadow-sm"
+                  className="mt-3.5 px-7 py-2 rounded-lg bg-[#1D2B44] hover:bg-[#152033] text-white text-xs font-bold tracking-wider uppercase transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] shadow-sm"
                 >
                   Learn More
                 </button>

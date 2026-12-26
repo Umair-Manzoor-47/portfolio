@@ -1,320 +1,357 @@
 import { Project, ExperienceItem, EducationItem } from '../types';
 
 export const PROJECTS_DATA: Project[] = [
-  // 1. OTTERUS2D RUNTIME ENGINE (First Project)
+  // 1. OTTERUS2D ENGINE & EDITOR
   {
     id: 'otterus2d',
-    title: 'Otterus2D Runtime Engine',
+    title: 'Otterus2D Engine & Editor',
     badgeLabel: 'Otterus2D Engine',
-    subtitle: 'Modular C++20 / OpenGL 4.5 Core System',
-    shortSummary:
-      'A modular systems runtime built from scratch in C++20 and OpenGL 4.5 Core with dynamic batch rendering, decoupled static libraries, and embedded Lua scripting.',
+    subtitle: 'C++20 / OpenGL 4.5 2D Engine & Dockable Editor',
+    shortSummary: '2D game engine and desktop editor built from scratch in C++20 and OpenGL 4.5.',
     category: 'systems',
-    categoryLabel: 'Systems & Low-Latency',
+    categoryLabel: 'Engines & Graphics',
     status: 'Active',
-    year: '2024 – 2026',
-    role: 'Author',
-    coverImage: './media/otterus2d/otterus_mascot_512.png',
-    bannerImage: './media/otterus2d/banner_editor_splash.png',
+    year: '2026',
+    role: 'Solo Author',
+    coverImage: './media/otterus2d/editor_hero.jpg',
+    bannerImage: './media/otterus2d/banner_scene.jpg',
+    showcaseVideo: './media/otterus2d/showcase.mp4',
+    showcaseVideoPoster: './media/otterus2d/editor_hero.jpg',
+    showcaseVideoCaption: 'Live engine capture: dockable editor, tilemaps, 2D lighting, Box2D physics, and Lua scripting.',
     architectureDiagram: './media/otterus2d/architecture.svg',
-    architectureCaption: 'Otterus2D Architecture: Layered static libraries separating Editor, Core runtime, and Subsystems (Window, Rendering, Physics, Sound).',
+    architectureCaption: 'Strict downward dependency flow across 7 static subsystems.',
     pillars: [
       {
-        title: 'Dynamic Batching.',
+        title: 'Batched 2D & Lighting.',
         image: './media/otterus2d/CozyScene.gif',
-        text: 'Engineered a modular C++20 / OpenGL 4.5 rendering pipeline that batches textured quads into shared vertex buffers, minimizing GPU draw calls and state changes.'
+        text: 'OpenGL 4.5 batch renderer sorting sprites by texture and layer depth. Includes frustum culling and a dual-FBO 2D lighting pass.'
       },
       {
-        title: 'Decoupled Static Libs.',
-        image: './media/otterus2d/Otterus2D_SplashBanner.png',
-        text: 'Organized the entire engine architecture into isolated static libraries with explicit interface boundaries: Renderer, Math, ECS, Audio, and Scripting.'
+        title: 'Editor & Physics.',
+        image: './media/otterus2d/pillar_physics.jpg',
+        text: 'Dockable Dear ImGui IDE with offscreen viewport, tilemap editor, and runtime ECS inspector. Play mode runs on an isolated Box2D scene clone.'
       },
       {
-        title: 'Embedded Scripting.',
-        image: './media/otterus2d/Otterus2D_AppIcon.png',
-        text: 'Embedded Lua 5.3 via Sol3 to expose scene nodes, physics callbacks, and camera controls to external scripts without requiring engine recompilation.'
+        title: 'Lua 5.4 Scripting.',
+        image: './media/otterus2d/pillar_lua.jpg',
+        text: 'Sol3 bindings expose entities, input, physics callbacks, timers, and cameras to Lua. Gameplay iterates without recompiling C++.'
       }
     ],
     externalLinks: {
       github: 'https://github.com/Umair-Manzoor-47/Otterus2D',
       docs: 'https://github.com/Umair-Manzoor-47/Otterus2D-docs'
     },
-    tags: ['C++20', 'OpenGL 4.5', 'EnTT ECS', 'Box2D', 'Lua 5.3', 'ImGui'],
+    tags: ['C++20', 'OpenGL 4.5', 'EnTT ECS', 'Box2D 2.4', 'Lua 5.4', 'Dear ImGui', 'CMake / vcpkg'],
     metrics: [
-      { label: 'Graphics API', value: 'OpenGL 4.5 Core' },
-      { label: 'Scripting Core', value: 'Lua 5.3 / Sol3' },
-      { label: 'Physics', value: 'Box2D Integration' },
-      { label: 'Architecture', value: 'Layered Static Libs' }
+      { label: 'Stack', value: 'C++20 / OpenGL 4.5' },
+      { label: 'Modules', value: '7 Static Libs' },
+      { label: 'Scripting', value: 'Lua 5.4 + Sol3' },
+      { label: 'Physics / UI', value: 'Box2D 2.4 / ImGui' }
     ],
     deepDive: {
-      overview:
-        'Built entirely outside of work hours to master low-level systems programming and hardware graphics pipelines. Otterus2D organizes functionality into cleanly separated static libraries with explicit boundaries.',
+      overview: 'Built from scratch outside work to own every layer of a real-time engine — rendering, serialization, asset identity, and build boundaries.',
       keyArchitecture: [
         {
-          title: 'Dynamic Quad Batch Renderer',
-          detail: 'Batches textured quads and primitives into dynamic vertex buffers, minimizing OpenGL state switches and draw calls.'
+          title: '7 Isolated Static Libraries',
+          detail: 'Rendering, Physics, Sound, Window, Filesystem, Utilities, and Logger sit strictly below Core and Editor. Zero cyclic dependencies.'
         },
         {
-          title: 'Data-Oriented Entity Architecture',
-          detail: 'Integrates EnTT for linear, cache-friendly iterations over decoupled Plain Data components.'
+          title: 'Runtime ECS Reflection',
+          detail: 'EnTT meta reflection drives both the ImGui inspector and JSON scene serialization from one source of truth.'
         },
         {
-          title: 'Embedded Lua 5.3 Runtime',
-          detail: 'Exposes entity management, camera controllers, and physics contact listener callbacks to Lua scripts via Sol3.'
+          title: '64-Bit UID Asset Database',
+          detail: 'Sidecar .meta files track textures, audio, fonts, and scripts by stable UID with drag-and-drop hot reload.'
+        },
+        {
+          title: 'Reproducible Tooling',
+          detail: 'One-command CMake presets with vcpkg manifest mode.'
         }
       ],
       technicalTakeaways: [
-        'Documented extensively in a dedicated documentation repository.',
-        'Built a complete desktop editor shell with docking panels, scene framebuffer viewports, and structured logging.'
+        'Dedicated Sphinx/ReadTheDocs repository for architecture, ECS, and Lua references.'
       ]
     }
   },
 
-  // 2. HOLT MATCHING ENGINE
+  // 2. LITTLE KING UNCHAINED (STEAM PC)
+  {
+    id: 'little-king-unchained',
+    title: 'Little King Unchained',
+    badgeLabel: 'Little King (Steam)',
+    subtitle: 'Commercial PC Release on Steam · Main Code Engineer',
+    shortSummary: 'Main code engineer on a shipped Steam PC title — core gameplay systems, profiling, and release.',
+    category: 'backend',
+    categoryLabel: 'Shipped PC Title',
+    status: 'Shipped on Steam',
+    year: '2026',
+    role: 'Main Code Engineer',
+    coverImage: './media/little-king/header.jpg',
+    bannerImage: './media/little-king/header.jpg',
+    architectureDiagram: './media/little-king/architecture.svg',
+    architectureCaption: 'Fixed-timestep loop, hierarchical state machines, object pools, and Steamworks.',
+    pillars: [
+      {
+        title: 'Core Systems & HSM.',
+        image: './media/little-king/screenshot1.jpg',
+        text: 'Fixed-timestep gameplay loop with hierarchical state machines for player, AI, and UI. Input abstraction supports keyboard and gamepads cleanly.'
+      },
+      {
+        title: 'GC & Frame Pacing.',
+        image: './media/little-king/screenshot2.jpg',
+        text: 'Eliminated per-frame heap allocations via object pools and struct events. Held steady 60 FPS without GC hitches.'
+      },
+      {
+        title: 'Steam Launch.',
+        image: './media/little-king/screenshot3.jpg',
+        text: 'Owned engineering from prototype through Steam release (App ID 4681910), including Steamworks SDK integration and build packaging.'
+      }
+    ],
+    externalLinks: {
+      steam: 'https://store.steampowered.com/app/4681910/Little_King_Unchained/'
+    },
+    tags: ['C#', 'Unity', 'Systems Architecture', 'Memory Profiling', 'Steamworks', 'PC Release'],
+    metrics: [
+      { label: 'Platform', value: 'Steam (PC)' },
+      { label: 'Role', value: 'Main Code Engineer' },
+      { label: 'Scope', value: 'Prototype → Launch' },
+      { label: 'Focus', value: 'Core Systems & Profiling' }
+    ],
+    deepDive: {
+      overview: 'Owned core runtime architecture, frame-time profiling, and commercial PC release engineering.',
+      keyArchitecture: [
+        {
+          title: 'Struct Event Payloads',
+          detail: 'Replaced delegate/closure callbacks on hot paths with value-type event structs to eliminate boxing and GC churn.'
+        },
+        {
+          title: 'Input Buffering Window',
+          detail: 'Queued discrete frame-stamped inputs across fixed simulation steps so combat stays responsive under variable display refresh.'
+        }
+      ],
+      technicalTakeaways: []
+    }
+  },
+
+  // 3. HOLT MATCHING ENGINE
   {
     id: 'holt',
-    title: 'Holt',
+    title: 'Holt Matching Engine',
     badgeLabel: 'Holt Engine',
-    subtitle: 'Low-Latency HFT Matching Engine',
-    shortSummary:
-      'Ultra-low latency electronic matching engine built in C++20 for deterministic throughput, using wait-free SPSC ring buffers and zero dynamic heap allocations on the hot path.',
+    subtitle: 'Deterministic C++20 Electronic Order Matching Engine',
+    shortSummary: 'Zero-allocation C++20 matching engine with wait-free SPSC queues and O(1) intrusive order book.',
     category: 'systems',
-    categoryLabel: 'Systems & Low-Latency',
+    categoryLabel: 'Low-Latency Systems',
     status: 'Active WIP',
     year: '2026',
-    role: 'Author',
+    role: 'Solo Author',
     coverImage: './media/holt/hero_terminal.svg',
     bannerImage: './media/holt/hero_terminal.svg',
     architectureDiagram: './media/holt/architecture.svg',
-    architectureCaption: 'Holt Dataflow Pipeline: SPSC lock-free ingress, cache-aligned matching core, and zero-allocation intrusive order book.',
+    architectureCaption: 'Wait-free SPSC ingress, cache-aligned matching core, intrusive pool, and zero-copy event bus.',
     pillars: [
       {
-        title: 'Throughput.',
+        title: 'Intrusive Order Book.',
         image: './media/holt/pillar1_orderbook.svg',
-        text: 'To achieve 1.48M matches per second, orders embed doubly linked list pointers for O(1) price-level operations. Price points are tracked as 64-bit fixed-point integers to eliminate IEEE-754 floating point imprecision.'
+        text: 'Doubly-linked lists embedded directly in alignas(64) Order structs give O(1) inserts and O(1) cancels. Fixed-point int64_t pricing (scale 10000).'
       },
       {
-        title: 'Determinism.',
+        title: 'Zero-Heap Hot Path.',
         image: './media/holt/pillar2_latency.svg',
-        text: 'Tail latency spikes in matching engines are overwhelmingly caused by OS thread scheduling and heap allocator locks. Compiling under -fno-exceptions and pinning the matching thread to isolated CPU cores yields flat p99.9 latency under 420ns.'
+        text: 'Pre-allocated intrusive MemoryPool and monotonic PMR buffers eliminate new/delete during matching. Built with -fno-exceptions.'
       },
       {
-        title: 'Cache Isolation.',
+        title: 'Cache-Isolated SPSC.',
         image: './media/holt/pillar3_ringbuffer.svg',
-        text: 'The ingress order queue is implemented as a wait-free single-producer single-consumer circular ring buffer. Head and tail atomic cursors are separated by alignas(128) byte boundaries, eliminating cacheline ping-pong between cores.'
+        text: 'Wait-free power-of-two ring buffer using acquire/release atomics. head_ and tail_ sit on separate 128-byte cache lines.'
       }
     ],
     externalLinks: {
       github: 'https://github.com/Umair-Manzoor-47/Holt'
     },
-    tags: ['C++20', 'Lock-Free SPSC', 'Memory Pool', 'PMR', 'Cacheline Alignment'],
+    tags: ['C++20', 'Lock-Free SPSC', 'Intrusive Lists', 'Memory Pool', 'PMR', 'Cache Alignment'],
     metrics: [
-      { label: 'Hot Path Allocations', value: '0 Bytes Heap' },
-      { label: 'Queue Sync', value: 'Wait-Free SPSC' },
-      { label: 'Order Cancellation', value: 'O(1) Intrusive' },
-      { label: 'Cache Boundary', value: 'alignas(128)' }
+      { label: 'Hot-Path Heap', value: '0 Allocs' },
+      { label: 'Concurrency', value: 'Wait-Free SPSC' },
+      { label: 'Cancel', value: 'O(1) Intrusive' },
+      { label: 'Padding', value: 'alignas(128)' }
     ],
     deepDive: {
-      overview:
-        'Engineered to achieve sub-microsecond determinism without OS lock contention or heap jitter. All structures are cache-aligned and pre-allocated before trading starts.',
+      overview: 'Built from first principles to remove OS locks, heap allocations, floating-point drift, and false sharing from the matching path.',
       keyArchitecture: [
         {
-          title: 'Wait-Free SPSC Queue',
-          detail: 'Uses power-of-two ring buffer masking and 128-byte cursor separation to isolate producer and consumer cache lines, strictly eliminating false sharing.'
+          title: 'Order Semantics',
+          detail: 'FIFO price-time priority supporting LIMIT, MARKET, IOC, FOK, GTC, STOP, STOP_LIMIT, POST_ONLY, and ICEBERG.'
         },
         {
-          title: 'Intrusive Memory Pool & PMR',
-          detail: 'Guarantees zero dynamic memory allocations on the critical path using an embedded free-list pool and monotonic buffer resources.'
+          title: 'Zero-Copy Event Union Bus',
+          detail: 'Trade, Fill, Rest, Cancel, and Reject records pack into trivially copyable unions with monotonic sequence numbers.'
         },
         {
-          title: 'O(1) Price-Time Priority Levels',
-          detail: 'Order records embed doubly linked list pointers for constant-time queue insertions and cancellations at any price point.'
-        },
-        {
-          title: 'Zero-Copy Event Bus',
-          detail: 'Trade, fill, and reject events are packed into flat union records with nanosecond timestamps for low-overhead streaming.'
+          title: 'Compile-Time Contracts',
+          detail: 'Strict static_assert layout checks (sizeof(Order) <= 128) under -Wall -Wextra -Wpedantic.'
         }
       ],
       technicalTakeaways: [
-        'Compiled under -fno-exceptions and strict compiler flags (-Wall -Wextra -Wpedantic).',
-        'Avoids floating-point imprecision via fixed-point price representation (PRICE_SCALE = 10000).'
+        'Next up: tick-to-trade microbenchmark harness and binary protocol gateway.'
       ]
     }
   },
 
-  // 3. MEM-ALLOCATOR
-  {
-    id: 'mem-allocator',
-    title: 'Custom Memory Allocators',
-    badgeLabel: 'Memory Allocators',
-    subtitle: 'Deterministic Memory Management Suite',
-    shortSummary:
-      'High-performance custom memory allocators (Linear Bump, LIFO Stack with markers, Intrusive Free-List Pool, Tracking) eliminating runtime heap fragmentation.',
-    category: 'systems',
-    categoryLabel: 'Systems & Low-Latency',
-    status: 'Completed',
-    year: '2026',
-    role: 'Author',
-    coverImage: './media/mem-allocator/hero_visualizer.svg',
-    bannerImage: './media/mem-allocator/hero_visualizer.svg',
-    architectureDiagram: './media/mem-allocator/architecture.svg',
-    architectureCaption: 'Allocator Suite: Linear Bump Arena, LIFO Stack with markers, and Intrusive Chunk Pool with zero metadata waste.',
-    pillars: [
-      {
-        title: 'Arena Bumping.',
-        image: './media/mem-allocator/pillar1_arena.svg',
-        text: 'Sequential forward pointer bumping with std::align enforcement provides O(1) allocations taking 3-5 CPU clock cycles. Frame or per-request scratch memory is purged instantaneously via a zero-cost bulk pointer reset.'
-      },
-      {
-        title: 'Stack Snapshots.',
-        image: './media/mem-allocator/pillar2_stack.svg',
-        text: 'Hierarchical Marker checkpoints snapshot buffer offsets so transient computational tasks can allocate freely and rewind (free_to_marker) with zero fragmentation or memory leaks.'
-      },
-      {
-        title: 'Zero Metadata Waste.',
-        image: './media/mem-allocator/pillar3_pool.svg',
-        text: 'The fixed-size chunk pool embeds its singly linked free-list pointers directly inside unused block payloads. 100% of memory capacity is reserved for live data with zero external metadata overhead.'
-      }
-    ],
-    externalLinks: {
-      github: 'https://github.com/Umair-Manzoor-47/Mem-Allocator'
-    },
-    tags: ['C++20', 'Custom Allocators', 'Doctest', 'CMake', 'Raylib'],
-    metrics: [
-      { label: 'Bump Arena Alloc', value: 'O(1)' },
-      { label: 'Stack Rewind', value: 'Marker Rollback' },
-      { label: 'Pool Fragmentation', value: '0% External' },
-      { label: 'Test Coverage', value: '100% Doctest' }
-    ],
-    deepDive: {
-      overview:
-        'General-purpose heap allocators suffer from unpredictable latency spikes and fragmentation. This suite provides deterministic alternatives tailored for high-throughput backend services and real-time execution loops.',
-      keyArchitecture: [
-        {
-          title: 'Linear Bump Arena',
-          detail: 'Sequential forward pointer bumping with std::align byte boundary enforcement and instantaneous bulk buffer resets.'
-        },
-        {
-          title: 'LIFO Stack with Markers',
-          detail: 'Supports hierarchical Marker snapshots and rewinds (free_to_marker) for transient per-task buffers.'
-        },
-        {
-          title: 'Intrusive Free-List Pool',
-          detail: 'Fixed-size chunk allocator storing pointers directly within unused blocks, achieving zero external metadata overhead.'
-        },
-        {
-          title: 'STL-Compliant Tracking Wrapper',
-          detail: 'Plugs directly into standard containers (std::vector) to record live vs peak byte metrics via thread-safe AllocatorStats.'
-        }
-      ],
-      technicalTakeaways: [
-        'Includes an interactive Raylib visualizer demonstrating alignment gaps, slot recycling, and buffer usage.',
-        'Validated with unit tests covering alignment boundary corner-cases and arena exhaustion.'
-      ]
-    }
-  },
-
-  // 4. SCARY TEACHER PRODUCTION TITLES & AWS BACKEND
+  // 4. PRODUCTION AWS BACKEND & MOBILE SYSTEMS (ZNK / GENITEAM)
   {
     id: 'scary-teacher-titles',
-    title: 'High-Scale Production Systems & AWS Backend',
-    badgeLabel: 'Cloud Backend & Scale',
-    subtitle: 'ZnK / GenITeam (50M+ Combined Users)',
-    shortSummary:
-      'Engineered cloud backend infrastructure on AWS for short video media streaming and optimized production performance systems across titles serving 50M+ users.',
+    title: 'AWS Media Backend & Mobile Systems',
+    badgeLabel: 'AWS & Live Systems',
+    subtitle: 'ZnK / GenITeam · Production Systems (10M+ Downloads)',
+    shortSummary: 'AWS S3/CloudFront video streaming, live telemetry, and C# GC profiling across 10M+ download apps.',
     category: 'backend',
-    categoryLabel: 'Backend & Production',
-    status: 'Live (50M+ Users)',
-    year: '2026',
-    role: 'Software Engineer (ZnK)',
+    categoryLabel: 'Cloud & Production',
+    status: 'Live (10M+ Downloads)',
+    year: '2026 – Present',
+    role: 'Software Engineer',
     coverImage: './media/scary-teacher/banner.jpg',
     bannerImage: './media/scary-teacher/banner.jpg',
     architectureDiagram: './media/scary-teacher/architecture.svg',
-    architectureCaption: 'High-Scale AWS Pipeline: CloudFront CDN edge delivery, stateless video streaming services, and sub-10ms Redis caching.',
+    architectureCaption: 'C# mobile client backed by AWS CloudFront CDN, S3 origin, auth/feed APIs, and telemetry.',
     pillars: [
       {
-        title: 'Cloud Infrastructure.',
+        title: 'AWS Media Streaming.',
         image: './media/scary-teacher/screenshot1.jpg',
-        text: 'Architected and integrated AWS cloud services for the Scary Teacher short drama/reels application, engineering resilient video feed endpoints, authentication flows, and high-concurrency user telemetry.'
+        text: 'Built AWS S3 origin + CloudFront edge delivery for the Scary Teacher short-video app, covering feed APIs, auth, and persistence.'
       },
       {
-        title: 'Scale & Concurrency.',
+        title: 'Live-Ops Telemetry.',
         image: './media/scary-teacher/banner.jpg',
-        text: 'Shipped production features and live backend updates supporting high-scale consumer installations (50M+ combined downloads), ensuring uninterrupted service reliability during high-traffic live-ops.'
+        text: 'Shipped automated telemetry and client-server sync across apps totaling 10M+ downloads, catching regressions during peak traffic.'
       },
       {
-        title: 'Thermal & Frametime Limits.',
+        title: '60 FPS Mobile Profiling.',
         image: './media/scary-teacher/screenshot2.jpg',
-        text: 'Rigorous memory footprint profiling and draw call batching on client applications to eliminate thermal throttling and maintain a fluid 60 FPS across low-to-mid range Android devices worldwide.'
+        text: 'Cut C# runtime heap churn and GC spikes to hold 60 FPS within tight RAM and thermal limits on budget Android devices.'
       }
     ],
     externalLinks: {
       playStore: 'https://play.google.com/store/apps/details?id=com.zakg.scaryteacher.hellgame&hl=en',
       docs: 'https://play.google.com/store/apps/details?id=com.zakg.scaryteacher.reels.drama&hl=en'
     },
-    tags: ['AWS Backend', 'C#', 'High Concurrency', 'Performance Optimization', 'Android / iOS'],
+    tags: ['AWS S3 / CloudFront', 'C#', 'REST APIs', 'Telemetry', 'GC Profiling', 'Android / iOS'],
     metrics: [
-      { label: 'User Base', value: '50M+ Downloads' },
-      { label: 'Cloud Infrastructure', value: 'AWS Services' },
-      { label: 'Client Platforms', value: 'Mobile / Android' },
-      { label: 'Optimization Focus', value: 'Memory & Thermal' }
+      { label: 'Scale', value: '10M+ Downloads' },
+      { label: 'Cloud', value: 'AWS S3 / CloudFront' },
+      { label: 'Runtime', value: 'C# · 60 FPS' },
+      { label: 'Scope', value: 'Backend & Profiling' }
     ],
     deepDive: {
-      overview:
-        'Responsible for backend integration and high-performance client features in live production environments, balancing new service rollouts with strict device memory and bandwidth constraints.',
+      overview: 'Production engineering spanning AWS media delivery and memory-constrained mobile runtimes.',
       keyArchitecture: [
         {
-          title: 'AWS Cloud Backend Architecture',
-          detail: 'Architected backend integration using AWS cloud services for the Scary Teacher short drama/reels app, managing video feed delivery, authentication, and user data persistence.'
+          title: 'CDN Cache Strategy',
+          detail: 'Configured CloudFront edge caching over S3 origins with paginated feed endpoints to cut cold-start playback latency.'
         },
         {
-          title: 'Memory & Frametime Optimization',
-          detail: 'Optimized runtime memory footprints, texture streaming, and CPU draw call batching to guarantee fluid 60 FPS performance on low-to-mid range Android devices.'
-        },
-        {
-          title: 'High-Traffic Live-Ops',
-          detail: 'Deployed stability patches, automated telemetry pipelines, and service optimizations across multi-million user installations.'
+          title: 'Texture & Draw-Call Budgets',
+          detail: 'Trimmed per-frame allocations, texture residency, and draw calls to keep older Android devices cool at 60 FPS.'
         }
       ],
-      technicalTakeaways: [
-        'Hands-on experience with cloud infrastructure orchestration supporting high-scale consumer applications.',
-        'Deep practical understanding of CPU/GPU profiling and memory limits under tight hardware constraints.'
-      ]
+      technicalTakeaways: []
     }
   },
 
-  // 5. ARCHETYPE ECS
+  // 5. CUSTOM MEMORY ALLOCATORS
+  {
+    id: 'mem-allocator',
+    title: 'Custom Memory Allocators',
+    badgeLabel: 'Memory Allocators',
+    subtitle: 'Deterministic C++20 Allocator Suite & Live Visualizer',
+    shortSummary: 'Linear, Stack, Pool, and STL Tracking allocators in C++20 with Doctest tests and a Raylib visualizer.',
+    category: 'systems',
+    categoryLabel: 'Systems & Memory',
+    status: 'Completed',
+    year: '2026',
+    role: 'Solo Author',
+    coverImage: './media/mem-allocator/hero_visualizer.svg',
+    bannerImage: './media/mem-allocator/hero_visualizer.svg',
+    architectureDiagram: './media/mem-allocator/architecture.svg',
+    architectureCaption: 'Linear, Stack, Pool, and STL TrackingAllocator<T> with Doctest and Raylib inspection.',
+    pillars: [
+      {
+        title: 'Linear Bump Arena.',
+        image: './media/mem-allocator/pillar1_arena.svg',
+        text: 'Forward pointer bumping with std::align enforcement. O(1) allocation and single-instruction bulk reset for frame scratchpads.'
+      },
+      {
+        title: 'Stack Marker Rollback.',
+        image: './media/mem-allocator/pillar2_stack.svg',
+        text: 'LIFO allocator with lightweight get_marker() snapshots and O(1) free_to_marker() unwinds for nested scopes.'
+      },
+      {
+        title: 'Intrusive Chunk Pool.',
+        image: './media/mem-allocator/pillar3_pool.svg',
+        text: 'Embeds free-list pointers directly inside unused slots. Zero external metadata overhead and O(1) recycling.'
+      }
+    ],
+    externalLinks: {
+      github: 'https://github.com/Umair-Manzoor-47/Mem-Allocator'
+    },
+    tags: ['C++20', 'Custom Allocators', 'std::align', 'Doctest', 'CMake', 'Raylib'],
+    metrics: [
+      { label: 'Linear / Pool', value: 'O(1) Alloc & Free' },
+      { label: 'Stack', value: 'O(1) Rollback' },
+      { label: 'Pool Overhead', value: '0 External Bytes' },
+      { label: 'Tooling', value: 'Doctest + Raylib' }
+    ],
+    deepDive: {
+      overview: 'Four domain-specific C++20 allocators built for predictable latency, paired with live visual inspection of alignment and slot reuse.',
+      keyArchitecture: [
+        {
+          title: 'STL TrackingAllocator<T>',
+          detail: 'std::allocator_traits wrapper reporting live bytes, peak usage, and allocation counts for STL containers via thread-safe stats.'
+        },
+        {
+          title: 'Raylib Memory Visualizer',
+          detail: 'Renders live arena occupancy, alignment padding, stack markers, and pool free-list chains in real time.'
+        },
+        {
+          title: 'Doctest Verification',
+          detail: 'Covers alignment edge cases, arena exhaustion, cyclical pool reuse, and RAII leak invariants.'
+        }
+      ],
+      technicalTakeaways: []
+    }
+  },
+
+  // 6. ARCHETYPE ECS
   {
     id: 'ecs',
     title: 'Archetype ECS Runtime',
     badgeLabel: 'Archetype ECS',
-    subtitle: 'Cache-Conscious Data-Oriented Architecture',
-    shortSummary:
-      'A handcrafted C++20 archetype Entity Component System with packed contiguous parallel column arrays, O(1) swap-and-pop deletions, and variadic range queries.',
+    subtitle: 'Data-Oriented C++20 Entity Component System',
+    shortSummary: 'Zero-dependency C++20 archetype ECS with contiguous columns, O(1) swap-and-pop, and variadic queries.',
     category: 'systems',
-    categoryLabel: 'Systems & Low-Latency',
+    categoryLabel: 'Data-Oriented Design',
     status: 'Core Complete',
     year: '2026',
-    role: 'Author',
+    role: 'Solo Author',
     coverImage: './media/ecs/hero_runtime.svg',
     bannerImage: './media/ecs/hero_runtime.svg',
     architectureDiagram: './media/ecs/architecture.svg',
-    architectureCaption: 'Archetype ECS Architecture: Contiguous column storage per component signature, O(1) swap-and-pop, and zero pointer indirection.',
+    architectureCaption: 'Sparse EntityRegistry mapping handles to dense parallel ComponentColumn tables.',
     pillars: [
       {
-        title: 'Contiguity.',
+        title: 'Contiguous Columns.',
         image: './media/ecs/pillar1_columns.svg',
-        text: 'Rather than scattering entity structs across heap pages with pointers, entities sharing identical component signatures are stored in parallel contiguous arrays, fully saturating CPU L1/L2 cache prefetchers.'
+        text: 'Entities with matching signatures share one Archetype table of parallel ComponentColumn buffers — flat memory sweeps, no pointer chasing.'
       },
       {
-        title: 'Constant Destruction.',
+        title: 'O(1) Swap-and-Pop.',
         image: './media/ecs/pillar2_swap_pop.svg',
-        text: 'When an entity is destroyed, the tail element is swapped into the vacant slot and popped. Dense arrays stay 100% packed without requiring costly O(N) memory compaction or array shifts.'
+        text: 'Deletion swaps the tail row into the vacated slot across every column and updates the moved entity handle in O(1).'
       },
       {
-        title: 'Zero Indirection.',
+        title: 'Variadic Queries.',
         image: './media/ecs/pillar3_queries.svg',
-        text: 'Component IDs are generated as compile-time static counters. Query matching iterates archetypes through bitset comparisons, allowing the compiler to inline iteration loops and vectorize updates.'
+        text: 'Compile-time ComponentID<T> without RTTI. Matches signatures via std::ranges::includes and iterates directly over typed pointers.'
       }
     ],
     externalLinks: {
@@ -322,100 +359,28 @@ export const PROJECTS_DATA: Project[] = [
     },
     tags: ['C++20', 'Data-Oriented Design', 'Type Erasure', 'Variadic Templates', 'Raylib'],
     metrics: [
-      { label: 'Data Layout', value: 'Contiguous Columns' },
-      { label: 'Entity Removal', value: 'O(1) Swap & Pop' },
-      { label: 'Type Indexing', value: 'Compile-Time ID' },
-      { label: 'System Queries', value: 'Zero Indirection' }
+      { label: 'Layout', value: 'Parallel SoA' },
+      { label: 'Removal', value: 'O(1) Swap & Pop' },
+      { label: 'Type IDs', value: 'Compile-Time' },
+      { label: 'Core Deps', value: 'None' }
     ],
     deepDive: {
-      overview:
-        'Implements an archetype-based memory layout (inspired by Unity DOTS and Flecs). Component data is organized in parallel contiguous arrays to maximize CPU L1/L2 prefetching and eliminate pointer chasing.',
+      overview: 'Standalone C++20 archetype ECS inspired by Unity DOTS and Flecs, built to keep CPU L1/L2 caches hot under large entity counts.',
       keyArchitecture: [
         {
-          title: 'Packed Contiguous Columns',
-          detail: 'ComponentColumns store data linearly per archetype signature rather than scattering entity structs across heap pages.'
+          title: 'Type-Erased Columns',
+          detail: 'Raw aligned buffers with explicit move/destruct hooks — zero virtual calls inside hot query loops.'
         },
         {
-          title: 'O(1) Swap-and-Pop Deletions',
-          detail: 'When an entity is destroyed, the tail element is swapped into the vacant slot and the sparse EntityRegistry table updated in constant time.'
+          title: 'Sparse Registry',
+          detail: '32-bit Entity handles map to {archetype*, row} so external references survive dense row swaps.'
         },
         {
-          title: 'Variadic Range Queries',
-          detail: 'Queries iterate archetypes matching component signatures (std::ranges::includes) directly over flat memory.'
+          title: 'Diagnostics & Tests',
+          detail: 'Includes a Raylib HUD with per-system microsecond timings and a Sandbox unit test suite.'
         }
       ],
-      technicalTakeaways: [
-        'Includes an interactive Raylib simulation verifying hundreds of entities with real-time per-system microsecond timings.',
-        'Zero external runtime dependencies for the core ECS engine.'
-      ]
-    }
-  },
-
-  // 6. LITTLE KING UNCHAINED (STEAM PC)
-  {
-    id: 'little-king-unchained',
-    title: 'Commercial C# Systems & Architecture',
-    badgeLabel: 'Little King Unchained',
-    subtitle: 'Little King Unchained (Steam PC Release)',
-    shortSummary:
-      'Commercial PC title released on Steam. Served as Main Code Engineer responsible for core system architectures, state management, and memory profiling.',
-    category: 'backend',
-    categoryLabel: 'Backend & Production',
-    status: 'Shipped on Steam',
-    year: '2026',
-    role: 'Main Code Engineer',
-    coverImage: './media/little-king/header.jpg',
-    bannerImage: './media/little-king/header.jpg',
-    architectureDiagram: './media/little-king/architecture.svg',
-    architectureCaption: 'Little King Systems Architecture: Fixed-timestep loop, hierarchical state machines, GC churn elimination, and Steamworks bridge.',
-    pillars: [
-      {
-        title: 'Core State Machine.',
-        image: './media/little-king/screenshot1.jpg',
-        text: 'Main Code Engineer responsible for architecting the central execution loop, asynchronous input abstraction layer, and decoupled state machines for a commercial release on Steam.'
-      },
-      {
-        title: 'Frametime Consistency.',
-        image: './media/little-king/screenshot2.jpg',
-        text: 'Engineered zero-allocation gameplay routines and optimized resource streaming pipelines to minimize garbage collector interruptions and prevent frametime spikes during intense platforming sequences.'
-      },
-      {
-        title: 'Store Delivery.',
-        image: './media/little-king/screenshot3.jpg',
-        text: 'Managed the full software lifecycle from initial prototype to Steam launch, integrating Steamworks APIs, controller abstractions, and resolving platform-specific hardware edge cases.'
-      }
-    ],
-    externalLinks: {
-      steam: 'https://store.steampowered.com/app/4681910/Little_King_Unchained/'
-    },
-    tags: ['C#', 'Systems Architecture', 'Profiling', 'Steam PC', 'Commercial Release'],
-    metrics: [
-      { label: 'Platform', value: 'Steam (PC)' },
-      { label: 'Role', value: 'Main Code Engineer' },
-      { label: 'Delivery', value: 'Full Production Cycle' },
-      { label: 'Core Focus', value: 'Systems & Stability' }
-    ],
-    deepDive: {
-      overview:
-        'Primary software engineer for a commercial PC release on Steam. Engineered the core execution loops, state synchronization, input abstraction layer, and resolved hardware-specific edge cases.',
-      keyArchitecture: [
-        {
-          title: 'Core Systems & State Architecture',
-          detail: 'Engineered decoupled state machines, game loop controllers, and responsive asynchronous input pipelines.'
-        },
-        {
-          title: 'Memory & Garbage Collection Profiling',
-          detail: 'Profiled and eliminated memory churn to minimize runtime GC hitches, ensuring consistent frame delivery across varied PC specifications.'
-        },
-        {
-          title: 'Release Engineering',
-          detail: 'Managed automated build pipelines, Steamworks API integration, and release validation.'
-        }
-      ],
-      technicalTakeaways: [
-        'Architected clean modular systems designed to handle continuous design changes during active production.',
-        'Hands-on experience delivering a commercial software product from conception to store launch.'
-      ]
+      technicalTakeaways: []
     }
   },
 
@@ -424,62 +389,57 @@ export const PROJECTS_DATA: Project[] = [
     id: 'ensemble',
     title: 'EnsembleUI Framework',
     badgeLabel: 'Ensemble Runtime',
-    subtitle: 'Declarative Cross-Platform Client Runtime',
-    shortSummary:
-      'Contributed for 6 months to the Ensemble open-source declarative mobile framework in Flutter/Dart, optimizing widget render pipelines and async data flows.',
+    subtitle: 'Open-Source Declarative Runtime · Remote (NY)',
+    shortSummary: '1 year remote on the open-source Flutter/Dart declarative runtime — render caching, async streams, and Melos packages.',
     category: 'opensource',
-    categoryLabel: 'Open Source & Frameworks',
-    status: 'Contributor (6 Mos)',
+    categoryLabel: 'Open Source & Remote',
+    status: '1 Year (Remote)',
     year: '2025',
-    role: 'Jr Software Engineer (Remote)',
+    role: 'Jr. Software Engineer (Remote)',
     coverImage: './media/ensemble/hero_runtime.svg',
     bannerImage: './media/ensemble/hero_runtime.svg',
     architectureDiagram: './media/ensemble/architecture.svg',
-    architectureCaption: 'Ensemble Runtime Pipeline: Declarative YAML DSL, reactive AST evaluation, optimized Flutter render tree, and native channels.',
+    architectureCaption: 'YAML DSL parsed into reactive scopes and render-cached Flutter widgets across iOS, Android, and Web.',
     pillars: [
       {
-        title: 'Declarative Runtimes.',
+        title: 'Declarative Runtime.',
         image: './media/ensemble/pillar1_declarative.svg',
-        text: 'Contributed to the Ensemble open-source declarative mobile engine, parsing structured configurations into native Flutter widget hierarchies with dynamic state synchronization.'
+        text: 'Maintained core subsystems parsing server-driven YAML into native Flutter trees, adding widgets, auth flows, and accessibility.'
       },
       {
-        title: 'Rendering Optimization.',
+        title: 'Render Caching.',
         image: './media/ensemble/pillar2_drawcall.svg',
-        text: 'Improved widget rendering performance by ~2% through fine-grained draw call batching and eliminating unnecessary dirty-element tree marks on asynchronous data streams.'
+        text: 'Cut unnecessary widget rebuilds and draw-call overhead via finer-grained render caching and async backend-to-widget streams.'
       },
       {
-        title: 'Monorepo Architecture.',
+        title: 'Melos Monorepo.',
         image: './media/ensemble/pillar3_monorepo.svg',
-        text: 'Maintained modular package separation across authentication, networking, and UI modules within a Melos monorepo supporting iOS, Android, and web targets.'
+        text: 'Maintained auth, networking, and storage packages across iOS, Android, and Web. Authored reference apps used by 100+ external devs.'
       }
     ],
     externalLinks: {
       github: 'https://github.com/EnsembleUI/ensemble'
     },
-    tags: ['Flutter / Dart', 'Declarative UI', 'Performance Optimization', 'Melos Monorepo'],
+    tags: ['Flutter / Dart', 'Declarative UI', 'Async Runtimes', 'Melos Monorepo', 'Open Source'],
     metrics: [
-      { label: 'Contribution', value: '6 Months' },
-      { label: 'Render Optimization', value: '+2% Draw Speed' },
-      { label: 'Platform Scope', value: 'iOS, Android & Web' },
-      { label: 'Monorepo', value: 'Melos Workflow' }
+      { label: 'Tenure', value: '1 Year (Remote)' },
+      { label: 'Adoption', value: '100+ Devs' },
+      { label: 'Targets', value: 'iOS / Android / Web' },
+      { label: 'Repo', value: 'Melos Monorepo' }
     ],
     deepDive: {
-      overview:
-        'Contributed as a remote Jr Software Engineer to the Ensemble declarative runtime, which parses structured configurations into native Flutter and web client applications.',
+      overview: 'Remote engineering on an open-source YAML-to-native Flutter runtime.',
       keyArchitecture: [
         {
-          title: 'Widget Rendering Pipeline',
-          detail: 'Improved widget rendering performance by ~2% by optimizing draw call overhead, render caching, and asynchronous backend-to-widget loading.'
+          title: 'Dirty-Element Isolation',
+          detail: 'Scoped reactive state boundaries so backend stream updates only rebuild affected subtrees.'
         },
         {
-          title: 'Reference App Architectures',
-          detail: 'Built and shipped production-ready template architectures demonstrating framework best practices.'
+          title: 'Cross-Package Contracts',
+          detail: 'Shared typed interfaces across auth, HTTP, and local storage packages to prevent version drift in the monorepo.'
         }
       ],
-      technicalTakeaways: [
-        'Experience collaborating on an active production open-source codebase with international teams.',
-        'Deepened understanding of declarative UI runtimes, reactive state, and asynchronous data bindings.'
-      ]
+      technicalTakeaways: []
     }
   }
 ];
@@ -492,28 +452,26 @@ export const EXPERIENCES_DATA: ExperienceItem[] = [
     location: 'Lahore, Pakistan',
     period: '01/2026 – Present',
     current: true,
-    description:
-      'Engineering high-performance client features, cloud backend integrations, and core system architectures across high-traffic mobile titles (50M+ users) and commercial PC releases.',
+    description: '',
     highlights: [
-      'Shipped production features across live mobile titles in a large-scale C# codebase.',
-      'Main Code Engineer for Little King Unchained on Steam (systems architecture, profiling, and release).',
-      'Built AWS cloud backend integration for the Scary Teacher short drama/reels application.',
-      'Optimized memory usage and rendering pipelines for resource-constrained Android devices.'
+      'Built AWS S3 + CloudFront video streaming and telemetry across live apps (10M+ downloads).',
+      'Main code engineer on Little King Unchained (Steam): core systems, GC profiling, Steamworks, and PC release.',
+      'Eliminated hot-loop C# heap allocations to hold 60 FPS on budget Android hardware.',
+      'Shipped automated telemetry and client-server sync to lower live-ops error rates.'
     ],
-    tags: ['C#', 'AWS Cloud', 'Performance Optimization', 'Steam Release', 'Live-Ops']
+    tags: ['C#', 'AWS S3 / CloudFront', 'Performance Profiling', 'Steam Release', 'Live-Ops']
   },
   {
     company: 'EnsembleUI',
     companyUrl: 'https://ensembleui.com/',
-    role: 'Jr Software Engineer (Remote)',
+    role: 'Jr. Software Engineer (Remote)',
     location: 'New York, USA (Remote)',
     period: '01/2025 – 12/2025',
-    description:
-      'Contributed to the Ensemble declarative framework, implementing core client runtime capabilities and optimizing render pipelines.',
+    description: '',
     highlights: [
-      'Implemented UI features used by external Flutter app developers worldwide.',
-      'Improved widget rendering performance by ~2% via draw call batching and render caching.',
-      'Authored reference application architectures and asynchronous data-loading patterns.'
+      'Reduced draw calls and rebuilds in the Flutter/Dart declarative runtime via render caching and async streams.',
+      'Authored reference architectures adopted by 100+ external mobile developers.',
+      'Maintained auth, networking, accessibility, and storage packages in a Melos monorepo.'
     ],
     tags: ['Flutter', 'Dart', 'Declarative UI', 'Async Runtimes', 'Melos']
   },
@@ -523,13 +481,12 @@ export const EXPERIENCES_DATA: ExperienceItem[] = [
     role: 'Software Engineer Intern',
     location: 'Lahore, Pakistan',
     period: '09/2024 – 12/2024',
-    description:
-      'Engineered interactive VR simulation systems and optimized rendering budgets under tight thermal and frametime limits.',
+    description: '',
     highlights: [
-      'Engineered VR interaction systems for a mobile medical education simulator.',
-      'Optimized mobile rendering budgets, shipping 2 titles on Google Play and Amazon Store (10K+ downloads).'
+      'Built low-latency VR interaction and physics sync under strict mobile thermal and memory budgets.',
+      'Cut GPU draw calls by 35% via batching and vertex layout optimization; shipped 2 apps (10K+ downloads).'
     ],
-    tags: ['VR Systems', 'Mobile Optimization', 'C#', 'State Synchronization']
+    tags: ['VR Systems', 'GPU Batching', 'C#', 'Mobile Optimization']
   }
 ];
 
@@ -541,17 +498,7 @@ export const EDUCATION_DATA: EducationItem[] = [
     location: 'Lahore, Pakistan',
     period: '10/2020 – 10/2024',
     details: [
-      'Core coursework: Operating Systems, Computer Architecture, Data Structures & Algorithms, Computer Networks, Database Systems, Software Design.',
-      'Strong foundations in systems programming, concurrency, and algorithm optimization.'
-    ]
-  },
-  {
-    degree: 'FSc Pre-Engineering',
-    institution: 'Rashid Minhaas Boys H/S School',
-    location: 'Alipur, Pakistan',
-    period: '04/2018 – 09/2020',
-    details: [
-      'Advanced Mathematics, Physics, and analytical problem solving.'
+      'Operating Systems · Computer Architecture · Distributed Systems · Algorithms · Networks · Databases'
     ]
   }
 ];
@@ -564,18 +511,18 @@ export interface SkillCategory {
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     category: 'Languages',
-    skills: ['C#', 'C++', 'Dart', 'Java', 'C', 'Lua']
+    skills: ['C++20', 'C#', 'Rust', 'Dart', 'Lua', 'Java', 'C', 'SQL']
   },
   {
-    category: 'Systems & Performance',
-    skills: ['Low-Latency Architecture', 'Memory Pooling & Arenas', 'Data-Oriented Design (DOD)', 'Cache Locality', 'Real-Time Optimization']
+    category: 'Systems & Engines',
+    skills: ['Custom Game Engines', 'Archetype ECS', 'Custom Allocators', 'Lock-Free SPSC', 'GC & Memory Profiling']
   },
   {
     category: 'Backend & Cloud',
-    skills: ['AWS Services', 'REST APIs', 'Spring Boot', 'Client-Server Networking']
+    skills: ['AWS (S3, CloudFront)', 'REST APIs', 'Client-Server Sync', 'Live Telemetry']
   },
   {
-    category: 'Runtimes & Toolchains',
-    skills: ['Git', 'CMake', 'OpenGL', 'Unity', 'Flutter']
+    category: 'Graphics & Tooling',
+    skills: ['OpenGL 4.5', 'Unity', 'Box2D', 'Dear ImGui', 'CMake / vcpkg', 'Git', 'Flutter', 'Raylib']
   }
 ];

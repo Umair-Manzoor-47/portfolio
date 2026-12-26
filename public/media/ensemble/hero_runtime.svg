@@ -1,82 +1,111 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="100%" height="100%" style="background:#090E17; font-family:'JetBrains Mono', Consolas, sans-serif;">
-  <!-- Window Header -->
-  <rect x="30" y="25" width="1140" height="50" rx="8" fill="#111B2C" stroke="#22334B" stroke-width="1.2" />
-  <circle cx="55" cy="50" r="6" fill="#EF4444" />
-  <circle cx="75" cy="50" r="6" fill="#F59E0B" />
-  <circle cx="95" cy="50" r="6" fill="#10B981" />
-  <text x="125" y="55" fill="#94A3B8" font-size="13" font-weight="600" letter-spacing="1">ENSEMBLE DECLARATIVE RUNTIME :: FLUTTER &amp; WEB CLIENT ENGINE</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" font-family="'Work Sans', -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#CBD5E1" opacity="0.6" />
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#1D2B44" />
+    </marker>
+  </defs>
 
-  <rect x="910" y="38" width="240" height="24" rx="4" fill="#0284C7" />
-  <text x="925" y="54" fill="#FFFFFF" font-size="11" font-weight="700">SUB-SECOND CLIENT HOT RELOAD</text>
+  <rect width="1200" height="680" fill="#FAF9F6" />
+  <rect width="1200" height="680" fill="url(#dots)" />
 
-  <!-- Left Side: Declarative Definition & Pipeline -->
-  <rect x="30" y="90" width="600" height="565" rx="10" fill="#0D1522" stroke="#1D2A3B" stroke-width="1.2" />
-  <text x="55" y="125" fill="#F8FAFC" font-size="16" font-weight="700">DECLARATIVE SCHEMA PARSER</text>
-  <text x="55" y="145" fill="#64748B" font-size="11">Remote YAML/JSON definition dynamically mapped into native Flutter tree</text>
+  <text x="54" y="64" fill="#1D2B44" font-size="26" font-weight="700" letter-spacing="-0.4">EnsembleUI — Declarative Cross-Platform Client Runtime</text>
+  <text x="54" y="90" fill="#64748B" font-size="13.5" font-family="'JetBrains Mono', Consolas, monospace">Open-Source Flutter / Dart · YAML DSL → Reactive State → Cached Native Widget Tree</text>
+  <line x1="54" y1="112" x2="1146" y2="112" stroke="#CBD5E1" stroke-width="1.2" />
 
-  <!-- Code Editor Window -->
-  <g transform="translate(55, 165)">
-    <rect x="0" y="0" width="550" height="260" rx="6" fill="#070A12" stroke="#192435" />
-    <text x="20" y="30" fill="#64748B" font-size="12">View:</text>
-    <text x="40" y="55" fill="#38BDF8" font-size="12">header:</text>
-    <text x="60" y="80" fill="#FBBF24" font-size="12">title: "Live Cloud Feed"</text>
-    <text x="40" y="105" fill="#38BDF8" font-size="12">body:</text>
-    <text x="60" y="130" fill="#A7F3D0" font-size="12">ListView:</text>
-    <text x="80" y="155" fill="#F43F5E" font-size="12">item-template:</text>
-    <text x="100" y="180" fill="#E2E8F0" font-size="12">data: "${fetchMediaFeed.data}"</text>
-    <text x="100" y="205" fill="#E2E8F0" font-size="12">name: "feedItem"</text>
-    <text x="100" y="230" fill="#38BDF8" font-size="12">template: CustomCardWidget(feedItem)</text>
+  <!-- 4 Pipeline Stages -->
+  <g transform="translate(54, 152)">
+    <rect width="234" height="218" rx="8" fill="#FFFFFF" stroke="#1D2B44" stroke-width="1.5" />
+    <rect width="234" height="34" rx="7" fill="#1D2B44" />
+    <text x="16" y="22" fill="#FFFFFF" font-size="11.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">1. DECLARATIVE YAML</text>
+    <text x="16" y="60" fill="#2563EB" font-size="11" font-family="'JetBrains Mono', Consolas, monospace">View:</text>
+    <text x="16" y="79" fill="#475569" font-size="11" font-family="'JetBrains Mono', Consolas, monospace">  body: Column</text>
+    <text x="16" y="98" fill="#475569" font-size="11" font-family="'JetBrains Mono', Consolas, monospace">  children:</text>
+    <text x="16" y="117" fill="#0D9488" font-size="11" font-family="'JetBrains Mono', Consolas, monospace">    - DataGrid:</text>
+    <text x="16" y="136" fill="#475569" font-size="11" font-family="'JetBrains Mono', Consolas, monospace">        items: ${api.data}</text>
+    <text x="16" y="155" fill="#475569" font-size="11" font-family="'JetBrains Mono', Consolas, monospace">        onTap: navigate</text>
+    <text x="16" y="196" fill="#64748B" font-size="10.5">Server-driven screen specs</text>
   </g>
 
-  <!-- Runtime Optimizer Notes -->
-  <g transform="translate(55, 445)">
-    <rect x="0" y="0" width="550" height="185" rx="6" fill="#10192A" stroke="#213048" />
-    <text x="20" y="30" fill="#F8FAFC" font-size="13" font-weight="700">CONTRIBUTION FOCUS &amp; ENGINE HIGHLIGHTS</text>
-    <text x="20" y="60" fill="#34D399" font-size="12 font-weight-700">✓ +2% Widget Rendering Speedup</text>
-    <text x="20" y="85" fill="#94A3B8" font-size="11">Optimized draw call overhead &amp; asynchronous backend-to-widget loading.</text>
-    <text x="20" y="115" fill="#38BDF8" font-size="12 font-weight-700">✓ Production Reference Templates</text>
-    <text x="20" y="140" fill="#94A3B8" font-size="11">Engineered modular multi-tier application architectures shipped globally.</text>
-    <text x="20" y="165" fill="#FBBF24" font-size="11">Monorepo managed with Melos across Flutter iOS, Android &amp; Web runtimes.</text>
+  <line x1="288" y1="261" x2="332" y2="261" stroke="#1D2B44" stroke-width="2" marker-end="url(#arr)" />
+
+  <g transform="translate(338, 152)">
+    <rect width="236" height="218" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" />
+    <rect width="236" height="34" rx="7" fill="#EFF6FF" />
+    <line x1="0" y1="34" x2="236" y2="34" stroke="#BFDBFE" />
+    <text x="16" y="22" fill="#1D2B44" font-size="11.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">2. AST &amp; BINDINGS</text>
+    <text x="16" y="64" fill="#1D2B44" font-size="13" font-weight="700">Schema Parser</text>
+    <text x="16" y="88" fill="#475569" font-size="11.5">Parses YAML into typed</text>
+    <text x="16" y="106" fill="#475569" font-size="11.5">widget &amp; action nodes</text>
+    <text x="16" y="136" fill="#1D2B44" font-size="13" font-weight="700">Async Data Streams</text>
+    <text x="16" y="160" fill="#475569" font-size="11.5">Reactive state sync from</text>
+    <text x="16" y="178" fill="#475569" font-size="11.5">REST / Auth / Local Store</text>
   </g>
 
-  <!-- Right Side: Device Frame Visualization -->
-  <rect x="650" y="90" width="520" height="565" rx="10" fill="#0D1522" stroke="#1D2A3B" stroke-width="1.2" />
-  <text x="680" y="125" fill="#F8FAFC" font-size="16" font-weight="700">DYNAMIC RUNTIME CLIENT</text>
-  <text x="680" y="145" fill="#64748B" font-size="11">Instantly rendered native components with reactive data bindings</text>
+  <line x1="574" y1="261" x2="618" y2="261" stroke="#1D2B44" stroke-width="2" marker-end="url(#arr)" />
 
-  <!-- Phone Mockup Frame -->
-  <g transform="translate(730, 170)">
-    <rect x="0" y="0" width="360" height="460" rx="36" fill="#131B2A" stroke="#25354F" stroke-width="3" />
-    <!-- Dynamic notch -->
-    <rect x="110" y="12" width="140" height="20" rx="10" fill="#070A12" />
-    
-    <!-- Phone Screen Content -->
-    <rect x="15" y="45" width="330" height="395" rx="22" fill="#0B111C" />
-    
-    <!-- App Bar -->
-    <rect x="25" y="60" width="310" height="40" rx="8" fill="#172236" />
-    <text x="40" y="85" fill="#F8FAFC" font-size="13" font-weight="700">Ensemble Explorer</text>
-    <circle cx="310" cy="80" r="5" fill="#10B981" />
+  <g transform="translate(624, 152)">
+    <rect width="244" height="218" rx="8" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+    <rect width="244" height="34" rx="7" fill="#F0FDFA" />
+    <line x1="0" y1="34" x2="244" y2="34" stroke="#99F6E4" />
+    <text x="16" y="22" fill="#1D2B44" font-size="11.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">3. RENDER CACHE</text>
+    <text x="16" y="64" fill="#1D2B44" font-size="13" font-weight="700">Flutter Render Tree</text>
+    <text x="16" y="88" fill="#475569" font-size="11.5">Fine-grained rebuild scoping</text>
+    <text x="16" y="106" fill="#475569" font-size="11.5">Reduced redundant dirty marks</text>
+    <text x="16" y="136" fill="#1D2B44" font-size="13" font-weight="700">Accessibility &amp; Auth</text>
+    <text x="16" y="160" fill="#475569" font-size="11.5">Semantics nodes &amp; OAuth</text>
+    <text x="16" y="178" fill="#475569" font-size="11.5">widget integrations</text>
+  </g>
 
-    <!-- Card 1 -->
-    <rect x="25" y="115" width="310" height="90" rx="10" fill="#172236" stroke="#25354F" stroke-width="1" />
-    <rect x="38" y="128" width="60" height="64" rx="6" fill="#0284C7" />
-    <text x="110" y="148" fill="#FFFFFF" font-size="12" font-weight="700">High-Throughput Feed</text>
-    <text x="110" y="170" fill="#94A3B8" font-size="10">Sub-second reactive state</text>
-    <text x="110" y="188" fill="#34D399" font-size="10" font-weight="700">+2% Render Optimized</text>
+  <line x1="868" y1="261" x2="912" y2="261" stroke="#1D2B44" stroke-width="2" marker-end="url(#arr)" />
 
-    <!-- Card 2 -->
-    <rect x="25" y="220" width="310" height="90" rx="10" fill="#172236" stroke="#25354F" stroke-width="1" />
-    <rect x="38" y="233" width="60" height="64" rx="6" fill="#7C3AED" />
-    <text x="110" y="253" fill="#FFFFFF" font-size="12" font-weight="700">Declarative Components</text>
-    <text x="110" y="275" fill="#94A3B8" font-size="10">Zero App Store update cycle</text>
-    <text x="110" y="293" fill="#38BDF8" font-size="10" font-weight="700">Cross-Platform Flutter</text>
+  <g transform="translate(918, 152)">
+    <rect width="228" height="218" rx="8" fill="#FFFFFF" stroke="#1D2B44" stroke-width="1.5" />
+    <rect width="228" height="34" rx="7" fill="#1D2B44" />
+    <text x="16" y="22" fill="#FFFFFF" font-size="11.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">4. MULTI-PLATFORM</text>
+    <rect x="18" y="54" width="192" height="40" rx="5" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="114" y="79" text-anchor="middle" fill="#1D2B44" font-size="12" font-weight="700">iOS (Native ARM)</text>
+    <rect x="18" y="106" width="192" height="40" rx="5" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="114" y="131" text-anchor="middle" fill="#1D2B44" font-size="12" font-weight="700">Android</text>
+    <rect x="18" y="158" width="192" height="40" rx="5" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="114" y="183" text-anchor="middle" fill="#1D2B44" font-size="12" font-weight="700">Web Target</text>
+  </g>
 
-    <!-- Card 3 -->
-    <rect x="25" y="325" width="310" height="90" rx="10" fill="#172236" stroke="#25354F" stroke-width="1" />
-    <rect x="38" y="338" width="60" height="64" rx="6" fill="#059669" />
-    <text x="110" y="358" fill="#FFFFFF" font-size="12" font-weight="700">Melos Modular Packages</text>
-    <text x="110" y="380" fill="#94A3B8" font-size="10">Clean decoupled architecture</text>
-    <text x="110" y="398" fill="#FBBF24" font-size="10" font-weight="700">Auth / Connect / Camera</text>
+  <!-- Bottom Melos Monorepo Strip -->
+  <g transform="translate(54, 424)">
+    <rect width="1092" height="202" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" />
+    <text x="24" y="34" fill="#1D2B44" font-size="14" font-weight="700">Melos Modular Monorepo Packages</text>
+    <text x="1068" y="34" text-anchor="end" fill="#64748B" font-size="11.5" font-family="'JetBrains Mono', Consolas, monospace">Adopted by 100+ external mobile developers</text>
+    <line x1="24" y1="48" x2="1068" y2="48" stroke="#E2E8F0" />
+
+    <g transform="translate(24, 68)">
+      <rect width="244" height="108" rx="6" fill="#EFF6FF" stroke="#2563EB" />
+      <text x="16" y="28" fill="#1D2B44" font-size="12.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">ensemble_core</text>
+      <text x="16" y="54" fill="#475569" font-size="11.5">YAML runtime, scope manager,</text>
+      <text x="16" y="72" fill="#475569" font-size="11.5">widget factory &amp; render cache</text>
+    </g>
+
+    <g transform="translate(290, 68)">
+      <rect width="244" height="108" rx="6" fill="#F0FDFA" stroke="#0D9488" />
+      <text x="16" y="28" fill="#1D2B44" font-size="12.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">ensemble_auth</text>
+      <text x="16" y="54" fill="#475569" font-size="11.5">Sign-in providers, token refresh</text>
+      <text x="16" y="72" fill="#475569" font-size="11.5">&amp; secure local persistence</text>
+    </g>
+
+    <g transform="translate(556, 68)">
+      <rect width="244" height="108" rx="6" fill="#FFFBEB" stroke="#B45309" />
+      <text x="16" y="28" fill="#1D2B44" font-size="12.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">ensemble_network</text>
+      <text x="16" y="54" fill="#475569" font-size="11.5">Async REST/GraphQL client,</text>
+      <text x="16" y="72" fill="#475569" font-size="11.5">stream binding &amp; retry logic</text>
+    </g>
+
+    <g transform="translate(822, 68)">
+      <rect width="246" height="108" rx="6" fill="#FAF9F6" stroke="#CBD5E1" />
+      <text x="16" y="28" fill="#1D2B44" font-size="12.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">reference_apps</text>
+      <text x="16" y="54" fill="#475569" font-size="11.5">Production starter templates &amp;</text>
+      <text x="16" y="72" fill="#475569" font-size="11.5">accessibility best practices</text>
+    </g>
   </g>
 </svg>

@@ -1,109 +1,86 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" width="920" height="480" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" font-family="'Work Sans', -apple-system, 'Segoe UI', sans-serif">
   <defs>
-    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0F172A"/>
-      <stop offset="100%" stop-color="#1E293B"/>
-    </linearGradient>
-    <linearGradient id="cardGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0284C7"/>
-      <stop offset="100%" stop-color="#0369A1"/>
-    </linearGradient>
-    <linearGradient id="cardGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#8B5CF6"/>
-      <stop offset="100%" stop-color="#6D28D9"/>
-    </linearGradient>
-    <linearGradient id="cardGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#10B981"/>
-      <stop offset="100%" stop-color="#047857"/>
-    </linearGradient>
-    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
-      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-opacity="0.08"/>
-    </filter>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#CBD5E1" opacity="0.55" />
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#1D2B44" />
+    </marker>
   </defs>
 
-  <!-- Background -->
-  <rect width="920" height="480" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+  <rect width="960" height="480" rx="12" fill="#FAF9F6" stroke="#E2E8F0" stroke-width="1.5" />
+  <rect width="960" height="480" rx="12" fill="url(#dots)" />
 
-  <!-- Top Title Bar -->
-  <rect x="24" y="24" width="872" height="64" rx="10" fill="url(#headerGrad)"/>
-  <text x="460" y="52" text-anchor="middle" fill="#F8FAFC" font-size="18" font-weight="700" letter-spacing="0.5">Archetype-Based Entity Component System (C++20)</text>
-  <text x="460" y="73" text-anchor="middle" fill="#94A3B8" font-size="12">Dense Memory Packing, Zero Pointer-Chasing, and Cache-Conscious System Queries</text>
+  <text x="36" y="42" fill="#1D2B44" font-size="18" font-weight="700">Archetype ECS — Runtime Architecture</text>
+  <text x="36" y="62" fill="#64748B" font-size="12" font-family="'JetBrains Mono', Consolas, monospace">C++20 · Sparse EntityRegistry → Dense Archetype Tables → Variadic System Queries</text>
+  <line x1="36" y1="76" x2="924" y2="76" stroke="#E2E8F0" />
 
-  <!-- 3 Architectural Columns -->
-  <!-- 1. Entity Registry & Signatures -->
-  <g transform="translate(24, 110)" filter="url(#shadow)">
-    <rect width="270" height="230" rx="10" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.5"/>
-    <rect width="270" height="38" rx="10" fill="url(#cardGrad1)"/>
-    <rect y="28" width="270" height="10" fill="url(#cardGrad1)"/>
-    <text x="135" y="24" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">1. Entity &amp; ID Registry</text>
-
-    <text x="16" y="64" fill="#0369A1" font-size="11" font-weight="700">METADATA MANAGEMENT</text>
-    <text x="16" y="86" fill="#334155" font-size="12">• Lightweight 32-bit Entity handle</text>
-    <text x="16" y="106" fill="#334155" font-size="12">• Compile-time ComponentID&lt;T&gt;</text>
-    <text x="16" y="126" fill="#334155" font-size="12">• Sorted signature hashing</text>
-    <text x="16" y="146" fill="#334155" font-size="12">• O(1) EntityRecord lookup</text>
-    <text x="16" y="166" fill="#334155" font-size="12">• Swap-and-pop row tracking</text>
-
-    <rect x="16" y="186" width="238" height="28" rx="6" fill="#F0F9FF"/>
-    <text x="135" y="204" text-anchor="middle" fill="#0284C7" font-size="11" font-weight="600">Zero Pointer Indirection</text>
+  <!-- Top: World Facade -->
+  <g transform="translate(36, 98)">
+    <rect width="888" height="58" rx="8" fill="#1D2B44" />
+    <text x="20" y="26" fill="#FFFFFF" font-size="13.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">ecs::World</text>
+    <text x="128" y="26" fill="#94A3B8" font-size="12">Public Lifecycle &amp; Query Facade</text>
+    <text x="20" y="46" fill="#CBD5E1" font-size="11" font-family="'JetBrains Mono', Consolas, monospace">CreateEntity() · AddComponents&lt;T...&gt;() · DestroyEntity() · Query&lt;Components...&gt;(callback)</text>
   </g>
 
-  <!-- 2. Archetype Parallel Columns -->
-  <g transform="translate(325, 110)" filter="url(#shadow)">
-    <rect width="270" height="230" rx="10" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.5"/>
-    <rect width="270" height="38" rx="10" fill="url(#cardGrad2)"/>
-    <rect y="28" width="270" height="10" fill="url(#cardGrad2)"/>
-    <text x="135" y="24" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">2. Packed Storage (Archetype)</text>
+  <line x1="176" y1="156" x2="176" y2="192" stroke="#1D2B44" stroke-width="1.8" marker-end="url(#arrow)" />
+  <line x1="480" y1="156" x2="480" y2="192" stroke="#1D2B44" stroke-width="1.8" marker-end="url(#arrow)" />
+  <line x1="784" y1="156" x2="784" y2="192" stroke="#1D2B44" stroke-width="1.8" marker-end="url(#arrow)" />
 
-    <text x="16" y="64" fill="#6D28D9" font-size="11" font-weight="700">DATA-ORIENTED STORAGE</text>
-    <text x="16" y="86" fill="#334155" font-size="12">• Packed parallel ComponentColumns</text>
-    <text x="16" y="106" fill="#334155" font-size="12">• Type-erased contiguous buffers</text>
-    <text x="16" y="126" fill="#334155" font-size="12">• Move semantics on reallocations</text>
-    <text x="16" y="146" fill="#334155" font-size="12">• Unordered O(1) swap-and-pop removal</text>
-    <text x="16" y="166" fill="#334155" font-size="12">• 100% dense contiguous memory</text>
-
-    <rect x="16" y="186" width="238" height="28" rx="6" fill="#F5F3FF"/>
-    <text x="135" y="204" text-anchor="middle" fill="#7C3AED" font-size="11" font-weight="600">Max L1/L2 Cache Hit Rate</text>
+  <!-- 3 Core Connected Blocks -->
+  <!-- EntityRegistry -->
+  <g transform="translate(36, 198)">
+    <rect width="280" height="162" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4" />
+    <rect width="280" height="32" rx="7" fill="#EFF6FF" />
+    <line x1="0" y1="32" x2="280" y2="32" stroke="#BFDBFE" />
+    <text x="16" y="21" fill="#1D2B44" font-size="11.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">1. EntityRegistry</text>
+    <text x="16" y="56" fill="#475569" font-size="11.5">32-bit Entity ID handles</text>
+    <text x="16" y="78" fill="#475569" font-size="11.5">EntityRecord { archetype*, row }</text>
+    <text x="16" y="100" fill="#475569" font-size="11.5">Compile-time ComponentID&lt;T&gt;</text>
+    <text x="16" y="122" fill="#475569" font-size="11.5">O(1) row fixup on swap-pop</text>
+    <text x="16" y="148" fill="#2563EB" font-size="10.5" font-weight="600" font-family="'JetBrains Mono', Consolas, monospace">Sparse Index → Dense Row</text>
   </g>
 
-  <!-- 3. Query Engine & Visual Demo -->
-  <g transform="translate(626, 110)" filter="url(#shadow)">
-    <rect width="270" height="230" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5"/>
-    <rect width="270" height="38" rx="10" fill="url(#cardGrad3)"/>
-    <rect y="28" width="270" height="10" fill="url(#cardGrad3)"/>
-    <text x="135" y="24" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">3. Query &amp; Raylib Demo</text>
+  <line x1="316" y1="279" x2="334" y2="279" stroke="#1D2B44" stroke-width="1.6" marker-end="url(#arrow)" />
 
-    <text x="16" y="64" fill="#047857" font-size="11" font-weight="700">EXECUTION &amp; BENCHMARK</text>
-    <text x="16" y="86" fill="#334155" font-size="12">• Variadic Query&lt;Components...&gt;()</text>
-    <text x="16" y="106" fill="#334155" font-size="12">• std::ranges::includes filtering</text>
-    <text x="16" y="126" fill="#334155" font-size="12">• Linear vectorization traversal</text>
-    <text x="16" y="146" fill="#334155" font-size="12">• Interactive Raylib stress demo</text>
-    <text x="16" y="166" fill="#334155" font-size="12">• Microsecond per-system telemetry</text>
-
-    <rect x="16" y="186" width="238" height="28" rx="6" fill="#ECFDF5"/>
-    <text x="135" y="204" text-anchor="middle" fill="#059669" font-size="11" font-weight="600">Fast Iteration &amp; Telemetry</text>
+  <!-- Archetype Storage -->
+  <g transform="translate(340, 198)">
+    <rect width="280" height="162" rx="8" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.4" />
+    <rect width="280" height="32" rx="7" fill="#F0FDFA" />
+    <line x1="0" y1="32" x2="280" y2="32" stroke="#99F6E4" />
+    <text x="16" y="21" fill="#1D2B44" font-size="11.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">2. Archetype Tables</text>
+    <text x="16" y="56" fill="#475569" font-size="11.5">Sorted signature hash key</text>
+    <text x="16" y="78" fill="#475569" font-size="11.5">Parallel ComponentColumn[]</text>
+    <text x="16" y="100" fill="#475569" font-size="11.5">Type-erased contiguous bytes</text>
+    <text x="16" y="122" fill="#475569" font-size="11.5">Unordered O(1) swap-and-pop</text>
+    <text x="16" y="148" fill="#0D9488" font-size="10.5" font-weight="600" font-family="'JetBrains Mono', Consolas, monospace">100% Contiguous SoA</text>
   </g>
 
-  <!-- Bottom Architecture Metrics Bar -->
-  <g transform="translate(24, 360)">
-    <rect width="872" height="96" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
-    
-    <g transform="translate(20, 16)">
-      <rect width="260" height="64" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
-      <text x="130" y="28" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="700">Contiguous Parallel Arrays</text>
-      <text x="130" y="48" text-anchor="middle" fill="#64748B" font-size="11">Data stored by component, not by entity</text>
-    </g>
+  <line x1="620" y1="279" x2="638" y2="279" stroke="#1D2B44" stroke-width="1.6" marker-end="url(#arrow)" />
 
-    <g transform="translate(306, 16)">
-      <rect width="260" height="64" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
-      <text x="130" y="28" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="700">O(1) Swap-and-Pop</text>
-      <text x="130" y="48" text-anchor="middle" fill="#64748B" font-size="11">Zero heap fragmentation on entity delete</text>
-    </g>
+  <!-- Query Engine -->
+  <g transform="translate(644, 198)">
+    <rect width="280" height="162" rx="8" fill="#FFFFFF" stroke="#1D2B44" stroke-width="1.4" />
+    <rect width="280" height="32" rx="7" fill="#F1F5F9" />
+    <line x1="0" y1="32" x2="280" y2="32" stroke="#CBD5E1" />
+    <text x="16" y="21" fill="#1D2B44" font-size="11.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">3. Variadic Query Engine</text>
+    <text x="16" y="56" fill="#475569" font-size="11.5">std::ranges::includes filter</text>
+    <text x="16" y="78" fill="#475569" font-size="11.5">Direct typed column pointers</text>
+    <text x="16" y="100" fill="#475569" font-size="11.5">Zero virtual dispatch in loop</text>
+    <text x="16" y="122" fill="#475569" font-size="11.5">Supports const / mutable refs</text>
+    <text x="16" y="148" fill="#1D2B44" font-size="10.5" font-weight="600" font-family="'JetBrains Mono', Consolas, monospace">Cache-Linear Iteration</text>
+  </g>
 
-    <g transform="translate(592, 16)">
-      <rect width="260" height="64" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
-      <text x="130" y="28" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="700">Interactive Profiling Demo</text>
-      <text x="130" y="48" text-anchor="middle" fill="#64748B" font-size="11">Multi-archetype workload with Raylib</text>
-    </g>
+  <!-- Bottom Row: Sandbox Tests & Raylib Simulation -->
+  <g transform="translate(36, 384)">
+    <rect width="430" height="66" rx="8" fill="#FFFFFF" stroke="#CBD5E1" />
+    <text x="18" y="27" fill="#1D2B44" font-size="12" font-weight="700">Sandbox Unit Test Suite</text>
+    <text x="18" y="48" fill="#475569" font-size="11">Validates column growth, move semantics, swap-and-pop &amp; query filters.</text>
+  </g>
+
+  <g transform="translate(494, 384)">
+    <rect width="430" height="66" rx="8" fill="#FFFFFF" stroke="#CBD5E1" />
+    <text x="18" y="27" fill="#1D2B44" font-size="12" font-weight="700">Interactive Raylib Diagnostics Demo</text>
+    <text x="18" y="48" fill="#475569" font-size="11">Multi-archetype simulation with live FPS, entity count &amp; per-system µs HUD.</text>
   </g>
 </svg>

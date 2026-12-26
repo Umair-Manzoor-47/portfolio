@@ -1,109 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" width="920" height="480" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" font-family="'Work Sans', -apple-system, 'Segoe UI', sans-serif">
   <defs>
-    <linearGradient id="ensHeaderGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0F172A"/>
-      <stop offset="100%" stop-color="#1E293B"/>
-    </linearGradient>
-    <linearGradient id="ensCyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#06B6D4"/>
-      <stop offset="100%" stop-color="#0891B2"/>
-    </linearGradient>
-    <linearGradient id="ensIndigoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#6366F1"/>
-      <stop offset="100%" stop-color="#4F46E5"/>
-    </linearGradient>
-    <linearGradient id="ensEmeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#10B981"/>
-      <stop offset="100%" stop-color="#059669"/>
-    </linearGradient>
-    <filter id="ensShadow" x="-5%" y="-5%" width="110%" height="115%">
-      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-opacity="0.08"/>
-    </filter>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#CBD5E1" opacity="0.55" />
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#1D2B44" />
+    </marker>
   </defs>
 
-  <!-- Background -->
-  <rect width="920" height="480" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+  <rect width="960" height="480" rx="12" fill="#FAF9F6" stroke="#E2E8F0" stroke-width="1.5" />
+  <rect width="960" height="480" rx="12" fill="url(#dots)" />
 
-  <!-- Top Title Bar -->
-  <rect x="24" y="24" width="872" height="64" rx="10" fill="url(#ensHeaderGrad)"/>
-  <text x="460" y="52" text-anchor="middle" fill="#F8FAFC" font-size="18" font-weight="700" letter-spacing="0.5">EnsembleUI: Declarative Cross-Platform Framework</text>
-  <text x="460" y="73" text-anchor="middle" fill="#94A3B8" font-size="12">Open-Source Runtime Engine: DSL AST Evaluation, Reactive Binding &amp; Flutter Render Trees</text>
+  <text x="36" y="42" fill="#1D2B44" font-size="18" font-weight="700">EnsembleUI — Client Runtime Architecture</text>
+  <text x="36" y="62" fill="#64748B" font-size="12" font-family="'JetBrains Mono', Consolas, monospace">Flutter / Dart · Declarative YAML DSL → Reactive State → Render-Cached Multi-Platform UI</text>
+  <line x1="36" y1="76" x2="924" y2="76" stroke="#E2E8F0" />
 
-  <!-- 3 Pipeline Columns -->
-  <!-- 1. Declarative DSL & Parser -->
-  <g transform="translate(24, 110)" filter="url(#ensShadow)">
-    <rect width="270" height="230" rx="10" fill="#FFFFFF" stroke="#A5F3FC" stroke-width="1.5"/>
-    <rect width="270" height="38" rx="10" fill="url(#ensCyanGrad)"/>
-    <rect y="28" width="270" height="10" fill="url(#ensCyanGrad)"/>
-    <text x="135" y="24" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">1. Declarative DSL Parser</text>
-
-    <text x="16" y="64" fill="#0E7490" font-size="11" font-weight="700">AST COMPILER &amp; SCHEMA</text>
-    <text x="16" y="86" fill="#334155" font-size="12">• YAML / JSON schema validator</text>
-    <text x="16" y="106" fill="#334155" font-size="12">• Abstract Syntax Tree parsing</text>
-    <text x="16" y="126" fill="#334155" font-size="12">• Dynamic expression evaluation</text>
-    <text x="16" y="146" fill="#334155" font-size="12">• Script execution sandboxing</text>
-    <text x="16" y="166" fill="#334155" font-size="12">• Dynamic OTA schema updates</text>
-
-    <rect x="16" y="186" width="238" height="28" rx="6" fill="#ECFEFF"/>
-    <text x="135" y="204" text-anchor="middle" fill="#0891B2" font-size="11" font-weight="600">Zero App Store Rebuilds</text>
+  <!-- Flow Row -->
+  <g transform="translate(36, 114)">
+    <rect width="194" height="186" rx="8" fill="#FFFFFF" stroke="#1D2B44" stroke-width="1.4" />
+    <rect width="194" height="32" rx="7" fill="#1D2B44" />
+    <text x="97" y="21" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">1. YAML CONFIG</text>
+    <text x="14" y="58" fill="#1D2B44" font-size="12" font-weight="700">Screen Definitions</text>
+    <text x="14" y="80" fill="#475569" font-size="11">Declarative layouts</text>
+    <text x="14" y="100" fill="#475569" font-size="11">API &amp; action hooks</text>
+    <text x="14" y="120" fill="#475569" font-size="11">Accessibility metadata</text>
+    <text x="14" y="160" fill="#64748B" font-size="10" font-family="'JetBrains Mono', Consolas, monospace">OTA UI iteration</text>
   </g>
 
-  <!-- 2. Reactive State Engine -->
-  <g transform="translate(325, 110)" filter="url(#ensShadow)">
-    <rect width="270" height="230" rx="10" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.5"/>
-    <rect width="270" height="38" rx="10" fill="url(#ensIndigoGrad)"/>
-    <rect y="28" width="270" height="10" fill="url(#ensIndigoGrad)"/>
-    <text x="135" y="24" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">2. Reactive State Core</text>
+  <line x1="230" y1="207" x2="262" y2="207" stroke="#1D2B44" stroke-width="1.8" marker-end="url(#arrow)" />
 
-    <text x="16" y="64" fill="#4338CA" font-size="11" font-weight="700">DATA BINDING &amp; DISPATCH</text>
-    <text x="16" y="86" fill="#334155" font-size="12">• Observable state tree</text>
-    <text x="16" y="106" fill="#334155" font-size="12">• Two-way component binding</text>
-    <text x="16" y="126" fill="#334155" font-size="12">• Scoped variable interpolation</text>
-    <text x="16" y="146" fill="#334155" font-size="12">• Async API response hydration</text>
-    <text x="16" y="166" fill="#334155" font-size="12">• Action dispatcher pipelines</text>
-
-    <rect x="16" y="186" width="238" height="28" rx="6" fill="#EEF2FF"/>
-    <text x="135" y="204" text-anchor="middle" fill="#4F46E5" font-size="11" font-weight="600">Deterministic Reactive Graph</text>
+  <g transform="translate(268, 114)">
+    <rect width="204" height="186" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" />
+    <rect width="204" height="32" rx="7" fill="#EFF6FF" />
+    <line x1="0" y1="32" x2="204" y2="32" stroke="#BFDBFE" />
+    <text x="102" y="21" text-anchor="middle" fill="#1D2B44" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">2. AST &amp; STATE</text>
+    <text x="14" y="58" fill="#1D2B44" font-size="12" font-weight="700">Scope &amp; Streams</text>
+    <text x="14" y="80" fill="#475569" font-size="11">YAML AST evaluation</text>
+    <text x="14" y="100" fill="#475569" font-size="11">Reactive data bindings</text>
+    <text x="14" y="120" fill="#475569" font-size="11">Async backend streams</text>
+    <text x="14" y="160" fill="#2563EB" font-size="10" font-weight="600" font-family="'JetBrains Mono', Consolas, monospace">Client-server state sync</text>
   </g>
 
-  <!-- 3. Widget Pipeline & Native Bridge -->
-  <g transform="translate(626, 110)" filter="url(#ensShadow)">
-    <rect width="270" height="230" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5"/>
-    <rect width="270" height="38" rx="10" fill="url(#ensEmeraldGrad)"/>
-    <rect y="28" width="270" height="10" fill="url(#ensEmeraldGrad)"/>
-    <text x="135" y="24" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">3. Render Tree &amp; Bridge</text>
+  <line x1="472" y1="207" x2="504" y2="207" stroke="#1D2B44" stroke-width="1.8" marker-end="url(#arrow)" />
 
-    <text x="16" y="64" fill="#047857" font-size="11" font-weight="700">FLUTTER ENGINE / CHANNELS</text>
-    <text x="16" y="86" fill="#334155" font-size="12">• Modular Flutter widget factory</text>
-    <text x="16" y="106" fill="#334155" font-size="12">• Batched widget tree repainting</text>
-    <text x="16" y="126" fill="#334155" font-size="12">• Native iOS / Android channels</text>
-    <text x="16" y="146" fill="#334155" font-size="12">• Custom camera &amp; sensor plugins</text>
-    <text x="16" y="166" fill="#334155" font-size="12">• 6-month OSS contributor</text>
-
-    <rect x="16" y="186" width="238" height="28" rx="6" fill="#ECFDF5"/>
-    <text x="135" y="204" text-anchor="middle" fill="#059669" font-size="11" font-weight="600">60 FPS Native Performance</text>
+  <g transform="translate(510, 114)">
+    <rect width="204" height="186" rx="8" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+    <rect width="204" height="32" rx="7" fill="#F0FDFA" />
+    <line x1="0" y1="32" x2="204" y2="32" stroke="#99F6E4" />
+    <text x="102" y="21" text-anchor="middle" fill="#1D2B44" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">3. WIDGET RUNTIME</text>
+    <text x="14" y="58" fill="#1D2B44" font-size="12" font-weight="700">Render Pipeline</text>
+    <text x="14" y="80" fill="#475569" font-size="11">Fine-grained render cache</text>
+    <text x="14" y="100" fill="#475569" font-size="11">Reduced dirty rebuilds</text>
+    <text x="14" y="120" fill="#475569" font-size="11">Semantics &amp; auth widgets</text>
+    <text x="14" y="160" fill="#0D9488" font-size="10" font-weight="600" font-family="'JetBrains Mono', Consolas, monospace">Lower draw-call overhead</text>
   </g>
 
-  <!-- Bottom Architecture Metrics Bar -->
-  <g transform="translate(24, 360)">
-    <rect width="872" height="96" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
-    
-    <g transform="translate(20, 16)">
-      <rect width="260" height="64" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
-      <text x="130" y="28" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="700">Open-Source Engine</text>
-      <text x="130" y="48" text-anchor="middle" fill="#64748B" font-size="11">Active framework contributions &amp; PRs</text>
-    </g>
+  <line x1="714" y1="207" x2="746" y2="207" stroke="#1D2B44" stroke-width="1.8" marker-end="url(#arrow)" />
 
-    <g transform="translate(306, 16)">
-      <rect width="260" height="64" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
-      <text x="130" y="28" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="700">Render Efficiency</text>
-      <text x="130" y="48" text-anchor="middle" fill="#64748B" font-size="11">Selective widget subtree re-evaluations</text>
-    </g>
+  <g transform="translate(752, 114)">
+    <rect width="172" height="186" rx="8" fill="#FFFFFF" stroke="#1D2B44" stroke-width="1.4" />
+    <rect width="172" height="32" rx="7" fill="#F1F5F9" />
+    <line x1="0" y1="32" x2="172" y2="32" stroke="#CBD5E1" />
+    <text x="86" y="21" text-anchor="middle" fill="#1D2B44" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">4. TARGETS</text>
+    <text x="16" y="64" fill="#1D2B44" font-size="12" font-weight="700">iOS</text>
+    <text x="16" y="92" fill="#1D2B44" font-size="12" font-weight="700">Android</text>
+    <text x="16" y="120" fill="#1D2B44" font-size="12" font-weight="700">Web</text>
+    <text x="16" y="160" fill="#64748B" font-size="10" font-family="'JetBrains Mono', Consolas, monospace">Melos Monorepo</text>
+  </g>
 
-    <g transform="translate(592, 16)">
-      <rect width="260" height="64" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
-      <text x="130" y="28" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="700">Dynamic UI Delivery</text>
-      <text x="130" y="48" text-anchor="middle" fill="#64748B" font-size="11">Server-driven screens with local execution</text>
-    </g>
+  <!-- Bottom Bar -->
+  <g transform="translate(36, 338)">
+    <rect width="888" height="104" rx="8" fill="#FFFFFF" stroke="#CBD5E1" />
+    <text x="20" y="30" fill="#1D2B44" font-size="12.5" font-weight="700">Remote Engineering Contribution (New York, USA · 2025)</text>
+    <text x="20" y="54" fill="#475569" font-size="11.5">Contributed across core runtime widgets, auth/networking packages, accessibility support, and reference</text>
+    <text x="20" y="74" fill="#475569" font-size="11.5">app architectures adopted by 100+ external mobile developers in an international open-source codebase.</text>
   </g>
 </svg>

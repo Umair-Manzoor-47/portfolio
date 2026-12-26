@@ -24,20 +24,20 @@ export const ResumeView: React.FC<ResumeViewProps> = ({ onBack }) => {
           <a
             href="./Umair_Manzoor_Resume.pdf"
             download="Umair_Manzoor_Resume.pdf"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#1D2B44] hover:bg-[#152033] text-white text-xs font-bold tracking-widest uppercase transition-colors shadow-sm"
+            className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#1D2B44] hover:bg-[#152033] text-white text-xs font-bold tracking-widest uppercase transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] shadow-sm"
           >
-            <Download className="w-3.5 h-3.5" />
+            <Download className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-y-0.5" />
             <span>Download PDF</span>
           </a>
         </div>
 
         {/* Resume Header */}
-        <div className="text-center pb-8 border-b border-neutral-200">
+        <div className="text-center pb-8 border-b border-neutral-200 anim-fade-up">
           <h1 className="text-3xl sm:text-4xl font-extrabold text-neutral-900 tracking-tight">
             UMAIR MANZOOR
           </h1>
           <p className="text-lg font-semibold text-neutral-700 mt-1">
-            Software Engineer
+            Systems &amp; Engine Engineer
           </p>
 
           <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm text-neutral-600">
@@ -75,14 +75,10 @@ export const ResumeView: React.FC<ResumeViewProps> = ({ onBack }) => {
               <span>linkedin.com/in/umair-manzoor</span>
             </a>
           </div>
-
-          <p className="mt-6 text-xs sm:text-sm text-neutral-600 max-w-2xl mx-auto leading-relaxed text-center font-normal">
-            Software Engineer with 2+ years building production systems in C#, C++, and Dart, spanning real-time architecture, performance optimization, and cross-platform delivery. Track record shipping software used by 100K+ users and studio titles with 50M+ downloads.
-          </p>
         </div>
 
         {/* Section: Professional Experience */}
-        <div className="py-8 border-b border-neutral-200">
+        <div className="py-8 border-b border-neutral-200 anim-fade-up anim-delay-1">
           <h2 className="text-sm font-bold uppercase tracking-widest text-neutral-900 mb-6">
             PROFESSIONAL EXPERIENCE
           </h2>
@@ -118,38 +114,45 @@ export const ResumeView: React.FC<ResumeViewProps> = ({ onBack }) => {
         </div>
 
         {/* Section: Education */}
-        <div className="py-8 border-b border-neutral-200">
+        <div className="py-8 border-b border-neutral-200 anim-fade-up anim-delay-2">
           <h2 className="text-sm font-bold uppercase tracking-widest text-neutral-900 mb-6">
             EDUCATION
           </h2>
 
           <div className="space-y-6">
             {EDUCATION_DATA.map((edu, idx) => (
-              <div key={idx} className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-                <div>
-                  <div className="text-base font-bold text-neutral-900">
-                    {edu.degree}
+              <div key={idx}>
+                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                  <div>
+                    <div className="text-base font-bold text-neutral-900">
+                      {edu.degree}
+                    </div>
+                    <div className="text-xs sm:text-sm text-neutral-600">
+                      {edu.institutionUrl ? (
+                        <a href={edu.institutionUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                          {edu.institution}
+                        </a>
+                      ) : (
+                        edu.institution
+                      )}
+                    </div>
                   </div>
-                  <div className="text-xs sm:text-sm text-neutral-600">
-                    {edu.institutionUrl ? (
-                      <a href={edu.institutionUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">
-                        {edu.institution}
-                      </a>
-                    ) : (
-                      edu.institution
-                    )}
+                  <div className="text-xs font-mono text-neutral-500">
+                    {edu.period} | {edu.location}
                   </div>
                 </div>
-                <div className="text-xs font-mono text-neutral-500">
-                  {edu.period} | {edu.location}
-                </div>
+                {edu.details && edu.details.length > 0 && (
+                  <p className="mt-2 text-xs text-neutral-500 font-mono">
+                    {edu.details[0]}
+                  </p>
+                )}
               </div>
             ))}
           </div>
         </div>
 
         {/* Section: Skills */}
-        <div className="pt-8">
+        <div className="pt-8 anim-fade-up anim-delay-3">
           <h2 className="text-sm font-bold uppercase tracking-widest text-neutral-900 mb-4">
             SKILLS &amp; TECHNOLOGIES
           </h2>

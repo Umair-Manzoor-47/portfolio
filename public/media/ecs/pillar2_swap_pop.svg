@@ -1,47 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="100%" height="100%" style="background:#0F172A; font-family:'JetBrains Mono', Consolas, sans-serif;">
-  <rect width="600" height="400" fill="#0B132B" />
-  <rect x="20" y="20" width="560" height="360" rx="8" fill="#131C31" stroke="#253550" stroke-width="1.2" />
-  
-  <text x="40" y="55" fill="#38BDF8" font-size="14" font-weight="700">O(1) SWAP-AND-POP DELETION :: ZERO ARRAY SHIFTING</text>
-  <text x="40" y="75" fill="#64748B" font-size="11">Tail element swaps into destroyed slot; dense array remains packed</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" font-family="'Work Sans', -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#CBD5E1" opacity="0.6" />
+    </pattern>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2563EB" />
+    </marker>
+  </defs>
 
-  <!-- Visual Array with Swap-and-Pop -->
-  <g transform="translate(40, 100)">
-    <rect x="0" y="0" width="520" height="85" rx="6" fill="#1E293B" stroke="#334155" />
-    
-    <!-- Slot 0 -->
-    <rect x="15" y="15" width="75" height="55" rx="4" fill="#0284C7" />
-    <text x="30" y="47" fill="#FFFFFF" font-size="11" font-weight="700">Ent #1</text>
+  <rect width="600" height="450" fill="#FAF9F6" />
+  <rect width="600" height="450" fill="url(#dots)" />
 
-    <!-- Slot 1 (Destroyed) -->
-    <rect x="100" y="15" width="75" height="55" rx="4" fill="#E11D48" opacity="0.3" stroke="#F43F5E" stroke-width="1.5" />
-    <text x="110" y="42" fill="#FDA4AF" font-size="10" font-weight="700">DESTROY</text>
-    <text x="115" y="58" fill="#FFFFFF" font-size="9">Slot #2</text>
+  <text x="28" y="42" fill="#1D2B44" font-size="16" font-weight="700">O(1) Swap-and-Pop Entity Removal</text>
+  <text x="28" y="62" fill="#64748B" font-size="11.5" font-family="'JetBrains Mono', Consolas, monospace">Dense arrays stay 100% packed without O(N) shifting</text>
+  <line x1="28" y1="76" x2="572" y2="76" stroke="#E2E8F0" />
 
-    <!-- Slot 2 -->
-    <rect x="185" y="15" width="75" height="55" rx="4" fill="#0284C7" />
-    <text x="200" y="47" fill="#FFFFFF" font-size="11" font-weight="700">Ent #3</text>
+  <!-- Step 1: Delete Row 1 -->
+  <g transform="translate(28, 108)">
+    <text x="0" y="-10" fill="#475569" font-size="10.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">1. DESTROY ENTITY E12 AT ROW 1 — MOVE TAIL (E24) INTO SLOT 1</text>
 
-    <!-- Slot 3 (Tail) -->
-    <rect x="270" y="15" width="75" height="55" rx="4" fill="#059669" />
-    <text x="282" y="42" fill="#FFFFFF" font-size="10" font-weight="700">TAIL ENT</text>
-    <text x="285" y="58" fill="#A7F3D0" font-size="9">Slot #4</text>
+    <rect x="0" y="8" width="102" height="52" rx="5" fill="#EFF6FF" stroke="#2563EB" />
+    <text x="51" y="30" text-anchor="middle" fill="#1D2B44" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">Row 0</text>
+    <text x="51" y="47" text-anchor="middle" fill="#475569" font-size="10" font-family="'JetBrains Mono', Consolas, monospace">E7</text>
 
-    <!-- Curved Arrow from Tail to Destroyed -->
-    <path d="M 307 15 C 307 -15, 137 -15, 137 15" fill="none" stroke="#FBBF24" stroke-width="2.5" />
-    <polygon points="132,12 142,12 137,18" fill="#FBBF24" />
-    <text x="180" y="-12" fill="#FBBF24" font-size="11" font-weight="700">SWAP &amp; POP</text>
+    <rect x="110" y="8" width="102" height="52" rx="5" fill="#FFF1F2" stroke="#BE123C" stroke-dasharray="3 2" stroke-width="1.4" />
+    <text x="161" y="30" text-anchor="middle" fill="#BE123C" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">Row 1</text>
+    <text x="161" y="47" text-anchor="middle" fill="#BE123C" font-size="10" font-family="'JetBrains Mono', Consolas, monospace">E12 (del)</text>
+
+    <rect x="220" y="8" width="102" height="52" rx="5" fill="#EFF6FF" stroke="#2563EB" />
+    <text x="271" y="30" text-anchor="middle" fill="#1D2B44" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">Row 2</text>
+    <text x="271" y="47" text-anchor="middle" fill="#475569" font-size="10" font-family="'JetBrains Mono', Consolas, monospace">E19</text>
+
+    <rect x="330" y="8" width="102" height="52" rx="5" fill="#EFF6FF" stroke="#2563EB" />
+    <text x="381" y="30" text-anchor="middle" fill="#1D2B44" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">Row 3</text>
+    <text x="381" y="47" text-anchor="middle" fill="#475569" font-size="10" font-family="'JetBrains Mono', Consolas, monospace">E21</text>
+
+    <rect x="440" y="8" width="104" height="52" rx="5" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.6" />
+    <text x="492" y="30" text-anchor="middle" fill="#0D9488" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">Row 4 (Tail)</text>
+    <text x="492" y="47" text-anchor="middle" fill="#0D9488" font-size="10" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">E24</text>
+
+    <!-- Swap Arc -->
+    <path d="M 492 62 C 492 104, 161 104, 161 65" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arrB)" />
+    <text x="326" y="104" text-anchor="middle" fill="#2563EB" font-size="10" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">move(tail → row 1) across all columns + pop_back()</text>
   </g>
 
-  <!-- Explanation -->
-  <g transform="translate(40, 205)">
-    <rect x="0" y="0" width="520" height="90" rx="6" fill="#0E1726" stroke="#1E2B40" stroke-width="1" />
-    <text x="15" y="25" fill="#94A3B8" font-size="11" font-weight="700">CONSTANT TIME DETERMINISM</text>
-    <text x="15" y="50" fill="#38BDF8" font-size="12" font-weight="700">Dense columns never leave holes or require O(N) memmove copies.</text>
-    <text x="15" y="70" fill="#64748B" font-size="11">Sparse index table in EntityRegistry updates the swapped entity in O(1).</text>
+  <!-- Step 2: Packed Result -->
+  <g transform="translate(28, 250)">
+    <text x="0" y="-10" fill="#0D9488" font-size="10.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">2. RESULT — ZERO HOLES + REGISTRY PATCHED IN O(1)</text>
+
+    <rect x="0" y="8" width="102" height="52" rx="5" fill="#EFF6FF" stroke="#2563EB" />
+    <text x="51" y="30" text-anchor="middle" fill="#1D2B44" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">Row 0</text>
+    <text x="51" y="47" text-anchor="middle" fill="#475569" font-size="10" font-family="'JetBrains Mono', Consolas, monospace">E7</text>
+
+    <rect x="110" y="8" width="102" height="52" rx="5" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.6" />
+    <text x="161" y="30" text-anchor="middle" fill="#0D9488" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">Row 1</text>
+    <text x="161" y="47" text-anchor="middle" fill="#0D9488" font-size="10" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">E24 (moved)</text>
+
+    <rect x="220" y="8" width="102" height="52" rx="5" fill="#EFF6FF" stroke="#2563EB" />
+    <text x="271" y="30" text-anchor="middle" fill="#1D2B44" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">Row 2</text>
+    <text x="271" y="47" text-anchor="middle" fill="#475569" font-size="10" font-family="'JetBrains Mono', Consolas, monospace">E19</text>
+
+    <rect x="330" y="8" width="102" height="52" rx="5" fill="#EFF6FF" stroke="#2563EB" />
+    <text x="381" y="30" text-anchor="middle" fill="#1D2B44" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">Row 3</text>
+    <text x="381" y="47" text-anchor="middle" fill="#475569" font-size="10" font-family="'JetBrains Mono', Consolas, monospace">E21</text>
+
+    <rect x="440" y="8" width="104" height="52" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="3 2" />
+    <text x="492" y="38" text-anchor="middle" fill="#94A3B8" font-size="10" font-family="'JetBrains Mono', Consolas, monospace">popped</text>
   </g>
 
-  <!-- Bottom Metric Callout -->
-  <rect x="40" y="315" width="520" height="45" rx="4" fill="#0F172A" stroke="#334155" stroke-width="1" />
-  <text x="55" y="342" fill="#FBBF24" font-size="12" font-weight="700">O(1) CONSTANT TIME DELETIONS :: ZERO RUNTIME COMPACTION STALLS</text>
+  <!-- Registry Update Callout -->
+  <rect x="28" y="344" width="544" height="76" rx="6" fill="#FFFFFF" stroke="#CBD5E1" />
+  <text x="44" y="370" fill="#1D2B44" font-size="11.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">EntityRegistry[E24].row = 1;  // O(1) sparse record fixup</text>
+  <text x="44" y="394" fill="#475569" font-size="11">Entity handles stay valid and stable even as dense column rows relocate underneath.</text>
 </svg>

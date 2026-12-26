@@ -1,72 +1,160 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500" font-family="'Segoe UI', Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest"><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpjNmNkNWZmYi1kODU4LTRhYjktODZjMS1kYWI4MWQ4ODYxY2EAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaPbhJjQ1Ec9Bipg5Z8CP5x4AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo5ZGUyNDQ5MS1jODFiLTQwZDItOWFkZS01YzYzOWI5NzZjZjVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoJFgRKP0ZpF5YcQJ0DFKHDwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggGxu9CqtzXL/3Q/6YrpXGc0Fu2PuqNugcJbc439LMCDqkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaP8o5fEp+fC+cn6/7TMRRAkAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRNAAAAAAAAAAAAAAAAAGRoYXNoWCDZUo6XBSXXMOKcXT6eIwyL2bJdth1g34B4qIjC9vobPGRuYW1lbmp1bWJmIG1hbmlmZXN0amV4Y2x1c2lvbnOBomVzdGFydBjNZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmM2Y2Q1ZmZiLWQ4NTgtNGFiOS04NmMxLWRhYjgxZDg4NjFjYS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjNlNjJmZDZiLTM1MDctNDVjMi1hMTMxLTFiY2E5MzFhZTYwM3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAbG70Kq3Ncv/dD/piulcZzQW7Y+6o26Bwltzjf0swIOqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggx+/wYV05hpdTD1Gf2kN9nMBju5aw8e1Sq8TLp1C11FeiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggeVEMFkyjYGiI/AT+pZMyyyGHMMnhQgWZYtfHWixNaLV0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQGK9gyjqkKE8HOxMnuQhmIce34UO85+g1rhQlcvLUAPyrKQUEgEa4QKxMdjRuG8uNWgAjMfiA21gqgfGBasqEmw=</c2pa:manifest></metadata>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="'Work Sans', -apple-system, 'Segoe UI', sans-serif">
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5B6B7F"/>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#CBD5E1" opacity="0.55" />
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#1D2B44" />
     </marker>
   </defs>
 
-  <rect x="1" y="1" width="898" height="498" rx="14" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="2"/>
+  <!-- Clean Editorial Paper Background -->
+  <rect width="960" height="540" rx="12" fill="#FAF9F6" stroke="#E2E8F0" stroke-width="1.5" />
+  <rect width="960" height="540" rx="12" fill="url(#dots)" />
 
-  <!-- layer labels -->
-  <g fill="#6B7785" font-size="12" font-weight="700" letter-spacing="1.5">
-    <text x="30" y="70">APPLICATION</text>
-    <text x="30" y="180">RUNTIME</text>
-    <text x="30" y="300">SUBSYSTEMS</text>
-    <text x="30" y="430">FOUNDATION</text>
-  </g>
+  <!-- Header -->
+  <text x="36" y="42" fill="#1D2B44" font-size="18" font-weight="700" letter-spacing="-0.2">Otterus2D — Layered Static Library Architecture</text>
+  <text x="36" y="62" fill="#64748B" font-size="12" font-family="'JetBrains Mono', Consolas, monospace">C++20 · OpenGL 4.5 Core · Strict downward dependency boundaries (no cyclic includes)</text>
+  <line x1="36" y1="76" x2="924" y2="76" stroke="#E2E8F0" stroke-width="1.2" />
 
-  <!-- Application -->
-  <rect x="170" y="30" width="692" height="70" rx="10" fill="#1F3864"/>
-  <text x="516" y="60" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="700">OTTERUS_EDITOR</text>
-  <text x="516" y="82" text-anchor="middle" fill="#C9D6EA" font-size="13">Host application and tools</text>
-
-  <!-- Runtime -->
-  <rect x="170" y="140" width="692" height="70" rx="10" fill="#2E75B6"/>
-  <text x="516" y="170" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="700">OTTERUS_CORE</text>
-  <text x="516" y="192" text-anchor="middle" fill="#E3EEF9" font-size="13">Game logic, entities, assets and scripting</text>
-
-  <!-- Subsystems -->
-  <g stroke="#2E75B6" stroke-width="1.5" fill="#EAF1F8">
-    <rect x="170" y="250" width="161" height="90" rx="10"/>
-    <rect x="347" y="250" width="161" height="90" rx="10"/>
-    <rect x="524" y="250" width="161" height="90" rx="10"/>
-    <rect x="701" y="250" width="161" height="90" rx="10"/>
-  </g>
-  <g text-anchor="middle" fill="#1F3864" font-size="15" font-weight="700">
-    <text x="250" y="288">WINDOW</text>
-    <text x="427" y="288">RENDERING</text>
-    <text x="604" y="288">PHYSICS</text>
-    <text x="781" y="288">SOUND</text>
-  </g>
-  <g text-anchor="middle" fill="#4A5868" font-size="12">
-    <text x="250" y="312">Windowing</text>
-    <text x="250" y="328">and input</text>
-    <text x="427" y="312">2D graphics</text>
-    <text x="427" y="328">rendering</text>
-    <text x="604" y="312">Physics and</text>
-    <text x="604" y="328">collisions</text>
-    <text x="781" y="312">Audio</text>
-    <text x="781" y="328">playback</text>
+  <!-- Left Layer Rail Labels -->
+  <g fill="#64748B" font-size="10.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace" letter-spacing="1.2">
+    <text x="36" y="128">APPLICATION</text>
+    <text x="36" y="256">RUNTIME</text>
+    <text x="36" y="270">CORE</text>
+    <text x="36" y="410">STATIC</text>
+    <text x="36" y="424">SUBSYSTEMS</text>
   </g>
 
-  <!-- Foundation -->
-  <g stroke="#8A94A0" stroke-width="1.5" fill="#F3F5F7">
-    <rect x="170" y="390" width="338" height="70" rx="10"/>
-    <rect x="524" y="390" width="338" height="70" rx="10"/>
-  </g>
-  <g text-anchor="middle" fill="#1F3864" font-size="15" font-weight="700">
-    <text x="339" y="420">LOGGER</text>
-    <text x="693" y="420">UTILITIES</text>
-  </g>
-  <g text-anchor="middle" fill="#4A5868" font-size="12">
-    <text x="339" y="441">Engine-wide logging</text>
-    <text x="693" y="441">Shared helpers</text>
+  <!-- Layer 1: OTTERUS_EDITOR -->
+  <g transform="translate(152, 96)">
+    <rect width="772" height="68" rx="8" fill="#1D2B44" />
+    <text x="20" y="29" fill="#FFFFFF" font-size="14" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">OTTERUS_EDITOR</text>
+    <text x="172" y="29" fill="#94A3B8" font-size="12">Host Desktop IDE (Dear ImGui Docking)</text>
+    <text x="20" y="51" fill="#CBD5E1" font-size="11.5">Offscreen Scene Viewport  ·  Reflection Inspector  ·  UID Asset Browser  ·  Tilemap &amp; Transform Gizmos  ·  Isolated Play Sandbox</text>
   </g>
 
-  <!-- arrows -->
-  <g stroke="#5B6B7F" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
-    <line x1="516" y1="102" x2="516" y2="136"/>
-    <line x1="516" y1="212" x2="516" y2="246"/>
-    <line x1="516" y1="342" x2="516" y2="386"/>
+  <!-- Arrow 1 -> 2 -->
+  <line x1="538" y1="164" x2="538" y2="196" stroke="#1D2B44" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- Layer 2: OTTERUS_CORE -->
+  <g transform="translate(152, 200)">
+    <rect width="772" height="148" rx="8" fill="#FFFFFF" stroke="#1D2B44" stroke-width="1.6" />
+    <rect width="772" height="32" rx="7" fill="#EFF6FF" />
+    <line x1="0" y1="32" x2="772" y2="32" stroke="#BFDBFE" stroke-width="1" />
+    <text x="18" y="21" fill="#1D2B44" font-size="13" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">OTTERUS_CORE</text>
+    <text x="148" y="21" fill="#475569" font-size="11.5">Scene Orchestration, Entity Lifecycle, Rendering &amp; Embedded Scripting</text>
+
+    <!-- 4 Internal Core Modules -->
+    <g transform="translate(16, 44)">
+      <rect width="176" height="90" rx="6" fill="#FAF9F6" stroke="#CBD5E1" stroke-width="1.1" />
+      <text x="12" y="22" fill="#1D2B44" font-size="12" font-weight="700">ECS &amp; Reflection</text>
+      <text x="12" y="42" fill="#475569" font-size="10.5">EnTT sparse-set storage</text>
+      <text x="12" y="58" fill="#475569" font-size="10.5">Runtime meta reflection</text>
+      <text x="12" y="74" fill="#475569" font-size="10.5">Play-mode scene clone</text>
+    </g>
+
+    <g transform="translate(204, 44)">
+      <rect width="176" height="90" rx="6" fill="#FAF9F6" stroke="#CBD5E1" stroke-width="1.1" />
+      <text x="12" y="22" fill="#1D2B44" font-size="12" font-weight="700">2D Render Pipeline</text>
+      <text x="12" y="42" fill="#475569" font-size="10.5">Batched sprites &amp; shapes</text>
+      <text x="12" y="58" fill="#475569" font-size="10.5">Frustum cull &amp; layer sort</text>
+      <text x="12" y="74" fill="#475569" font-size="10.5">Dual-FBO 2D lighting</text>
+    </g>
+
+    <g transform="translate(392, 44)">
+      <rect width="176" height="90" rx="6" fill="#FAF9F6" stroke="#CBD5E1" stroke-width="1.1" />
+      <text x="12" y="22" fill="#1D2B44" font-size="12" font-weight="700">Lua Scripting VM</text>
+      <text x="12" y="42" fill="#475569" font-size="10.5">Lua 5.4 + Sol3 bindings</text>
+      <text x="12" y="58" fill="#475569" font-size="10.5">State-stack &amp; FSM hooks</text>
+      <text x="12" y="74" fill="#475569" font-size="10.5">Hot script iteration</text>
+    </g>
+
+    <g transform="translate(580, 44)">
+      <rect width="176" height="90" rx="6" fill="#FAF9F6" stroke="#CBD5E1" stroke-width="1.1" />
+      <text x="12" y="22" fill="#1D2B44" font-size="12" font-weight="700">Asset &amp; Scene I/O</text>
+      <text x="12" y="42" fill="#475569" font-size="10.5">64-bit UID database</text>
+      <text x="12" y="58" fill="#475569" font-size="10.5">Sidecar .meta files</text>
+      <text x="12" y="74" fill="#475569" font-size="10.5">JSON scene serializer</text>
+    </g>
+  </g>
+
+  <!-- Fan-out Arrows 2 -> 3 -->
+  <line x1="538" y1="348" x2="538" y2="368" stroke="#1D2B44" stroke-width="1.8" />
+  <line x1="201" y1="368" x2="875" y2="368" stroke="#1D2B44" stroke-width="1.5" />
+  <g stroke="#1D2B44" stroke-width="1.5" marker-end="url(#arrow)">
+    <line x1="201" y1="368" x2="201" y2="386" />
+    <line x1="313" y1="368" x2="313" y2="386" />
+    <line x1="425" y1="368" x2="425" y2="386" />
+    <line x1="538" y1="368" x2="538" y2="386" />
+    <line x1="650" y1="368" x2="650" y2="386" />
+    <line x1="762" y1="368" x2="762" y2="386" />
+    <line x1="875" y1="368" x2="875" y2="386" />
+  </g>
+
+  <!-- Layer 3: 7 Isolated Static Subsystems -->
+  <g transform="translate(152, 392)" text-anchor="middle">
+    <g transform="translate(0, 0)">
+      <rect width="98" height="106" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.3" />
+      <text x="49" y="24" fill="#1D2B44" font-size="10" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">RENDERING</text>
+      <line x1="12" y1="34" x2="86" y2="34" stroke="#E2E8F0" />
+      <text x="49" y="54" fill="#475569" font-size="10">OpenGL 4.5</text>
+      <text x="49" y="72" fill="#475569" font-size="10">VBO Batch</text>
+      <text x="49" y="90" fill="#475569" font-size="10">FBO / Shaders</text>
+    </g>
+
+    <g transform="translate(112, 0)">
+      <rect width="98" height="106" rx="6" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.3" />
+      <text x="49" y="24" fill="#1D2B44" font-size="10" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">PHYSICS</text>
+      <line x1="12" y1="34" x2="86" y2="34" stroke="#E2E8F0" />
+      <text x="49" y="54" fill="#475569" font-size="10">Box2D 2.4</text>
+      <text x="49" y="72" fill="#475569" font-size="10">Sensors</text>
+      <text x="49" y="90" fill="#475569" font-size="10">Debug View</text>
+    </g>
+
+    <g transform="translate(224, 0)">
+      <rect width="98" height="106" rx="6" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.3" />
+      <text x="49" y="24" fill="#1D2B44" font-size="10" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">SOUND</text>
+      <line x1="12" y1="34" x2="86" y2="34" stroke="#E2E8F0" />
+      <text x="49" y="54" fill="#475569" font-size="10">SDL2_mixer</text>
+      <text x="49" y="72" fill="#475569" font-size="10">MP3 Stream</text>
+      <text x="49" y="90" fill="#475569" font-size="10">WAV SFX</text>
+    </g>
+
+    <g transform="translate(337, 0)">
+      <rect width="98" height="106" rx="6" fill="#FFFFFF" stroke="#475569" stroke-width="1.3" />
+      <text x="49" y="24" fill="#1D2B44" font-size="10" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">WINDOW</text>
+      <line x1="12" y1="34" x2="86" y2="34" stroke="#E2E8F0" />
+      <text x="49" y="54" fill="#475569" font-size="10">SDL2 Window</text>
+      <text x="49" y="72" fill="#475569" font-size="10">GL Context</text>
+      <text x="49" y="90" fill="#475569" font-size="10">Input Events</text>
+    </g>
+
+    <g transform="translate(449, 0)">
+      <rect width="98" height="106" rx="6" fill="#FFFFFF" stroke="#B45309" stroke-width="1.3" />
+      <text x="49" y="24" fill="#1D2B44" font-size="10" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">FILESYSTEM</text>
+      <line x1="12" y1="34" x2="86" y2="34" stroke="#E2E8F0" />
+      <text x="49" y="54" fill="#475569" font-size="10">Native Dialogs</text>
+      <text x="49" y="72" fill="#475569" font-size="10">RapidJSON</text>
+      <text x="49" y="90" fill="#475569" font-size="10">Meta Sidecars</text>
+    </g>
+
+    <g transform="translate(561, 0)">
+      <rect width="98" height="106" rx="6" fill="#FFFFFF" stroke="#64748B" stroke-width="1.3" />
+      <text x="49" y="24" fill="#1D2B44" font-size="10" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">UTILITIES</text>
+      <line x1="12" y1="34" x2="86" y2="34" stroke="#E2E8F0" />
+      <text x="49" y="54" fill="#475569" font-size="10">64-bit UIDs</text>
+      <text x="49" y="72" fill="#475569" font-size="10">Hi-Res Timer</text>
+      <text x="49" y="90" fill="#475569" font-size="10">GLM Math</text>
+    </g>
+
+    <g transform="translate(674, 0)">
+      <rect width="98" height="106" rx="6" fill="#FFFFFF" stroke="#64748B" stroke-width="1.3" />
+      <text x="49" y="24" fill="#1D2B44" font-size="10" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">LOGGER</text>
+      <line x1="12" y1="34" x2="86" y2="34" stroke="#E2E8F0" />
+      <text x="49" y="54" fill="#475569" font-size="10">fmt Format</text>
+      <text x="49" y="72" fill="#475569" font-size="10">Source Locs</text>
+      <text x="49" y="90" fill="#475569" font-size="10">Console Sink</text>
+    </g>
   </g>
 </svg>

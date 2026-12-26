@@ -1,36 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="100%" height="100%" style="background:#0F172A; font-family:'JetBrains Mono', Consolas, sans-serif;">
-  <rect width="600" height="400" fill="#0B132B" />
-  <rect x="20" y="20" width="560" height="360" rx="8" fill="#131C31" stroke="#253550" stroke-width="1.2" />
-  
-  <text x="40" y="55" fill="#38BDF8" font-size="14" font-weight="700">DECLARATIVE RUNTIME MAPPING</text>
-  <text x="40" y="75" fill="#64748B" font-size="11">Translating declarative YAML/JSON directly into reactive Flutter widgets</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" font-family="'Work Sans', -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#CBD5E1" opacity="0.6" />
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#1D2B44" />
+    </marker>
+  </defs>
 
-  <!-- Flow visual -->
-  <g transform="translate(40, 100)">
-    <rect x="0" y="0" width="220" height="85" rx="6" fill="#1E293B" stroke="#334155" />
-    <text x="15" y="28" fill="#FBBF24" font-size="11" font-weight="700">DECLARATIVE SCHEMA</text>
-    <text x="15" y="52" fill="#E2E8F0" font-size="11">Button:</text>
-    <text x="30" y="72" fill="#38BDF8" font-size="11">label: "Submit Order"</text>
+  <rect width="600" height="450" fill="#FAF9F6" />
+  <rect width="600" height="450" fill="url(#dots)" />
 
-    <!-- Arrow -->
-    <path d="M 230 42 L 290 42" stroke="#38BDF8" stroke-width="2.5" />
-    <polygon points="290,38 298,42 290,46" fill="#38BDF8" />
+  <text x="28" y="42" fill="#1D2B44" font-size="16" font-weight="700">Declarative YAML to Native Widgets</text>
+  <text x="28" y="62" fill="#64748B" font-size="11.5" font-family="'JetBrains Mono', Consolas, monospace">Runtime schema parsing with reactive data binding</text>
+  <line x1="28" y1="76" x2="572" y2="76" stroke="#E2E8F0" />
 
-    <rect x="300" y="0" width="220" height="85" rx="6" fill="#0E1726" stroke="#0284C7" stroke-width="1.2" />
-    <text x="315" y="28" fill="#38BDF8" font-size="11" font-weight="700">NATIVE FLUTTER TREE</text>
-    <text x="315" y="52" fill="#34D399" font-size="11">ElevatedButton(child: ...)</text>
-    <text x="315" y="72" fill="#64748B" font-size="10">Zero compile wait / live sync</text>
+  <!-- Left: YAML Block -->
+  <g transform="translate(28, 102)">
+    <rect width="232" height="222" rx="8" fill="#1D2B44" />
+    <text x="16" y="26" fill="#93C5FD" font-size="10.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">screen.yaml</text>
+    <line x1="16" y1="36" x2="216" y2="36" stroke="#334155" />
+    <text x="16" y="60" fill="#E2E8F0" font-size="11" font-family="'JetBrains Mono', Consolas, monospace">View:</text>
+    <text x="16" y="80" fill="#CBD5E1" font-size="11" font-family="'JetBrains Mono', Consolas, monospace">  header: AppBar</text>
+    <text x="16" y="100" fill="#CBD5E1" font-size="11" font-family="'JetBrains Mono', Consolas, monospace">  body:</text>
+    <text x="16" y="120" fill="#93C5FD" font-size="11" font-family="'JetBrains Mono', Consolas, monospace">    ListView:</text>
+    <text x="16" y="140" fill="#5EEAD4" font-size="11" font-family="'JetBrains Mono', Consolas, monospace">      data: ${feed.items}</text>
+    <text x="16" y="160" fill="#CBD5E1" font-size="11" font-family="'JetBrains Mono', Consolas, monospace">      item-template:</text>
+    <text x="16" y="180" fill="#CBD5E1" font-size="11" font-family="'JetBrains Mono', Consolas, monospace">        Card: { title }</text>
+    <text x="16" y="204" fill="#94A3B8" font-size="10" font-family="'JetBrains Mono', Consolas, monospace">  a11y: semanticLabel</text>
   </g>
 
-  <!-- Explanation -->
-  <g transform="translate(40, 205)">
-    <rect x="0" y="0" width="520" height="90" rx="6" fill="#0E1726" stroke="#1E2B40" stroke-width="1" />
-    <text x="15" y="25" fill="#94A3B8" font-size="11" font-weight="700">INSTANT APP DELIVERABILITY</text>
-    <text x="15" y="50" fill="#38BDF8" font-size="12" font-weight="700">Dynamic layout changes stream down without App Store approvals.</text>
-    <text x="15" y="70" fill="#64748B" font-size="11">Implemented core components used across production mobile applications.</text>
+  <line x1="260" y1="213" x2="306" y2="213" stroke="#1D2B44" stroke-width="2" marker-end="url(#arr)" />
+
+  <!-- Right: Native Flutter Widget Hierarchy -->
+  <g transform="translate(312, 102)">
+    <rect width="260" height="222" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4" />
+    <rect width="260" height="30" rx="7" fill="#EFF6FF" />
+    <line x1="0" y1="30" x2="260" y2="30" stroke="#BFDBFE" />
+    <text x="16" y="20" fill="#1D2B44" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">FLUTTER ELEMENT TREE</text>
+
+    <rect x="20" y="48" width="220" height="32" rx="4" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="32" y="68" fill="#1D2B44" font-size="11" font-weight="600" font-family="'JetBrains Mono', Consolas, monospace">Scaffold / ScopeManager</text>
+
+    <rect x="38" y="92" width="202" height="32" rx="4" fill="#F0FDFA" stroke="#0D9488" />
+    <text x="50" y="112" fill="#0D9488" font-size="11" font-weight="600" font-family="'JetBrains Mono', Consolas, monospace">Reactive ListView</text>
+
+    <rect x="56" y="136" width="184" height="30" rx="4" fill="#EFF6FF" stroke="#2563EB" />
+    <text x="68" y="155" fill="#1D2B44" font-size="10.5" font-family="'JetBrains Mono', Consolas, monospace">Card + Semantics</text>
+
+    <rect x="56" y="176" width="184" height="30" rx="4" fill="#EFF6FF" stroke="#2563EB" />
+    <text x="68" y="195" fill="#1D2B44" font-size="10.5" font-family="'JetBrains Mono', Consolas, monospace">Bound Auth &amp; Actions</text>
   </g>
 
-  <!-- Bottom Metric Callout -->
-  <rect x="40" y="315" width="520" height="45" rx="4" fill="#0F172A" stroke="#334155" stroke-width="1" />
-  <text x="55" y="342" fill="#38BDF8" font-size="12" font-weight="700">DYNAMIC DECLARATIVE PLATFORM :: CODE-FREE APP RELEASES</text>
+  <rect x="28" y="346" width="544" height="74" rx="6" fill="#FFFFFF" stroke="#CBD5E1" />
+  <text x="44" y="372" fill="#1D2B44" font-size="11.5" font-weight="700">Live UI Updates Without App-Store Redeploys</text>
+  <text x="44" y="394" fill="#475569" font-size="11">Screens, widgets, auth flows, and accessibility attributes resolve cleanly at runtime.</text>
 </svg>

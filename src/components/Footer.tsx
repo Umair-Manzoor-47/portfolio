@@ -6,7 +6,7 @@ export const Footer: React.FC = () => {
       <div className="max-w-7xl mx-auto px-6 sm:px-10 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div>
           <span className="font-semibold text-neutral-800">Umair Manzoor</span>
-          <span className="text-neutral-500"> — Systems &amp; Backend Engineer</span>
+          <span className="text-neutral-500"> — Systems &amp; Engine Engineer</span>
         </div>
         <div className="text-neutral-400">
           © {new Date().getFullYear()} Umair Manzoor. All rights reserved.

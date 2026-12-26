@@ -1,46 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="100%" height="100%" style="background:#0F172A; font-family:'JetBrains Mono', Consolas, sans-serif;">
-  <rect width="600" height="400" fill="#0B132B" />
-  <rect x="20" y="20" width="560" height="360" rx="8" fill="#131C31" stroke="#253550" stroke-width="1.2" />
-  
-  <text x="40" y="55" fill="#38BDF8" font-size="14" font-weight="700">L2/L3 ORDER BOOK :: INTRUSIVE LIST</text>
-  <text x="40" y="75" fill="#64748B" font-size="11">Constant time O(1) insert, cancel and price match</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" font-family="'Work Sans', -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#CBD5E1" opacity="0.6" />
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#1D2B44" />
+    </marker>
+    <marker id="arrRose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#BE123C" />
+    </marker>
+  </defs>
 
-  <!-- Price Levels -->
-  <g transform="translate(40, 95)">
-    <!-- Ask 2 -->
-    <rect x="0" y="0" width="520" height="36" rx="4" fill="#1E293B" />
-    <rect x="360" y="0" width="160" height="36" rx="4" fill="#E11D48" opacity="0.35" />
-    <text x="15" y="23" fill="#FDA4AF" font-size="12" font-weight="700">ASK 98,451.00</text>
-    <text x="210" y="23" fill="#E2E8F0" font-size="11">Qty: 6.420</text>
-    <text x="380" y="23" fill="#FDA4AF" font-size="11" font-weight="700">O(1) Tail Enqueue</text>
+  <rect width="600" height="450" fill="#FAF9F6" />
+  <rect width="600" height="450" fill="url(#dots)" />
 
-    <!-- Ask 1 -->
-    <rect x="0" y="44" width="520" height="36" rx="4" fill="#1E293B" />
-    <rect x="420" y="44" width="100" height="36" rx="4" fill="#E11D48" opacity="0.45" />
-    <text x="15" y="67" fill="#FDA4AF" font-size="12" font-weight="700">ASK 98,450.50</text>
-    <text x="210" y="67" fill="#E2E8F0" font-size="11">Qty: 3.100</text>
-    <text x="440" y="67" fill="#FDA4AF" font-size="11" font-weight="700">BEST ASK</text>
+  <text x="28" y="42" fill="#1D2B44" font-size="16" font-weight="700">Intrusive Price-Time Order Book</text>
+  <text x="28" y="62" fill="#64748B" font-size="11.5" font-family="'JetBrains Mono', Consolas, monospace">O(1) tail insert · O(1) cancel via embedded prev/next</text>
+  <line x1="28" y1="76" x2="572" y2="76" stroke="#E2E8F0" />
 
-    <!-- Spread -->
-    <rect x="0" y="88" width="520" height="28" fill="#090E1A" />
-    <text x="180" y="106" fill="#FBBF24" font-size="11" font-weight="700">SPREAD: $0.50 (ZERO CROSSED)</text>
+  <!-- Ask Side -->
+  <text x="28" y="102" fill="#BE123C" font-size="10.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">ASKS (LOWEST PRICE FIRST)</text>
+  <g transform="translate(28, 112)">
+    <rect width="124" height="46" rx="5" fill="#FFF1F2" stroke="#BE123C" stroke-width="1.2" />
+    <text x="10" y="21" fill="#BE123C" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">984505000</text>
+    <text x="10" y="37" fill="#64748B" font-size="9.5" font-family="'JetBrains Mono', Consolas, monospace">Best Ask Level</text>
 
-    <!-- Bid 1 -->
-    <rect x="0" y="124" width="520" height="36" rx="4" fill="#1E293B" />
-    <rect x="410" y="124" width="110" height="36" rx="4" fill="#059669" opacity="0.45" />
-    <text x="15" y="147" fill="#6EE7B7" font-size="12" font-weight="700">BID 98,450.00</text>
-    <text x="210" y="147" fill="#E2E8F0" font-size="11">Qty: 4.850</text>
-    <text x="430" y="147" fill="#6EE7B7" font-size="11" font-weight="700">BEST BID</text>
+    <line x1="124" y1="23" x2="156" y2="23" stroke="#1D2B44" stroke-width="1.5" marker-end="url(#arr)" />
 
-    <!-- Bid 2 -->
-    <rect x="0" y="168" width="520" height="36" rx="4" fill="#1E293B" />
-    <rect x="340" y="168" width="180" height="36" rx="4" fill="#059669" opacity="0.35" />
-    <text x="15" y="191" fill="#6EE7B7" font-size="12" font-weight="700">BID 98,449.50</text>
-    <text x="210" y="191" fill="#E2E8F0" font-size="11">Qty: 8.910</text>
-    <text x="380" y="191" fill="#6EE7B7" font-size="11" font-weight="700">O(1) Direct Insert</text>
+    <rect x="162" y="4" width="112" height="38" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+    <text x="218" y="20" text-anchor="middle" fill="#1D2B44" font-size="10.5" font-weight="600" font-family="'JetBrains Mono', Consolas, monospace">Order A1</text>
+    <text x="218" y="34" text-anchor="middle" fill="#64748B" font-size="9.5" font-family="'JetBrains Mono', Consolas, monospace">qty: 120</text>
+
+    <line x1="274" y1="23" x2="306" y2="23" stroke="#1D2B44" stroke-width="1.5" marker-end="url(#arr)" />
+
+    <rect x="312" y="4" width="112" height="38" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+    <text x="368" y="20" text-anchor="middle" fill="#1D2B44" font-size="10.5" font-weight="600" font-family="'JetBrains Mono', Consolas, monospace">Order A2</text>
+    <text x="368" y="34" text-anchor="middle" fill="#64748B" font-size="9.5" font-family="'JetBrains Mono', Consolas, monospace">qty: 85</text>
   </g>
 
-  <!-- Bottom Metric Callout -->
-  <rect x="40" y="320" width="520" height="42" rx="4" fill="#0F172A" stroke="#334155" stroke-width="1" />
-  <text x="55" y="346" fill="#F8FAFC" font-size="12" font-weight="600">ZERO HEAP ALLOCATION ON HOT PATH :: PRE-ALLOCATED ARENA POOL</text>
+  <!-- Spread Divider -->
+  <g transform="translate(28, 174)">
+    <rect width="544" height="28" rx="4" fill="#FFFBEB" stroke="#FDE68A" />
+    <text x="272" y="18" text-anchor="middle" fill="#B45309" font-size="10.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">SPREAD BOUNDARY · int64_t FIXED-POINT (SCALE 10,000)</text>
+  </g>
+
+  <!-- Bid Side with O(1) Cancel Unlink Illustration -->
+  <text x="28" y="226" fill="#0D9488" font-size="10.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">BIDS (HIGHEST PRICE FIRST) — O(1) CANCEL UNLINK</text>
+  <g transform="translate(28, 238)">
+    <rect width="124" height="46" rx="5" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.2" />
+    <text x="10" y="21" fill="#0D9488" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">984500000</text>
+    <text x="10" y="37" fill="#64748B" font-size="9.5" font-family="'JetBrains Mono', Consolas, monospace">Best Bid Level</text>
+
+    <line x1="124" y1="23" x2="156" y2="23" stroke="#1D2B44" stroke-width="1.5" marker-end="url(#arr)" />
+
+    <!-- B1 -->
+    <rect x="162" y="4" width="102" height="38" rx="4" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.3" />
+    <text x="213" y="20" text-anchor="middle" fill="#1D2B44" font-size="10.5" font-weight="600" font-family="'JetBrains Mono', Consolas, monospace">Order B1</text>
+    <text x="213" y="34" text-anchor="middle" fill="#64748B" font-size="9.5" font-family="'JetBrains Mono', Consolas, monospace">FIFO head</text>
+
+    <!-- B2 (Canceled) -->
+    <rect x="296" y="4" width="102" height="38" rx="4" fill="#FFF1F2" stroke="#BE123C" stroke-dasharray="3 2" stroke-width="1.2" />
+    <text x="347" y="20" text-anchor="middle" fill="#BE123C" font-size="10.5" font-weight="600" font-family="'JetBrains Mono', Consolas, monospace">Order B2</text>
+    <text x="347" y="34" text-anchor="middle" fill="#BE123C" font-size="9" font-family="'JetBrains Mono', Consolas, monospace">CANCELED</text>
+
+    <!-- B3 -->
+    <rect x="430" y="4" width="114" height="38" rx="4" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.3" />
+    <text x="487" y="20" text-anchor="middle" fill="#1D2B44" font-size="10.5" font-weight="600" font-family="'JetBrains Mono', Consolas, monospace">Order B3</text>
+    <text x="487" y="34" text-anchor="middle" fill="#64748B" font-size="9.5" font-family="'JetBrains Mono', Consolas, monospace">FIFO tail</text>
+
+    <!-- Bypass pointer arc over canceled B2 -->
+    <path d="M 213 44 C 213 84, 487 84, 487 46" fill="none" stroke="#BE123C" stroke-width="1.6" marker-end="url(#arrRose)" />
+    <text x="350" y="90" text-anchor="middle" fill="#BE123C" font-size="10" font-weight="600" font-family="'JetBrains Mono', Consolas, monospace">B1.next = &amp;B3; B3.prev = &amp;B1 (no scan)</text>
+  </g>
+
+  <!-- Footer Summary -->
+  <rect x="28" y="366" width="544" height="54" rx="6" fill="#FFFFFF" stroke="#CBD5E1" />
+  <text x="44" y="389" fill="#1D2B44" font-size="11.5" font-weight="700">Why Intrusive Links Matter</text>
+  <text x="44" y="408" fill="#475569" font-size="11">Order ID lookup maps directly to an Order* in the pre-allocated pool — unlink takes 2 pointer writes.</text>
 </svg>

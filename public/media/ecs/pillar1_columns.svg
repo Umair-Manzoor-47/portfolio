@@ -1,26 +1,71 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="100%" height="100%" style="background:#0F172A; font-family:'JetBrains Mono', Consolas, sans-serif;">
-  <rect width="600" height="400" fill="#0B132B" />
-  <rect x="20" y="20" width="560" height="360" rx="8" fill="#131C31" stroke="#253550" stroke-width="1.2" />
-  
-  <text x="40" y="55" fill="#38BDF8" font-size="14" font-weight="700">CONTIGUOUS COLUMN ARRAYS :: ZERO POINTER CHASING</text>
-  <text x="40" y="75" fill="#64748B" font-size="11">Data-Oriented memory layout stores components in parallel vectors</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" font-family="'Work Sans', -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#CBD5E1" opacity="0.6" />
+    </pattern>
+  </defs>
 
-  <!-- Traditional OOP vs DOD comparison -->
-  <g transform="translate(40, 100)">
-    <!-- Traditional OOP -->
-    <rect x="0" y="0" width="520" height="80" rx="6" fill="#1E293B" />
-    <text x="15" y="25" fill="#F43F5E" font-size="11" font-weight="700">TRADITIONAL OOP (CACHE MISS SPRAY)</text>
-    <text x="15" y="48" fill="#FDA4AF" font-size="11">Entity* -&gt; Heap Struct -&gt; vtable -&gt; ComponentPtr [Scattered Heap Pages]</text>
-    <text x="15" y="68" fill="#64748B" font-size="10">High L1/L2 cache miss rate, stalling CPU execution pipelines.</text>
+  <rect width="600" height="450" fill="#FAF9F6" />
+  <rect width="600" height="450" fill="url(#dots)" />
 
-    <!-- DOD Archetype -->
-    <rect x="0" y="95" width="520" height="85" rx="6" fill="#0E1726" stroke="#059669" stroke-width="1.2" />
-    <text x="15" y="120" fill="#34D399" font-size="11" font-weight="700">ARCHETYPE DOD COLUMNS (HARDWARE STREAMING)</text>
-    <text x="15" y="145" fill="#6EE7B7" font-size="11">ComponentColumn&lt;Transform&gt; [T0, T1, T2, T3, T4, T5, ...]</text>
-    <text x="15" y="165" fill="#38BDF8" font-size="10">Linear memory reads saturate CPU cache bandwidth with 0 pipeline bubbles.</text>
+  <text x="28" y="42" fill="#1D2B44" font-size="16" font-weight="700">Parallel Contiguous ComponentColumns</text>
+  <text x="28" y="62" fill="#64748B" font-size="11.5" font-family="'JetBrains Mono', Consolas, monospace">Type-erased SoA arrays indexed by identical row offset</text>
+  <line x1="28" y1="76" x2="572" y2="76" stroke="#E2E8F0" />
+
+  <!-- Row Header -->
+  <g transform="translate(28, 96)" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#64748B">
+    <text x="150" y="14" text-anchor="middle">Row 0 (E7)</text>
+    <text x="256" y="14" text-anchor="middle">Row 1 (E12)</text>
+    <text x="362" y="14" text-anchor="middle">Row 2 (E19)</text>
+    <text x="468" y="14" text-anchor="middle">Row 3 (E24)</text>
   </g>
 
-  <!-- Bottom Metric Callout -->
-  <rect x="40" y="315" width="520" height="45" rx="4" fill="#064E3B" stroke="#059669" stroke-width="1" />
-  <text x="55" y="342" fill="#6EE7B7" font-size="12" font-weight="700">100% HARDWARE PREFETCHER SATURATION :: SUB-MILLISECOND ITERATION</text>
+  <!-- Column 1: Transform -->
+  <g transform="translate(28, 122)">
+    <text x="0" y="30" fill="#1D2B44" font-size="11.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">Transform</text>
+    <rect x="102" y="4" width="98" height="44" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" />
+    <text x="151" y="30" text-anchor="middle" fill="#1D2B44" font-size="10.5" font-family="'JetBrains Mono', Consolas, monospace">(10, 24)</text>
+    <rect x="208" y="4" width="98" height="44" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" />
+    <text x="257" y="30" text-anchor="middle" fill="#1D2B44" font-size="10.5" font-family="'JetBrains Mono', Consolas, monospace">(84, 12)</text>
+    <rect x="314" y="4" width="98" height="44" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" />
+    <text x="363" y="30" text-anchor="middle" fill="#1D2B44" font-size="10.5" font-family="'JetBrains Mono', Consolas, monospace">(42, 91)</text>
+    <rect x="420" y="4" width="98" height="44" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" />
+    <text x="469" y="30" text-anchor="middle" fill="#1D2B44" font-size="10.5" font-family="'JetBrains Mono', Consolas, monospace">(67, 05)</text>
+  </g>
+
+  <!-- Column 2: Velocity -->
+  <g transform="translate(28, 182)">
+    <text x="0" y="30" fill="#1D2B44" font-size="11.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">Velocity</text>
+    <rect x="102" y="4" width="98" height="44" rx="4" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.2" />
+    <text x="151" y="30" text-anchor="middle" fill="#1D2B44" font-size="10.5" font-family="'JetBrains Mono', Consolas, monospace">(+1.2, 0)</text>
+    <rect x="208" y="4" width="98" height="44" rx="4" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.2" />
+    <text x="257" y="30" text-anchor="middle" fill="#1D2B44" font-size="10.5" font-family="'JetBrains Mono', Consolas, monospace">(-0.5, 2)</text>
+    <rect x="314" y="4" width="98" height="44" rx="4" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.2" />
+    <text x="363" y="30" text-anchor="middle" fill="#1D2B44" font-size="10.5" font-family="'JetBrains Mono', Consolas, monospace">(0, -1.4)</text>
+    <rect x="420" y="4" width="98" height="44" rx="4" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.2" />
+    <text x="469" y="30" text-anchor="middle" fill="#1D2B44" font-size="10.5" font-family="'JetBrains Mono', Consolas, monospace">(+3.0, 1)</text>
+  </g>
+
+  <!-- Column 3: Health -->
+  <g transform="translate(28, 242)">
+    <text x="0" y="30" fill="#1D2B44" font-size="11.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">Health</text>
+    <rect x="102" y="4" width="98" height="44" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.2" />
+    <text x="151" y="30" text-anchor="middle" fill="#1D2B44" font-size="10.5" font-family="'JetBrains Mono', Consolas, monospace">100 / 100</text>
+    <rect x="208" y="4" width="98" height="44" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.2" />
+    <text x="257" y="30" text-anchor="middle" fill="#1D2B44" font-size="10.5" font-family="'JetBrains Mono', Consolas, monospace">75 / 100</text>
+    <rect x="314" y="4" width="98" height="44" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.2" />
+    <text x="363" y="30" text-anchor="middle" fill="#1D2B44" font-size="10.5" font-family="'JetBrains Mono', Consolas, monospace">40 / 100</text>
+    <rect x="420" y="4" width="98" height="44" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.2" />
+    <text x="469" y="30" text-anchor="middle" fill="#1D2B44" font-size="10.5" font-family="'JetBrains Mono', Consolas, monospace">90 / 100</text>
+  </g>
+
+  <!-- Highlight Box on Row 1 -->
+  <rect x="234" y="122" width="102" height="174" rx="6" fill="none" stroke="#1D2B44" stroke-dasharray="4 2" stroke-width="1.5" />
+  <text x="285" y="314" text-anchor="middle" fill="#1D2B44" font-size="10" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">Entity E12 = Row 1 across columns</text>
+
+  <!-- Footer -->
+  <rect x="28" y="340" width="544" height="80" rx="6" fill="#FFFFFF" stroke="#CBD5E1" />
+  <text x="44" y="365" fill="#1D2B44" font-size="11.5" font-weight="700">Type-Erased Raw Byte Buffers</text>
+  <text x="44" y="386" fill="#475569" font-size="11">Each ComponentColumn stores raw aligned bytes with move/destroy function pointers,</text>
+  <text x="44" y="403" fill="#475569" font-size="11">keeping memory contiguous without virtual dispatch during system updates.</text>
 </svg>

@@ -1,15 +1,15 @@
 export type ProjectCategory = 'systems' | 'backend' | 'opensource';
 
 export interface ProjectPillar {
-  title: string; // e.g. "Throughput."
-  image: string; // Engaging visual/screenshot for this pillar
-  text: string;  // Digestible, authentic narrative
+  title: string; // e.g. "Batched Rendering."
+  image: string; // Real screenshot or clean technical schematic
+  text: string;  // Clear, authentic engineering explanation
 }
 
 export interface Project {
   id: string;
   title: string;
-  badgeLabel?: string; // Short label for the offset badge in Projects gallery (e.g. "Holt Engine", "Memory Allocators")
+  badgeLabel?: string; // Short label for the offset badge in Projects gallery
   subtitle: string;
   shortSummary: string;
   category: ProjectCategory;
@@ -17,11 +17,14 @@ export interface Project {
   status: string;
   year: string;
   role?: string;
-  coverImage: string; // High-impact engaging media for card and hero
-  bannerImage?: string; // Optional wide banner for the project detail hero
+  coverImage: string; // Card preview media (real screenshot or clean SVG schematic)
+  bannerImage?: string; // Wide banner for project detail hero
+  showcaseVideo?: string; // Optional embedded showcase MP4/WebM
+  showcaseVideoPoster?: string; // Poster image for embedded video
+  showcaseVideoCaption?: string; // Short description under embedded video
   architectureDiagram?: string; // High-level architecture blueprint SVG
   architectureCaption?: string; // Short technical summary caption
-  pillars: ProjectPillar[]; // 3-column pillars matching Davis Ryan project subpages
+  pillars: ProjectPillar[]; // 3-column technical breakdown
   externalLinks: {
     github?: string;
     steam?: string;

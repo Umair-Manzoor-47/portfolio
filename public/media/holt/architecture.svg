@@ -1,113 +1,105 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" width="920" height="480" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" font-family="'Work Sans', -apple-system, 'Segoe UI', sans-serif">
   <defs>
-    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0F172A"/>
-      <stop offset="100%" stop-color="#1E293B"/>
-    </linearGradient>
-    <linearGradient id="accentBlue" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#2563EB"/>
-      <stop offset="100%" stop-color="#1D4ED8"/>
-    </linearGradient>
-    <linearGradient id="accentEmerald" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#059669"/>
-      <stop offset="100%" stop-color="#047857"/>
-    </linearGradient>
-    <linearGradient id="accentPurple" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#7C3AED"/>
-      <stop offset="100%" stop-color="#6D28D9"/>
-    </linearGradient>
-    <linearGradient id="accentRose" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#E11D48"/>
-      <stop offset="100%" stop-color="#BE123C"/>
-    </linearGradient>
-    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
-      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-opacity="0.08"/>
-    </filter>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#CBD5E1" opacity="0.55" />
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#1D2B44" />
+    </marker>
   </defs>
 
-  <!-- Background -->
-  <rect width="920" height="480" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+  <rect width="960" height="480" rx="12" fill="#FAF9F6" stroke="#E2E8F0" stroke-width="1.5" />
+  <rect width="960" height="480" rx="12" fill="url(#dots)" />
 
-  <!-- Top Title Bar -->
-  <rect x="24" y="24" width="872" height="64" rx="10" fill="url(#headerGrad)"/>
-  <text x="460" y="52" text-anchor="middle" fill="#F8FAFC" font-size="18" font-weight="700" letter-spacing="0.5">HOLT: Ultra-Low Latency HFT Matching Engine (C++20)</text>
-  <text x="460" y="73" text-anchor="middle" fill="#94A3B8" font-size="12">Deterministic Price-Time Priority Execution with Zero Dynamic Allocation Hot Paths</text>
+  <text x="36" y="42" fill="#1D2B44" font-size="18" font-weight="700">Holt — System Architecture &amp; Dataflow</text>
+  <text x="36" y="62" fill="#64748B" font-size="12" font-family="'JetBrains Mono', Consolas, monospace">Single-writer matching core · Wait-free ingress · Pre-allocated arena &amp; pool storage</text>
+  <line x1="36" y1="76" x2="924" y2="76" stroke="#E2E8F0" />
 
-  <!-- 3 Main Pipeline Columns -->
-  <!-- 1. Order Ingress & Lock-Free Queue -->
-  <g transform="translate(24, 110)" filter="url(#shadow)">
-    <rect width="270" height="230" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.5"/>
-    <rect width="270" height="38" rx="10" fill="url(#accentBlue)"/>
-    <rect y="28" width="270" height="10" fill="url(#accentBlue)"/>
-    <text x="135" y="24" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">1. Order Ingress &amp; SPSC Queue</text>
-
-    <text x="16" y="64" fill="#1D4ED8" font-size="11" font-weight="700">LOCK-FREE RING BUFFER</text>
-    <text x="16" y="86" fill="#334155" font-size="12">• SPSCQueue&lt;T, N&gt; ring buffer</text>
-    <text x="16" y="106" fill="#334155" font-size="12">• alignas(128) false-sharing guard</text>
-    <text x="16" y="126" fill="#334155" font-size="12">• Bitwise power-of-two masking</text>
-    <text x="16" y="146" fill="#334155" font-size="12">• Acquire-release memory ordering</text>
-    <text x="16" y="166" fill="#334155" font-size="12">• Non-blocking thread isolation</text>
-
-    <rect x="16" y="186" width="238" height="28" rx="6" fill="#EFF6FF"/>
-    <text x="135" y="204" text-anchor="middle" fill="#1D4ED8" font-size="11" font-weight="600">Zero-Contention Ingress</text>
+  <!-- Top Row: Main Dataflow Pipeline -->
+  <!-- 1. Gateway / Drivers -->
+  <g transform="translate(36, 108)">
+    <rect width="184" height="174" rx="8" fill="#FFFFFF" stroke="#1D2B44" stroke-width="1.4" />
+    <rect width="184" height="30" rx="7" fill="#1D2B44" />
+    <text x="92" y="20" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">INGRESS / TOOLS</text>
+    <text x="14" y="54" fill="#1D2B44" font-size="12" font-weight="700">Order Generators</text>
+    <text x="14" y="76" fill="#475569" font-size="11">holt_liquidity</text>
+    <text x="14" y="96" fill="#475569" font-size="11">holt_trades</text>
+    <text x="14" y="124" fill="#64748B" font-size="10.5" font-family="'JetBrains Mono', Consolas, monospace">int64_t fixed price</text>
+    <text x="14" y="142" fill="#64748B" font-size="10.5" font-family="'JetBrains Mono', Consolas, monospace">PRICE_SCALE = 10000</text>
   </g>
 
-  <!-- 2. Matching Engine & Order Book -->
-  <g transform="translate(325, 110)" filter="url(#shadow)">
-    <rect width="270" height="230" rx="10" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.5"/>
-    <rect width="270" height="38" rx="10" fill="url(#accentPurple)"/>
-    <rect y="28" width="270" height="10" fill="url(#accentPurple)"/>
-    <text x="135" y="24" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">2. Matching Core &amp; Book</text>
+  <line x1="220" y1="195" x2="254" y2="195" stroke="#1D2B44" stroke-width="1.8" marker-end="url(#arrow)" />
 
-    <text x="16" y="64" fill="#6D28D9" font-size="11" font-weight="700">CACHE-ALIGNED ORDER BOOK</text>
-    <text x="16" y="86" fill="#334155" font-size="12">• alignas(64) Order &amp; Level</text>
-    <text x="16" y="106" fill="#334155" font-size="12">• Intrusive doubly linked lists (O(1))</text>
-    <text x="16" y="126" fill="#334155" font-size="12">• Price-Time priority matching</text>
-    <text x="16" y="146" fill="#334155" font-size="12">• Limit, Market, IOC, FOK, Iceberg</text>
-    <text x="16" y="166" fill="#334155" font-size="12">• Fixed-point Price (PRICE_SCALE)</text>
-
-    <rect x="16" y="186" width="238" height="28" rx="6" fill="#F5F3FF"/>
-    <text x="135" y="204" text-anchor="middle" fill="#6D28D9" font-size="11" font-weight="600">O(1) Insert &amp; Cancel per Level</text>
+  <!-- 2. SPSC Queue -->
+  <g transform="translate(260, 108)">
+    <rect width="196" height="174" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" />
+    <rect width="196" height="30" rx="7" fill="#EFF6FF" />
+    <line x1="0" y1="30" x2="196" y2="30" stroke="#BFDBFE" />
+    <text x="98" y="20" text-anchor="middle" fill="#1D2B44" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">spsc_queue.h</text>
+    <text x="14" y="54" fill="#1D2B44" font-size="12" font-weight="700">Wait-Free Ring</text>
+    <text x="14" y="76" fill="#475569" font-size="11">Bitmask 2^k indexing</text>
+    <text x="14" y="96" fill="#475569" font-size="11">Acquire / Release sync</text>
+    <rect x="14" y="118" width="168" height="38" rx="4" fill="#FFFBEB" stroke="#FDE68A" />
+    <text x="98" y="135" text-anchor="middle" fill="#B45309" font-size="10" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">alignas(128)</text>
+    <text x="98" y="149" text-anchor="middle" fill="#B45309" font-size="9.5">head_ / tail_ isolated</text>
   </g>
 
-  <!-- 3. Pre-allocated Memory & Events -->
-  <g transform="translate(626, 110)" filter="url(#shadow)">
-    <rect width="270" height="230" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5"/>
-    <rect width="270" height="38" rx="10" fill="url(#accentEmerald)"/>
-    <rect y="28" width="270" height="10" fill="url(#accentEmerald)"/>
-    <text x="135" y="24" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">3. Memory Pool &amp; Events</text>
+  <line x1="456" y1="195" x2="490" y2="195" stroke="#1D2B44" stroke-width="1.8" marker-end="url(#arrow)" />
 
-    <text x="16" y="64" fill="#047857" font-size="11" font-weight="700">ZERO-HEAP ALLOCATION</text>
-    <text x="16" y="86" fill="#334155" font-size="12">• MemoryPool&lt;T, N&gt; intrusive list</text>
-    <text x="16" y="106" fill="#334155" font-size="12">• std::pmr::monotonic_buffer</text>
-    <text x="16" y="126" fill="#334155" font-size="12">• Zero malloc/free in hot path</text>
-    <text x="16" y="146" fill="#334155" font-size="12">• Trivially copyable event union</text>
-    <text x="16" y="166" fill="#334155" font-size="12">• High-resolution nanosecond clock</text>
-
-    <rect x="16" y="186" width="238" height="28" rx="6" fill="#ECFDF5"/>
-    <text x="135" y="204" text-anchor="middle" fill="#059669" font-size="11" font-weight="600">Deterministic Nanosecond Latency</text>
+  <!-- 3. Order Book -->
+  <g transform="translate(496, 108)">
+    <rect width="218" height="174" rx="8" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+    <rect width="218" height="30" rx="7" fill="#F0FDFA" />
+    <line x1="0" y1="30" x2="218" y2="30" stroke="#99F6E4" />
+    <text x="109" y="20" text-anchor="middle" fill="#1D2B44" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">order_book.h / level.h</text>
+    <text x="14" y="54" fill="#1D2B44" font-size="12" font-weight="700">Matching Core</text>
+    <text x="14" y="76" fill="#475569" font-size="11">Price-Time FIFO priority</text>
+    <text x="14" y="96" fill="#475569" font-size="11">Intrusive DLL O(1) cancel</text>
+    <text x="14" y="116" fill="#475569" font-size="11">Limit, Market, IOC, FOK,</text>
+    <text x="14" y="132" fill="#475569" font-size="11">Stop, Iceberg, Post-Only</text>
+    <text x="14" y="156" fill="#0D9488" font-size="10.5" font-weight="600" font-family="'JetBrains Mono', Consolas, monospace">alignas(64) Order/Level</text>
   </g>
 
-  <!-- Bottom Architecture Metrics Bar -->
-  <g transform="translate(24, 360)">
-    <rect width="872" height="96" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
-    
-    <g transform="translate(20, 16)">
-      <rect width="260" height="64" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
-      <text x="130" y="28" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="700">Zero Dynamic Allocation</text>
-      <text x="130" y="48" text-anchor="middle" fill="#64748B" font-size="11">Pre-allocated memory pool &amp; PMR buffers</text>
+  <line x1="714" y1="195" x2="748" y2="195" stroke="#1D2B44" stroke-width="1.8" marker-end="url(#arrow)" />
+
+  <!-- 4. Event Bus -->
+  <g transform="translate(754, 108)">
+    <rect width="170" height="174" rx="8" fill="#FFFFFF" stroke="#1D2B44" stroke-width="1.4" />
+    <rect width="170" height="30" rx="7" fill="#1D2B44" />
+    <text x="85" y="20" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">events.h / clock.h</text>
+    <text x="14" y="54" fill="#1D2B44" font-size="12" font-weight="700">Flat Event Bus</text>
+    <text x="14" y="76" fill="#475569" font-size="11">Trade / Fill / Rest</text>
+    <text x="14" y="96" fill="#475569" font-size="11">Cancel / Reject</text>
+    <text x="14" y="124" fill="#64748B" font-size="10.5" font-family="'JetBrains Mono', Consolas, monospace">LogicalClock +</text>
+    <text x="14" y="142" fill="#64748B" font-size="10.5" font-family="'JetBrains Mono', Consolas, monospace">now_ns() seq ID</text>
+  </g>
+
+  <!-- Vertical Connectors to Memory Foundation -->
+  <line x1="605" y1="282" x2="605" y2="332" stroke="#0D9488" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow)" />
+  <line x1="358" y1="282" x2="358" y2="332" stroke="#2563EB" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow)" />
+
+  <!-- Bottom Row: Pre-Allocated Memory Foundation -->
+  <g transform="translate(36, 338)">
+    <rect width="888" height="108" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" />
+    <text x="20" y="28" fill="#1D2B44" font-size="12.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">ZERO-HEAP MEMORY SUBSYSTEM (PRE-ALLOCATED AT STARTUP)</text>
+    <line x1="20" y1="38" x2="868" y2="38" stroke="#E2E8F0" />
+
+    <g transform="translate(20, 50)">
+      <rect width="272" height="44" rx="5" fill="#F8FAFC" stroke="#CBD5E1" />
+      <text x="12" y="19" fill="#1D2B44" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">memory_pool.h</text>
+      <text x="12" y="35" fill="#475569" font-size="10">Intrusive free-list for alignas(64) Orders</text>
     </g>
 
-    <g transform="translate(306, 16)">
-      <rect width="260" height="64" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
-      <text x="130" y="28" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="700">Hardware Cache Optimization</text>
-      <text x="130" y="48" text-anchor="middle" fill="#64748B" font-size="11">64B/128B alignment avoids false sharing</text>
+    <g transform="translate(308, 50)">
+      <rect width="272" height="44" rx="5" fill="#F8FAFC" stroke="#CBD5E1" />
+      <text x="12" y="19" fill="#1D2B44" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">std::pmr::monotonic_buffer</text>
+      <text x="12" y="35" fill="#475569" font-size="10">Arena backing for price-level maps</text>
     </g>
 
-    <g transform="translate(592, 16)">
-      <rect width="260" height="64" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
-      <text x="130" y="28" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="700">Strict Systems Discipline</text>
-      <text x="130" y="48" text-anchor="middle" fill="#64748B" font-size="11">-fno-exceptions, -Wall -Wextra -Wpedantic</text>
+    <g transform="translate(596, 50)">
+      <rect width="272" height="44" rx="5" fill="#F8FAFC" stroke="#CBD5E1" />
+      <text x="12" y="19" fill="#1D2B44" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">Compiler Hardening</text>
+      <text x="12" y="35" fill="#475569" font-size="10">-fno-exceptions · -Wall -Wextra -Wpedantic</text>
     </g>
   </g>
 </svg>

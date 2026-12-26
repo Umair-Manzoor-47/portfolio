@@ -1,34 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" fill="none" stroke="#253248" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 170" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Subtle technical crosshair corners -->
+  <g stroke="#CBD5E1" stroke-width="0.8">
+    <path d="M 10 18 L 10 10 L 18 10" />
+    <path d="M 210 18 L 210 10 L 202 10" />
+    <path d="M 10 152 L 10 160 L 18 160" />
+    <path d="M 210 152 L 210 160 L 202 160" />
+  </g>
+
   <!-- Isometric CPU Package Substrate -->
-  <polygon points="100,10 180,45 100,80 20,45" fill="none" stroke="#1E293B" stroke-width="1.5" />
-  <polygon points="20,45 100,80 100,90 20,55" fill="none" stroke="#1E293B" stroke-width="1.5" />
-  <polygon points="100,80 180,45 180,55 100,90" fill="none" stroke="#1E293B" stroke-width="1.5" />
+  <polygon points="110,16 186,50 110,84 34,50" fill="#F8FAFC" stroke="#1D2B44" stroke-width="1.5" />
+  <polygon points="34,50 110,84 110,94 34,60" fill="#E2E8F0" stroke="#1D2B44" stroke-width="1.4" />
+  <polygon points="110,84 186,50 186,60 110,94" fill="#CBD5E1" stroke="#1D2B44" stroke-width="1.4" />
 
   <!-- Integrated Heat Spreader (IHS) Bevel -->
-  <polygon points="100,20 160,46 100,72 40,46" stroke="#334155" stroke-width="1.2" />
+  <polygon points="110,25 166,50 110,75 54,50" fill="#FFFFFF" stroke="#475569" stroke-width="1.1" />
 
-  <!-- Multi-Level Cache Die Floorplan -->
-  <!-- L1 & L2 Core Cache Slices -->
-  <polygon points="80,33 100,42 90,48 70,39" stroke="#0284C7" stroke-width="1.2" />
-  <polygon points="105,33 125,42 115,48 95,39" stroke="#0284C7" stroke-width="1.2" />
-  <polygon points="90,48 110,57 100,63 80,54" stroke="#0284C7" stroke-width="1.2" />
-  <polygon points="115,48 135,57 125,63 105,54" stroke="#0284C7" stroke-width="1.2" />
+  <!-- Multi-Core L1/L2 Cache Slices -->
+  <polygon points="90,37 108,45 99,50 81,42" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.15" />
+  <polygon points="114,37 132,45 123,50 105,42" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.15" />
+  <polygon points="99,52 117,60 108,65 90,57" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.15" />
+  <polygon points="123,52 141,60 132,65 114,57" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.15" />
 
-  <!-- L3 Shared Cache Central Ring Line -->
-  <ellipse cx="100" cy="46" rx="14" ry="7" stroke="#F59E0B" stroke-dasharray="2 2" stroke-width="1" />
-  <circle cx="100" cy="46" r="2" fill="#F59E0B" />
+  <!-- Shared L3 Ring Interconnect -->
+  <ellipse cx="110" cy="50" rx="15" ry="7.5" stroke="#B45309" stroke-dasharray="2.5 2" stroke-width="1.1" />
+  <circle cx="110" cy="50" r="2.2" fill="#B45309" />
 
-  <!-- Substrate Contact Pin Leads -->
-  <line x1="50" y1="68" x2="50" y2="105" stroke="#64748B" stroke-width="0.9" />
-  <line x1="80" y1="81" x2="80" y2="115" stroke="#64748B" stroke-width="0.9" />
-  <line x1="120" y1="81" x2="120" y2="115" stroke="#64748B" stroke-width="0.9" />
-  <line x1="150" y1="68" x2="150" y2="105" stroke="#64748B" stroke-width="0.9" />
-  <circle cx="50" cy="105" r="2" fill="#64748B" />
-  <circle cx="80" cy="115" r="2" fill="#64748B" />
-  <circle cx="120" cy="115" r="2" fill="#64748B" />
-  <circle cx="150" cy="105" r="2" fill="#64748B" />
+  <!-- Bus Pin Leads -->
+  <g stroke="#64748B" stroke-width="1">
+    <line x1="62" y1="73" x2="62" y2="112" />
+    <line x1="90" y1="86" x2="90" y2="122" />
+    <line x1="130" y1="86" x2="130" y2="122" />
+    <line x1="158" y1="73" x2="158" y2="112" />
+  </g>
+  <g fill="#1D2B44">
+    <circle cx="62" cy="112" r="2.2" />
+    <circle cx="90" cy="122" r="2.2" />
+    <circle cx="130" cy="122" r="2.2" />
+    <circle cx="158" cy="112" r="2.2" />
+  </g>
 
-  <!-- Blueprint Dimension & Annotation -->
-  <text x="100" y="145" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="9" font-weight="700" fill="#64748B" letter-spacing="1">L1/L2/L3 CACHE DIE</text>
-  <line x1="30" y1="152" x2="170" y2="152" stroke="#94A3B8" stroke-dasharray="2 2" stroke-width="0.8" />
+  <!-- Label -->
+  <text x="110" y="144" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5" font-weight="600" fill="#475569" letter-spacing="1.2">L1 / L2 / L3 CACHE</text>
+  <line x1="44" y1="152" x2="176" y2="152" stroke="#CBD5E1" stroke-dasharray="2 2" stroke-width="1" />
 </svg>
